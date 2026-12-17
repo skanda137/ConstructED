@@ -1,0 +1,30 @@
+{
+  "note": "Simulated classroom data for the Teacher View demo — 25 synthetic student responses, NOT real classroom data (we had no classroom to collect from in 11 days). Deliberately skewed toward certain misconceptions so the radar chart has something interesting to show a judge, the same way a real class would be stronger in some concepts than others.",
+  "responses": [
+    {"student_id": "S01", "question_id": "q2", "answer": "Yes, a force has to keep acting on the box in the direction it's moving, otherwise it would just stop right away."},
+    {"student_id": "S02", "question_id": "q2", "answer": "There must be a net forward force the whole time, because without one the box can't keep moving at a steady speed."},
+    {"student_id": "S03", "question_id": "q2", "answer": "No net force needed — the push and the friction cancel out, so it moves at constant velocity."},
+    {"student_id": "S04", "question_id": "q2", "answer": "A force equal to the friction has to be applied constantly or the box will slow down and stop moving entirely."},
+    {"student_id": "S05", "question_id": "q2", "answer": "The box keeps moving because some of the original push is still stored in it and hasn't worn off yet."},
+    {"student_id": "S06", "question_id": "q4", "answer": "The truck exerts way more force since it's so much heavier than the car."},
+    {"student_id": "S07", "question_id": "q4", "answer": "Bigger mass means bigger force in the crash, that's just how it works."},
+    {"student_id": "S08", "question_id": "q4", "answer": "The forces are equal and opposite — Newton's third law applies no matter the masses involved."},
+    {"student_id": "S09", "question_id": "q4", "answer": "The car barely pushes back at all, it's way too small compared to the truck to exert much force."},
+    {"student_id": "S10", "question_id": "q5", "answer": "There's a centrifugal force pushing the ball outward that balances the string's tension."},
+    {"student_id": "S11", "question_id": "q5", "answer": "Only the tension pulls it toward the center — there's no real outward force on the ball."},
+    {"student_id": "S12", "question_id": "q5", "answer": "If you let go of the string the ball would fly outward because of the centrifugal force built up inside it."},
+    {"student_id": "S13", "question_id": "q5", "answer": "The outward centrifugal force and the inward tension cancel out to keep it moving steadily."},
+    {"student_id": "S14", "question_id": "q1", "answer": "At the top the ball has zero velocity, so its acceleration must also be zero right then."},
+    {"student_id": "S15", "question_id": "q1", "answer": "The acceleration is still 9.8 m/s^2 downward even at the top, since gravity doesn't stop acting."},
+    {"student_id": "S16", "question_id": "q1", "answer": "Since it's momentarily not moving at the peak, there's no acceleration acting on it at that instant."},
+    {"student_id": "S17", "question_id": "q3", "answer": "The bowling ball falls faster, it's heavier so gravity pulls it down harder and quicker."},
+    {"student_id": "S18", "question_id": "q3", "answer": "They land at the same time, since acceleration due to gravity doesn't depend on mass."},
+    {"student_id": "S19", "question_id": "q3", "answer": "Heavier objects always fall faster than light ones when dropped from the same height."},
+    {"student_id": "S20", "question_id": "q6", "answer": "The rocket slowly loses speed because the force from the engine burn gradually fades away over time."},
+    {"student_id": "S21", "question_id": "q6", "answer": "Velocity stays the same forever once the engine shuts off, since there's nothing left to change it in deep space."},
+    {"student_id": "S22", "question_id": "q6", "answer": "It keeps slowing down little by little because the push it got is wearing off gradually, like it's running out of stored force."},
+    {"student_id": "S23", "question_id": "q7", "answer": "The wall doesn't exert any force back, it's just blocking my hand, not actively doing anything."},
+    {"student_id": "S24", "question_id": "q7", "answer": "Yes, the wall pushes back with equal force by Newton's third law, even though it doesn't move."},
+    {"student_id": "S25", "question_id": "q8", "answer": "The normal force stays fixed no matter how many books you stack, the table always pushes the same amount."}
+  ]
+}
