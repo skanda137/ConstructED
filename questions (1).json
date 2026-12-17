@@ -1,0 +1,52 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "A ball is thrown straight up. At the very top of its path, just before it starts to fall, what is its acceleration? Explain your reasoning.",
+      "correct_answer": "The acceleration is still g (downward, ~9.8 m/s^2), even though velocity is zero at that instant.",
+      "likely_misconceptions": ["velocity_acceleration_confusion"]
+    },
+    {
+      "id": "q2",
+      "prompt": "You push a box across the floor at a constant speed. Is there a net force acting on the box? Explain.",
+      "correct_answer": "No net force — the pushing force is balanced by friction, so net force is zero (constant velocity means zero acceleration).",
+      "likely_misconceptions": ["motion_implies_force", "impetus_force"]
+    },
+    {
+      "id": "q3",
+      "prompt": "Drop a bowling ball and a tennis ball from the same height at the same time, with no air resistance. Which hits the ground first?",
+      "correct_answer": "They hit at the same time — gravitational acceleration is independent of mass.",
+      "likely_misconceptions": ["heavier_falls_faster"]
+    },
+    {
+      "id": "q4",
+      "prompt": "A truck collides head-on with a small car. Compare the force the truck exerts on the car to the force the car exerts on the truck.",
+      "correct_answer": "The forces are equal in magnitude and opposite in direction (Newton's Third Law) — the truck's larger mass means it decelerates less, not that it exerts a larger force.",
+      "likely_misconceptions": ["mass_implies_force"]
+    },
+    {
+      "id": "q5",
+      "prompt": "A ball on a string is swung in a horizontal circle. What force(s) act on the ball, and in which direction?",
+      "correct_answer": "Only tension (and gravity), directed toward the center (centripetal) — there is no outward 'centrifugal' force acting on the ball itself.",
+      "likely_misconceptions": ["centrifugal_force"]
+    },
+    {
+      "id": "q6",
+      "prompt": "A rocket in deep space fires its engine briefly, then shuts it off. What happens to the rocket's velocity after the engine shuts off, and why?",
+      "correct_answer": "Velocity stays constant (Newton's First Law) — there's no force to maintain motion; the earlier 'impetus' framing of force fading away is incorrect.",
+      "likely_misconceptions": ["impetus_force"]
+    },
+    {
+      "id": "q7",
+      "prompt": "You push as hard as you can against a heavy, immovable wall, but it doesn't move at all. Does the wall exert a force on your hand? Explain.",
+      "correct_answer": "Yes — by Newton's Third Law, the wall pushes back on your hand with a force equal in magnitude to the force you exert on it, even though the wall doesn't move or actively 'do' anything.",
+      "likely_misconceptions": ["obstacles_no_force"]
+    },
+    {
+      "id": "q8",
+      "prompt": "A heavy book sits on a table. If you stack another identical book on top, what happens to the normal force the table exerts on the bottom book?",
+      "correct_answer": "The normal force increases to balance the increased weight — it is not a fixed property of the table but adjusts reactively to whatever is needed, even though the table is a passive object.",
+      "likely_misconceptions": ["only_active_agents_exert_force"]
+    }
+  ]
+}
