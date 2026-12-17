@@ -206,12 +206,7 @@ def _call_llm(prompt: str) -> str:
 
 
 def _strip_json_fence(raw: str) -> str:
-    cleaned = raw.strip()
-    if cleaned.startswith("```"):
-        cleaned = cleaned.split("```")[1]
-        if cleaned.startswith("json"):
-            cleaned = cleaned[4:]
-    return cleaned
+    return raw[raw.find("{") : raw.rfind("}") + 1]
 
 
 def _parse_diagnosis(raw: str, taxonomy: dict) -> Diagnosis:
@@ -221,6 +216,8 @@ def _parse_diagnosis(raw: str, taxonomy: dict) -> Diagnosis:
     hits = []
     for item in parsed.get("misconceptions", []):
         mid = item.get("id")
+        if mid != "novel" and mid not in name_by_id:
+            raise ValueError(f"Unknown misconception id {mid!r} in LLM response: {raw}")
         hits.append(
             MisconceptionHit(
                 id=mid,
@@ -229,13 +226,16 @@ def _parse_diagnosis(raw: str, taxonomy: dict) -> Diagnosis:
             )
         )
 
-    return Diagnosis(
+    diagnosis = Diagnosis(
         misconceptions=hits,
         is_correct=bool(parsed.get("is_correct", False)),
         explanation=parsed.get("explanation", ""),
         socratic_followup=parsed.get("socratic_followup", ""),
         raw_model_output=raw,
     )
+    if diagnosis.is_correct and diagnosis.misconceptions:
+        raise ValueError(f"Contradictory LLM response (is_correct with misconceptions): {raw}")
+    return diagnosis
 
 
 def diagnose(question_prompt: str, correct_answer: str, student_answer: str) -> Diagnosis:

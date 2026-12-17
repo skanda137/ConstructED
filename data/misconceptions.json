@@ -49,7 +49,7 @@
       "fci_code": "K2",
       "fci_items": "20A; 21B,C",
       "description": "Belief that zero velocity implies zero acceleration (e.g., at the top of a projectile's arc), conflating the two distinct kinematic quantities.",
-      "trigger_phrases": ["stopped so no acceleration", "moving so there must be a force", "top of the arc no acceleration"]
+      "trigger_phrases": ["stopped so no acceleration", "top of the arc no acceleration"]
     },
     {
       "id": "obstacles_no_force",

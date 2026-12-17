@@ -128,6 +128,7 @@ def main():
 
     taxonomy_results = []
     baseline_results = []
+    failed_cases = []
 
     for i, case in enumerate(cases, 1):
         print(f"[{i}/{len(cases)}] {case['id']} ({case['category']})...", end=" ", flush=True)
@@ -139,9 +140,10 @@ def main():
             print("ok" if tr["exact_match"] else f"MISS (expected {tr['expected']}, got {tr['predicted']})")
         except Exception as e:
             print(f"ERROR: {e}")
+            failed_cases.append({"case_id": case["id"], "error": str(e)})
         time.sleep(0.5)  # be polite to rate limits
 
-    exact_match_rate = sum(r["exact_match"] for r in taxonomy_results) / len(taxonomy_results)
+    exact_match_rate = sum(r["exact_match"] for r in taxonomy_results) / len(cases)
     metrics = macro_f1_and_per_class(taxonomy_results, known_ids)
     novel_stats = novel_detection_stats(taxonomy_results)
     baseline_correctness_rate = sum(r["correctness_call_matches"] for r in baseline_results) / len(baseline_results)
@@ -156,6 +158,8 @@ def main():
 
     report = {
         "n_cases": len(cases),
+        "n_failed": len(failed_cases),
+        "failed_cases": failed_cases,
         "taxonomy_classifier": {
             "overall_exact_match_rate": exact_match_rate,
             "exact_match_rate_by_category": category_rates,
@@ -186,6 +190,9 @@ def main():
     print(f"Novel-detection precision/recall: {novel_stats['precision']}, {novel_stats['recall']}")
     print(f"Baseline 'is this correct' accuracy: {baseline_correctness_rate:.1%}")
     print(f"\nFull results written to {out_path}")
+    print(f"Failed cases: {len(failed_cases)}/{len(cases)} {json.dumps(failed_cases, indent=2)}")
+    if len(failed_cases) > 0.2 * len(cases):
+        print("\n!!! WARNING: more than 20% of cases failed. THIS RUN IS UNRELIABLE; do not report its numbers. !!!")
 
 
 if __name__ == "__main__":

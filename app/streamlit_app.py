@@ -199,22 +199,19 @@ with tab_teacher:
         values = [freq.get(mid, 0) for mid in all_ids]
         labels = [name_by_id[mid] for mid in all_ids]
 
-        try:
-            import plotly.graph_objects as go
-            fig = go.Figure(data=go.Scatterpolar(
-                r=values + [values[0]],
-                theta=labels + [labels[0]],
-                fill="toself",
-                name="Class-wide frequency",
-            ))
-            fig.update_layout(
-                polar=dict(radialaxis=dict(visible=True, range=[0, max(values + [1])])),
-                showlegend=False,
-                title=f"Misconception frequency across {results['n_students']} students",
-            )
-            st.plotly_chart(fig, use_container_width=True)
-        except ImportError:
-            st.bar_chart({"count": dict(zip(labels, values))})
+        import plotly.graph_objects as go
+        fig = go.Figure(data=go.Scatterpolar(
+            r=values + [values[0]],
+            theta=labels + [labels[0]],
+            fill="toself",
+            name="Class-wide frequency",
+        ))
+        fig.update_layout(
+            polar=dict(radialaxis=dict(visible=True, range=[0, max(values + [1])])),
+            showlegend=False,
+            title=f"Misconception frequency across {results['n_students']} students",
+        )
+        st.plotly_chart(fig, use_container_width=True)
 
         st.markdown("**Raw counts:**")
         for mid, count in sorted(freq.items(), key=lambda x: -x[1]):
