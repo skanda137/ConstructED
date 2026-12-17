@@ -1,0 +1,71 @@
+{
+  "domain": "Newtonian mechanics (intro physics)",
+  "source": "Hestenes, D., Wells, M., & Swackhamer, G. (1992). 'Force Concept Inventory.' The Physics Teacher, 30, 141-158. Table II: 'A Taxonomy of Misconceptions Probed by the Inventory.'",
+  "source_note": "Each misconception below is mapped to its exact FCI taxonomy code and the original multiple-choice item numbers that probe it, so every entry is independently checkable against the 1992 paper rather than paraphrased from memory.",
+  "misconceptions": [
+    {
+      "id": "impetus_force",
+      "name": "Impetus dissipates",
+      "fci_code": "I3",
+      "fci_items": "5A,B,C; 8C; 16C,D; 23E; 27C,E; 29B",
+      "description": "Belief that a moving object carries an internal 'force' or 'impetus' that gradually depletes, causing it to slow and stop, rather than being decelerated by an external force like friction.",
+      "trigger_phrases": ["force runs out", "loses its force", "momentum wears off", "the push fades"]
+    },
+    {
+      "id": "motion_implies_force",
+      "name": "Motion implies active force",
+      "fci_code": "AF2",
+      "fci_items": "29A",
+      "description": "Belief that an object moving at constant velocity must have a constant active force being applied to it, rather than zero net force (Aristotelian vs. Newtonian mechanics).",
+      "trigger_phrases": ["needs a force to keep moving", "force to stay in motion", "no force no movement"]
+    },
+    {
+      "id": "heavier_falls_faster",
+      "name": "Heavier objects fall faster",
+      "fci_code": "G3",
+      "fci_items": "1A; 3B,D",
+      "description": "Belief that heavier objects fall faster than lighter ones in the absence of air resistance.",
+      "trigger_phrases": ["heavier falls faster", "more mass falls quicker", "weight pulls it down faster"]
+    },
+    {
+      "id": "mass_implies_force",
+      "name": "Greater mass implies greater force",
+      "fci_code": "AR1",
+      "fci_items": "2A,D; 11D; 13B; 14B",
+      "description": "Belief that in a collision, the more massive object exerts a greater force on the lighter one than the lighter one exerts back, violating Newton's Third Law.",
+      "trigger_phrases": ["truck hits car harder", "bigger pushes harder back", "car can't push truck as much"]
+    },
+    {
+      "id": "centrifugal_force",
+      "name": "Centrifugal force",
+      "fci_code": "CF",
+      "fci_items": "4C,D,E; 10C,D,E",
+      "description": "Belief that an object moving in a circle experiences an outward 'centrifugal' force pushing it away from the center, rather than requiring a net inward (centripetal) force.",
+      "trigger_phrases": ["flung outward", "centrifugal force pushes out", "force throws it away from center"]
+    },
+    {
+      "id": "velocity_acceleration_confusion",
+      "name": "Velocity and acceleration not distinguished",
+      "fci_code": "K2",
+      "fci_items": "20A; 21B,C",
+      "description": "Belief that zero velocity implies zero acceleration (e.g., at the top of a projectile's arc), conflating the two distinct kinematic quantities.",
+      "trigger_phrases": ["stopped so no acceleration", "moving so there must be a force", "top of the arc no acceleration"]
+    },
+    {
+      "id": "obstacles_no_force",
+      "name": "Obstacles exert no force",
+      "fci_code": "Ob",
+      "fci_items": "2C; 9A,B; 12A; 13E; 14E",
+      "description": "Belief that a passive obstacle (a wall, the ground, a surface) does not exert any real force back on an object, because it isn't actively doing anything.",
+      "trigger_phrases": ["the wall doesn't push back", "ground has no force", "it's just sitting there not pushing"]
+    },
+    {
+      "id": "only_active_agents_exert_force",
+      "name": "Only active agents exert forces",
+      "fci_code": "AF1",
+      "fci_items": "11B; 12B; 13D; 14D; 15A,B; 18D; 22A",
+      "description": "Belief that only objects actively 'doing something' (pushing, moving) can exert a force, so a passive surface's normal force isn't 'real' or doesn't adjust to circumstances.",
+      "trigger_phrases": ["table always pushes same amount", "normal force is constant", "surface has a fixed push"]
+    }
+  ]
+}
