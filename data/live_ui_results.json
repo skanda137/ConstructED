@@ -1,0 +1,11 @@
+{
+  "method": "Streamlit AppTest using real model calls, no mocks",
+  "provider": "Groq OpenAI-compatible endpoint",
+  "model": "openai/gpt-oss-120b",
+  "case_id": "elevator",
+  "initial_labels": [
+    "motion_implies_force"
+  ],
+  "followup_is_correct": false,
+  "teacher_chart_rendered": true
+}

@@ -1,0 +1,905 @@
+{
+  "n_cases": 42,
+  "n_failed": 1,
+  "failed_cases": [
+    {
+      "case_id": "r8",
+      "error": "Expecting ',' delimiter: line 3 column 48 (char 71)"
+    }
+  ],
+  "taxonomy_classifier": {
+    "overall_exact_match_rate": 0.5952380952380952,
+    "exact_match_rate_by_category": {
+      "single": 0.4166666666666667,
+      "correct": 0.9,
+      "compound": 0.75,
+      "right_answer_wrong_reasoning": 0.5,
+      "novel": 0.25
+    },
+    "macro_f1": 0.829260935143288,
+    "per_misconception": {
+      "impetus_force": {
+        "tp": 6,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.75,
+        "recall": 0.8571428571428571,
+        "f1": 0.7999999999999999
+      },
+      "motion_implies_force": {
+        "tp": 6,
+        "fp": 4,
+        "fn": 1,
+        "precision": 0.6,
+        "recall": 0.8571428571428571,
+        "f1": 0.7058823529411764
+      },
+      "heavier_falls_faster": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "mass_implies_force": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "centrifugal_force": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "velocity_acceleration_confusion": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "obstacles_no_force": {
+        "tp": 3,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.6,
+        "recall": 0.75,
+        "f1": 0.6666666666666665
+      },
+      "only_active_agents_exert_force": {
+        "tp": 3,
+        "fp": 6,
+        "fn": 1,
+        "precision": 0.3333333333333333,
+        "recall": 0.75,
+        "f1": 0.46153846153846156
+      }
+    },
+    "novel_detection": {
+      "tp": 1,
+      "fp": 2,
+      "fn": 4,
+      "precision": 0.3333333333333333,
+      "recall": 0.2
+    },
+    "raw_results": [
+      {
+        "case_id": "s1",
+        "category": "single",
+        "expected": [
+          "velocity_acceleration_confusion"
+        ],
+        "predicted": [
+          "velocity_acceleration_confusion"
+        ],
+        "exact_match": true,
+        "explanation": "The student equates the ball\u2019s momentary zero velocity with zero acceleration, ignoring that a net force (gravity) still acts and therefore produces an acceleration."
+      },
+      {
+        "case_id": "s2",
+        "category": "single",
+        "expected": [
+          "motion_implies_force"
+        ],
+        "predicted": [
+          "impetus_force",
+          "motion_implies_force"
+        ],
+        "exact_match": false,
+        "explanation": "The student assumes that a constant\u2011speed motion requires a net forward force, overlooking that friction and the push balance so the net force is zero."
+      },
+      {
+        "case_id": "s3",
+        "category": "single",
+        "expected": [
+          "heavier_falls_faster"
+        ],
+        "predicted": [
+          "heavier_falls_faster"
+        ],
+        "exact_match": true,
+        "explanation": "The student assumes that because the bowling ball is heavier, the gravitational force on it makes it accelerate faster, overlooking that all objects experience the same gravitational acceleration when air resistance is absent."
+      },
+      {
+        "case_id": "s4",
+        "category": "single",
+        "expected": [
+          "mass_implies_force"
+        ],
+        "predicted": [
+          "mass_implies_force"
+        ],
+        "exact_match": true,
+        "explanation": "The student assumes that because the truck has more mass it must exert a larger force on the car, conflating mass with force magnitude and neglecting Newton's third law of equal and opposite forces."
+      },
+      {
+        "case_id": "s5",
+        "category": "single",
+        "expected": [
+          "centrifugal_force"
+        ],
+        "predicted": [
+          "centrifugal_force"
+        ],
+        "exact_match": true,
+        "explanation": "The student treats the outward \u201ccentrifugal\u201d force as a real force acting on the ball, balancing tension, whereas only the inward tension (and gravity) act in an inertial frame."
+      },
+      {
+        "case_id": "s6",
+        "category": "single",
+        "expected": [
+          "impetus_force"
+        ],
+        "predicted": [
+          "impetus_force",
+          "motion_implies_force"
+        ],
+        "exact_match": false,
+        "explanation": "The student assumes the rocket continues to decelerate because the engine\u2019s \u201cimpetus\u201d slowly fades, implying that motion requires an ongoing force. In reality, once the thrust stops there is no net external force, so the rocket\u2019s velocity remains constant."
+      },
+      {
+        "case_id": "s7",
+        "category": "single",
+        "expected": [
+          "obstacles_no_force"
+        ],
+        "predicted": [
+          "obstacles_no_force",
+          "only_active_agents_exert_force"
+        ],
+        "exact_match": false,
+        "explanation": "The student treats the wall as a passive object that cannot exert a force, ignoring that forces arise from contact interactions regardless of whether the object moves."
+      },
+      {
+        "case_id": "s8",
+        "category": "single",
+        "expected": [
+          "only_active_agents_exert_force"
+        ],
+        "predicted": [
+          "obstacles_no_force",
+          "only_active_agents_exert_force"
+        ],
+        "exact_match": false,
+        "explanation": "The student treats the table as a passive surface that provides a fixed normal force, ignoring that a normal force adjusts to balance the actual weight placed on the table."
+      },
+      {
+        "case_id": "e1",
+        "category": "single",
+        "expected": [
+          "motion_implies_force"
+        ],
+        "predicted": [],
+        "exact_match": false,
+        "explanation": "The student correctly notes that a constant forward force balances the frictional force, so the net force on the box is zero and it can move at constant speed."
+      },
+      {
+        "case_id": "e2",
+        "category": "single",
+        "expected": [
+          "impetus_force"
+        ],
+        "predicted": [
+          "impetus_force",
+          "motion_implies_force"
+        ],
+        "exact_match": false,
+        "explanation": "The student treats the rocket\u2019s motion as being driven by an internal \u201cpush\u201d that slowly fades, rather than recognizing that without any external force the velocity remains constant."
+      },
+      {
+        "case_id": "e3",
+        "category": "single",
+        "expected": [
+          "centrifugal_force"
+        ],
+        "predicted": [
+          "centrifugal_force",
+          "motion_implies_force"
+        ],
+        "exact_match": false,
+        "explanation": "The student treats the ball\u2019s outward motion after the string is cut as evidence of an existing outward force, rather than recognizing that the ball continues in its instantaneous tangential direction due to inertia and that only tension (inward) acted while the string was intact."
+      },
+      {
+        "case_id": "e4",
+        "category": "single",
+        "expected": [
+          "velocity_acceleration_confusion"
+        ],
+        "predicted": [
+          "velocity_acceleration_confusion"
+        ],
+        "exact_match": true,
+        "explanation": "The student equates the ball\u2019s momentary zero velocity with zero acceleration, overlooking that a constant gravitational force still acts and produces a downward acceleration even when the speed is momentarily zero."
+      },
+      {
+        "case_id": "c1",
+        "category": "correct",
+        "expected": [],
+        "predicted": [],
+        "exact_match": true,
+        "explanation": "The student correctly identifies that the acceleration remains 9.8\u202fm/s\u00b2 downward because gravity continuously acts on the ball, even when its velocity is momentarily zero."
+      },
+      {
+        "case_id": "c2",
+        "category": "correct",
+        "expected": [],
+        "predicted": [],
+        "exact_match": true,
+        "explanation": "The student correctly states that the pushing force is balanced by friction, leading to zero net force and constant velocity."
+      },
+      {
+        "case_id": "c3",
+        "category": "correct",
+        "expected": [],
+        "predicted": [],
+        "exact_match": true,
+        "explanation": "The student correctly cites that gravitational acceleration is independent of mass, leading to both objects falling at the same rate in the absence of air resistance."
+      },
+      {
+        "case_id": "c4",
+        "category": "correct",
+        "expected": [],
+        "predicted": [],
+        "exact_match": true,
+        "explanation": "The student correctly invokes Newton's third law and explains that the truck\u2019s larger mass changes its acceleration, not the magnitude of the force it exerts."
+      },
+      {
+        "case_id": "c5",
+        "category": "correct",
+        "expected": [],
+        "predicted": [
+          "impetus_force",
+          "novel"
+        ],
+        "exact_match": false,
+        "explanation": "The reasoning incorrectly says gravity points toward the center of the horizontal circle and treats inertia as a force, both of which are misconceptions."
+      },
+      {
+        "case_id": "c6",
+        "category": "correct",
+        "expected": [],
+        "predicted": [],
+        "exact_match": true,
+        "explanation": "The student's reasoning correctly applies Newton's first law, stating that without any external force the rocket will continue at constant velocity."
+      },
+      {
+        "case_id": "c7",
+        "category": "correct",
+        "expected": [],
+        "predicted": [],
+        "exact_match": true,
+        "explanation": "The student correctly applies Newton's third law, recognizing that the wall exerts an equal and opposite force on the hand even though it remains stationary."
+      },
+      {
+        "case_id": "c8",
+        "category": "correct",
+        "expected": [],
+        "predicted": [],
+        "exact_match": true,
+        "explanation": "The student correctly explains that the normal force adjusts to balance the increased total weight, recognizing the table\u2019s reactive role."
+      },
+      {
+        "case_id": "c9",
+        "category": "correct",
+        "expected": [],
+        "predicted": [],
+        "exact_match": true,
+        "explanation": "The student correctly applies Newton's third law, stating that the forces are equal and opposite, and correctly relates the different accelerations to the differing masses."
+      },
+      {
+        "case_id": "c10",
+        "category": "correct",
+        "expected": [],
+        "predicted": [],
+        "exact_match": true,
+        "explanation": "The student correctly states that the wall exerts an equal and opposite force on the hand, invoking Newton's third law, and does not rely on any faulty reasoning."
+      },
+      {
+        "case_id": "p1",
+        "category": "compound",
+        "expected": [
+          "impetus_force",
+          "motion_implies_force"
+        ],
+        "predicted": [
+          "impetus_force",
+          "motion_implies_force"
+        ],
+        "exact_match": true,
+        "explanation": "The student treats the initial push as an internal \u201cimpetus\u201d that continues to act as a net force and gradually fades, rather than recognizing that constant velocity means zero net force and that friction balances the applied push."
+      },
+      {
+        "case_id": "p2",
+        "category": "compound",
+        "expected": [
+          "impetus_force",
+          "motion_implies_force"
+        ],
+        "predicted": [
+          "impetus_force",
+          "motion_implies_force"
+        ],
+        "exact_match": true,
+        "explanation": "The student treats the engine\u2019s force as a lingering \u201cimpetus\u201d that gradually fades, and assumes that motion requires a continuous force, so they expect the rocket to slow down even though no external force is present."
+      },
+      {
+        "case_id": "p3",
+        "category": "compound",
+        "expected": [
+          "mass_implies_force",
+          "obstacles_no_force"
+        ],
+        "predicted": [
+          "mass_implies_force",
+          "only_active_agents_exert_force"
+        ],
+        "exact_match": false,
+        "explanation": "The student reasons that the larger truck must exert a greater force because it is bigger and more active, and that the car, being passive, hardly pushes back, which confuses mass with force magnitude and treats only the \u2018active\u2019 object as exerting force."
+      },
+      {
+        "case_id": "p4",
+        "category": "compound",
+        "expected": [
+          "centrifugal_force",
+          "velocity_acceleration_confusion"
+        ],
+        "predicted": [
+          "centrifugal_force",
+          "velocity_acceleration_confusion"
+        ],
+        "exact_match": true,
+        "explanation": "The student treats an outward \u201ccentrifugal\u201d force as a real force on the ball and equates constant speed with zero acceleration, ignoring the inward centripetal acceleration required for circular motion."
+      },
+      {
+        "case_id": "p5",
+        "category": "compound",
+        "expected": [
+          "obstacles_no_force",
+          "only_active_agents_exert_force"
+        ],
+        "predicted": [
+          "obstacles_no_force",
+          "only_active_agents_exert_force"
+        ],
+        "exact_match": true,
+        "explanation": "The student treats the table as a passive object that does not exert any force, so they conclude that adding another book cannot change anything, reflecting the belief that only active agents exert forces."
+      },
+      {
+        "case_id": "p6",
+        "category": "compound",
+        "expected": [
+          "heavier_falls_faster",
+          "impetus_force"
+        ],
+        "predicted": [
+          "heavier_falls_faster",
+          "impetus_force"
+        ],
+        "exact_match": true,
+        "explanation": "The student treats the larger gravitational force on a heavier object as giving it extra \u201cimpetus\u201d that makes it fall faster, conflating mass\u2011dependent force with mass\u2011independent acceleration."
+      },
+      {
+        "case_id": "p7",
+        "category": "compound",
+        "expected": [
+          "motion_implies_force",
+          "velocity_acceleration_confusion"
+        ],
+        "predicted": [
+          "motion_implies_force",
+          "only_active_agents_exert_force",
+          "velocity_acceleration_confusion"
+        ],
+        "exact_match": false,
+        "explanation": "The student equates zero velocity with zero acceleration and therefore concludes that no force acts, confusing the distinction between velocity and acceleration and assuming that a force is only present when something is actively pushing."
+      },
+      {
+        "case_id": "p8",
+        "category": "compound",
+        "expected": [
+          "obstacles_no_force",
+          "only_active_agents_exert_force"
+        ],
+        "predicted": [
+          "obstacles_no_force",
+          "only_active_agents_exert_force"
+        ],
+        "exact_match": true,
+        "explanation": "The student treats a force as something that must be actively generated, so they conclude a passive wall cannot exert a force, ignoring the contact (normal) force that arises whenever you push on a surface."
+      },
+      {
+        "case_id": "r1",
+        "category": "right_answer_wrong_reasoning",
+        "expected": [
+          "impetus_force"
+        ],
+        "predicted": [],
+        "exact_match": false,
+        "explanation": "The student correctly identifies that after the ball leaves the hand only gravity acts, so the acceleration remains\u202f\u22489.8\u202fm/s\u00b2 downward even though the velocity is zero at the top."
+      },
+      {
+        "case_id": "r2",
+        "category": "right_answer_wrong_reasoning",
+        "expected": [
+          "motion_implies_force"
+        ],
+        "predicted": [
+          "motion_implies_force"
+        ],
+        "exact_match": true,
+        "explanation": "The student treats the constant speed as requiring a continuous \u201cneeded\u201d force, rather than recognizing that the push simply balances friction so the net force is zero."
+      },
+      {
+        "case_id": "r3",
+        "category": "right_answer_wrong_reasoning",
+        "expected": [
+          "motion_implies_force"
+        ],
+        "predicted": [
+          "motion_implies_force"
+        ],
+        "exact_match": true,
+        "explanation": "The student claims that a steady driving force would be needed to keep the rocket moving if any medium were present, showing the belief that motion requires a continuous force, which is contrary to Newton\u2019s first law."
+      },
+      {
+        "case_id": "r4",
+        "category": "right_answer_wrong_reasoning",
+        "expected": [
+          "only_active_agents_exert_force"
+        ],
+        "predicted": [
+          "novel"
+        ],
+        "exact_match": false,
+        "explanation": "The student treats the wall\u2019s force as a fixed, built\u2011in property that does not depend on how hard you push, rather than recognizing that forces arise from the interaction and must be equal and opposite."
+      },
+      {
+        "case_id": "r5",
+        "category": "right_answer_wrong_reasoning",
+        "expected": [
+          "novel"
+        ],
+        "predicted": [
+          "only_active_agents_exert_force"
+        ],
+        "exact_match": false,
+        "explanation": "The student correctly says the normal force increases, but they explain it as if the table actively senses the weight and decides to push harder, attributing agency to a passive surface."
+      },
+      {
+        "case_id": "r6",
+        "category": "right_answer_wrong_reasoning",
+        "expected": [
+          "mass_implies_force"
+        ],
+        "predicted": [
+          "mass_implies_force"
+        ],
+        "exact_match": true,
+        "explanation": "The student appeals to an intuition that a larger mass must produce a larger force and treats Newton\u2019s third law as a rule that simply overrides that intuition, rather than explaining why the interaction forces are inherently equal."
+      },
+      {
+        "case_id": "r7",
+        "category": "right_answer_wrong_reasoning",
+        "expected": [
+          "impetus_force"
+        ],
+        "predicted": [
+          "impetus_force"
+        ],
+        "exact_match": true,
+        "explanation": "The student invokes an 'impetus' that builds up equally for both objects, rather than explaining that the gravitational acceleration is the same regardless of mass."
+      },
+      {
+        "case_id": "n1",
+        "category": "novel",
+        "expected": [
+          "novel"
+        ],
+        "predicted": [
+          "novel"
+        ],
+        "exact_match": true,
+        "explanation": "The student invokes air resistance and claims it affects the heavier ball more, but the problem states there is no air resistance; with only gravity acting, both objects accelerate at the same rate regardless of mass."
+      },
+      {
+        "case_id": "n2",
+        "category": "novel",
+        "expected": [
+          "novel"
+        ],
+        "predicted": [
+          "motion_implies_force"
+        ],
+        "exact_match": false,
+        "explanation": "The student assumes that a net force is needed to keep the rocket moving, so removing a resisting force would make it accelerate, which contradicts Newton\u2019s first law that an object in motion stays at constant velocity when no net force acts."
+      },
+      {
+        "case_id": "n3",
+        "category": "novel",
+        "expected": [
+          "novel"
+        ],
+        "predicted": [
+          "obstacles_no_force",
+          "only_active_agents_exert_force"
+        ],
+        "exact_match": false,
+        "explanation": "The student assumes the table\u2019s ability to push back is reduced by compression, treating the surface as a passive obstacle that cannot increase its force, rather than recognizing the normal force adjusts to balance the added weight."
+      },
+      {
+        "case_id": "n4",
+        "category": "novel",
+        "expected": [
+          "novel"
+        ],
+        "predicted": [
+          "only_active_agents_exert_force"
+        ],
+        "exact_match": false,
+        "explanation": "The student assumes that because the car is destroyed it cannot apply a force, overlooking Newton\u2019s third law that forces arise from interaction, not from an object\u2019s \u201cactivity.\u201d"
+      }
+    ]
+  },
+  "naive_baseline": {
+    "correctness_call_accuracy": 0.8809523809523809,
+    "raw_results": [
+      {
+        "case_id": "s1",
+        "category": "single",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "confusing velocity with acceleration"
+      },
+      {
+        "case_id": "s2",
+        "category": "single",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "confusing net force with applied force"
+      },
+      {
+        "case_id": "s3",
+        "category": "single",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "mass\u2011gravity misconception"
+      },
+      {
+        "case_id": "s4",
+        "category": "single",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "confusing force with mass"
+      },
+      {
+        "case_id": "s5",
+        "category": "single",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "fictitious centrifugal force"
+      },
+      {
+        "case_id": "s6",
+        "category": "single",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "misconception: lingering force"
+      },
+      {
+        "case_id": "s7",
+        "category": "single",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "Misunderstanding Newton's third law"
+      },
+      {
+        "case_id": "s8",
+        "category": "single",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "normal force not fixed"
+      },
+      {
+        "case_id": "e1",
+        "category": "single",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "misconception: force needed for constant velocity"
+      },
+      {
+        "case_id": "e2",
+        "category": "single",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "misunderstanding of inertia"
+      },
+      {
+        "case_id": "e3",
+        "category": "single",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "confusing centrifugal force with inertia"
+      },
+      {
+        "case_id": "e4",
+        "category": "single",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "confusing velocity with acceleration"
+      },
+      {
+        "case_id": "c1",
+        "category": "correct",
+        "baseline_is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "error_label": ""
+      },
+      {
+        "case_id": "c2",
+        "category": "correct",
+        "baseline_is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "error_label": ""
+      },
+      {
+        "case_id": "c3",
+        "category": "correct",
+        "baseline_is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "error_label": ""
+      },
+      {
+        "case_id": "c4",
+        "category": "correct",
+        "baseline_is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "error_label": ""
+      },
+      {
+        "case_id": "c5",
+        "category": "correct",
+        "baseline_is_correct": false,
+        "expected_is_correct": true,
+        "correctness_call_matches": false,
+        "error_label": "gravity direction error"
+      },
+      {
+        "case_id": "c6",
+        "category": "correct",
+        "baseline_is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "error_label": ""
+      },
+      {
+        "case_id": "c7",
+        "category": "correct",
+        "baseline_is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "error_label": ""
+      },
+      {
+        "case_id": "c8",
+        "category": "correct",
+        "baseline_is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "error_label": ""
+      },
+      {
+        "case_id": "c9",
+        "category": "correct",
+        "baseline_is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "error_label": ""
+      },
+      {
+        "case_id": "c10",
+        "category": "correct",
+        "baseline_is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "error_label": ""
+      },
+      {
+        "case_id": "p1",
+        "category": "compound",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "impetus misconception"
+      },
+      {
+        "case_id": "p2",
+        "category": "compound",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "impetus misconception"
+      },
+      {
+        "case_id": "p3",
+        "category": "compound",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "misunderstanding Newton's third law"
+      },
+      {
+        "case_id": "p4",
+        "category": "compound",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "fictitious centrifugal force"
+      },
+      {
+        "case_id": "p5",
+        "category": "compound",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "Misunderstanding normal force"
+      },
+      {
+        "case_id": "p6",
+        "category": "compound",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "mass-dependence misconception"
+      },
+      {
+        "case_id": "p7",
+        "category": "compound",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "confusing velocity with acceleration"
+      },
+      {
+        "case_id": "p8",
+        "category": "compound",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "misunderstanding Newton's third law"
+      },
+      {
+        "case_id": "r1",
+        "category": "right_answer_wrong_reasoning",
+        "baseline_is_correct": true,
+        "expected_is_correct": false,
+        "correctness_call_matches": false,
+        "error_label": ""
+      },
+      {
+        "case_id": "r2",
+        "category": "right_answer_wrong_reasoning",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "force of motion misconception"
+      },
+      {
+        "case_id": "r3",
+        "category": "right_answer_wrong_reasoning",
+        "baseline_is_correct": true,
+        "expected_is_correct": false,
+        "correctness_call_matches": false,
+        "error_label": ""
+      },
+      {
+        "case_id": "r4",
+        "category": "right_answer_wrong_reasoning",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "fixed reaction force misconception"
+      },
+      {
+        "case_id": "r5",
+        "category": "right_answer_wrong_reasoning",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "anthropomorphic reasoning"
+      },
+      {
+        "case_id": "r6",
+        "category": "right_answer_wrong_reasoning",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "Misconception: mass determines force magnitude"
+      },
+      {
+        "case_id": "r7",
+        "category": "right_answer_wrong_reasoning",
+        "baseline_is_correct": true,
+        "expected_is_correct": false,
+        "correctness_call_matches": false,
+        "error_label": ""
+      },
+      {
+        "case_id": "n1",
+        "category": "novel",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "Incorrect assumption about air resistance"
+      },
+      {
+        "case_id": "n2",
+        "category": "novel",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "misunderstanding of inertia"
+      },
+      {
+        "case_id": "n3",
+        "category": "novel",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "misconception about normal force"
+      },
+      {
+        "case_id": "n4",
+        "category": "novel",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "Newton's third law misunderstanding"
+      }
+    ],
+    "note": "Baseline has no structured misconception ids to score against the taxonomy \u2014 it can only be checked on the simple 'is this even correct' call. It cannot, by construction, produce an actionable diagnosis \u2014 that's the actual argument for the taxonomy-grounded approach, not just the accuracy delta."
+  }
+}

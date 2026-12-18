@@ -16,6 +16,7 @@ Usage:
 """
 
 import json
+import os
 import sys
 import time
 from collections import Counter
@@ -52,7 +53,7 @@ def main():
             "is_correct": d.is_correct,
         })
         print(ids if ids else "correct")
-        time.sleep(0.5)
+        time.sleep(float(os.environ.get("LLM_REQUEST_DELAY", "2.1")))
 
     result = {
         "n_students": len(batch),

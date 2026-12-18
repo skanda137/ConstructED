@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 
 import streamlit as st
@@ -9,17 +10,42 @@ DATA_DIR = Path(__file__).parent.parent / "data"
 
 st.set_page_config(page_title="Misconception Radar", page_icon="🎯", layout="wide")
 
+# Community Cloud stores top-level secrets here; export only the supported settings.
+try:
+    for setting in ("LLM_API_KEY", "LLM_PROVIDER", "LLM_MODEL", "LLM_BASE_URL"):
+        if setting in st.secrets and setting not in os.environ:
+            os.environ[setting] = str(st.secrets[setting])
+except FileNotFoundError:
+    pass
+
+api_ready = bool(os.environ.get("LLM_API_KEY"))
+if not api_ready:
+    st.info("Live diagnosis needs a model API key. You can still explore the questions and saved benchmark.")
+
+
+def show_model_error(error):
+    # Provider exceptions may include request details. Keep those out of the public page.
+    if isinstance(error, (ValueError, TypeError, KeyError, AttributeError)):
+        st.error("The model returned an invalid diagnosis. Please try again.")
+    else:
+        st.error("Diagnosis could not finish. Check the model configuration, connection, and provider quota, then retry.")
+
+
 st.title("🎯 Misconception Radar")
 st.caption(
     "Diagnoses *why* a conceptual physics answer is wrong — including compound "
-    "and right-answer-wrong-reasoning cases — then checks whether a Socratic "
-    "nudge actually resolved it."
+    "and right-answer-wrong-reasoning cases — then checks whether the next reply "
+    "shows improved reasoning."
 )
 
 taxonomy = load_misconceptions()
 questions = load_questions()["questions"]
 
 with st.sidebar:
+    if api_ready:
+        st.caption(f"Live provider: {os.environ.get('LLM_SERVICE', os.environ.get('LLM_PROVIDER', 'Configured provider'))}")
+        if os.environ.get("LLM_MODEL"):
+            st.caption(f"Model: {os.environ['LLM_MODEL']}")
     st.subheader("About")
     st.write(
         "Built for ConstructEd 2026. Misconception taxonomy mapped to exact "
@@ -31,9 +57,10 @@ with st.sidebar:
     eval_path = DATA_DIR / "eval_results.json"
     if eval_path.exists():
         results = json.loads(eval_path.read_text())
-        st.subheader("Benchmark accuracy")
-        st.metric("Exact-match rate", f"{results['taxonomy_classifier']['overall_exact_match_rate']:.0%}")
+        st.subheader("Saved synthetic benchmark")
+        st.metric("Exact-match rate", f"{results['taxonomy_classifier']['overall_exact_match_rate']:.1%}")
         st.caption(f"on {results['n_cases']} labeled synthetic cases — see eval.py")
+        st.caption("Saved historical results; these do not benchmark the currently selected live model.")
     else:
         st.info("Run `python3 eval.py` to populate benchmark metrics here.")
 
@@ -71,20 +98,30 @@ with tab_student:
         st.session_state.diagnosis = None
         st.session_state.followup_diagnosis = None
 
-    if st.button("Diagnose", type="primary"):
+    current_inputs = (q_prompt, q_correct, student_answer)
+    if st.session_state.get("diagnosed_inputs") != current_inputs:
+        st.session_state.diagnosis = None
+        st.session_state.followup_diagnosis = None
+        st.session_state.pop("student_reply", None)
+
+    if st.button("Diagnose", type="primary", disabled=not api_ready):
         if not student_answer.strip() or not q_prompt.strip() or not q_correct.strip():
             st.warning("Fill in the question, correct answer, and student answer first.")
         else:
             with st.spinner("Analyzing reasoning..."):
                 try:
+                    st.session_state.diagnosis = None
+                    st.session_state.followup_diagnosis = None
+                    st.session_state.pop("student_reply", None)
                     result = diagnose(q_prompt, q_correct, student_answer)
+                    st.session_state.diagnosed_inputs = current_inputs
                     st.session_state.diagnosis = result
                     st.session_state.followup_diagnosis = None
                     st.session_state.q_prompt = q_prompt
                     st.session_state.q_correct = q_correct
                     st.session_state.original_answer = student_answer
-                except RuntimeError as e:
-                    st.error(str(e))
+                except Exception as e:
+                    show_model_error(e)
 
     result = st.session_state.diagnosis
     if result:
@@ -100,6 +137,9 @@ with tab_student:
         else:
             st.warning("Model returned no misconceptions but did not mark the answer correct — check raw output below.")
 
+        if result.misconceptions:
+            st.caption("Confidence is reported by the model and has not been calibrated against real student data.")
+
         if result.socratic_followup:
             st.markdown("---")
             st.markdown("**Socratic follow-up for the student:**")
@@ -110,17 +150,24 @@ with tab_student:
                 key="student_reply",
                 height=100,
             )
-            if st.button("Re-diagnose after reply"):
+            if st.session_state.get("checked_reply") != student_reply:
+                st.session_state.followup_diagnosis = None
+            if st.button("Re-diagnose after reply", disabled=not api_ready):
                 if student_reply.strip():
                     with st.spinner("Checking if the nudge worked..."):
-                        followup = diagnose_followup(
-                            st.session_state.q_prompt,
-                            st.session_state.q_correct,
-                            st.session_state.original_answer,
-                            result,
-                            student_reply,
-                        )
-                        st.session_state.followup_diagnosis = followup
+                        try:
+                            followup = diagnose_followup(
+                                st.session_state.q_prompt,
+                                st.session_state.q_correct,
+                                st.session_state.original_answer,
+                                result,
+                                student_reply,
+                            )
+                            st.session_state.followup_diagnosis = followup
+                            st.session_state.checked_reply = student_reply
+                        except Exception as e:
+                            st.session_state.followup_diagnosis = None
+                            show_model_error(e)
                 else:
                     st.warning("Enter the student's reply first.")
 
@@ -138,7 +185,7 @@ with tab_student:
                 st.markdown("**After:**")
                 st.write(sorted(after_ids) or "✅ correct")
             if fu.is_correct and not result.is_correct:
-                st.success("🎉 Misconception resolved after the Socratic nudge.")
+                st.success("The reply now appears to use sound reasoning. Lasting understanding has not been measured.")
             elif after_ids == before_ids:
                 st.warning("⚠️ Same misconception(s) persist — the nudge didn't land.")
             else:
@@ -156,40 +203,11 @@ with tab_student:
 # TEACHER RADAR VIEW TAB
 # ----------------------------------------------------------------------------
 with tab_teacher:
-    st.markdown(
-        "Shows **which misconceptions are dragging down the whole class**, not just one "
-        "student at a time — a radar/heatmap view over a batch of responses."
-    )
+    st.markdown("Misconception frequency across **25 simulated student responses**. This is demo data, not a real classroom study.")
 
     results_path = DATA_DIR / "classroom_results.json"
     if not results_path.exists():
-        st.warning(
-            "No precomputed classroom results yet. Run `python3 scripts/precompute_classroom.py` "
-            "with your API key set, or click below to run it live now (25 LLM calls)."
-        )
-        if st.button("Run live analysis on the 25-student batch now"):
-            with st.spinner("Diagnosing 25 student responses — this calls the LLM 25 times..."):
-                batch = json.loads((DATA_DIR / "classroom_batch.json").read_text())["responses"]
-                q_by_id = {q["id"]: q for q in questions}
-                from collections import Counter
-                counter = Counter()
-                per_student = []
-                for resp in batch:
-                    q = q_by_id[resp["question_id"]]
-                    try:
-                        d = diagnose(q["prompt"], q["correct_answer"], resp["answer"])
-                    except RuntimeError as e:
-                        st.error(str(e))
-                        st.stop()
-                    for mid in d.misconception_ids:
-                        counter[mid] += 1
-                    per_student.append({
-                        "student_id": resp["student_id"], "question_id": resp["question_id"],
-                        "misconceptions": d.misconception_ids, "is_correct": d.is_correct,
-                    })
-                result = {"n_students": len(batch), "misconception_frequency": dict(counter), "per_student": per_student}
-                results_path.write_text(json.dumps(result, indent=2))
-                st.rerun()
+        st.info("The teacher chart will appear after classroom analysis has been generated. Run the classroom precompute script with a model API key before deploying.")
     else:
         results = json.loads(results_path.read_text())
         freq = results["misconception_frequency"]
@@ -216,10 +234,6 @@ with tab_teacher:
         st.markdown("**Raw counts:**")
         for mid, count in sorted(freq.items(), key=lambda x: -x[1]):
             st.write(f"- {name_by_id.get(mid, mid)}: **{count}** / {results['n_students']} students")
-
-        if st.button("Re-run live (refresh the numbers above)"):
-            results_path.unlink()
-            st.rerun()
 
         with st.expander("Per-student breakdown"):
             st.json(results["per_student"])

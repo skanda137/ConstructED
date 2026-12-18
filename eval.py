@@ -26,7 +26,9 @@ inside a sandboxed/offline environment.
 """
 
 import json
+import os
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 from app.classifier import diagnose, naive_baseline_diagnose, load_misconceptions, load_questions
@@ -51,6 +53,9 @@ def run_taxonomy_classifier(case: dict, questions_by_id: dict) -> dict:
         "expected": sorted(expected),
         "predicted": sorted(predicted),
         "exact_match": predicted == expected,
+        "is_correct": d.is_correct,
+        "expected_is_correct": not expected,
+        "correctness_call_matches": d.is_correct == (not expected),
         "explanation": d.explanation,
     }
 
@@ -87,11 +92,9 @@ def macro_f1_and_per_class(records: list[dict], known_ids: list[str]) -> dict:
                 fn += 1
         precision = tp / (tp + fp) if (tp + fp) else None
         recall = tp / (tp + fn) if (tp + fn) else None
-        f1 = (
-            2 * precision * recall / (precision + recall)
-            if precision and recall and (precision + recall) > 0
-            else None
-        )
+        # A supported class with no true positives has F1=0, not missing F1.
+        denominator = 2 * tp + fp + fn
+        f1 = 2 * tp / denominator if denominator else None
         per_class[mid] = {"tp": tp, "fp": fp, "fn": fn, "precision": precision, "recall": recall, "f1": f1}
 
     scored = [c["f1"] for c in per_class.values() if c["f1"] is not None]
@@ -135,13 +138,14 @@ def main():
         try:
             tr = run_taxonomy_classifier(case, questions_by_id)
             taxonomy_results.append(tr)
+            time.sleep(float(os.environ.get("LLM_REQUEST_DELAY", "2.1")))
             br = run_baseline(case, questions_by_id)
             baseline_results.append(br)
             print("ok" if tr["exact_match"] else f"MISS (expected {tr['expected']}, got {tr['predicted']})")
         except Exception as e:
             print(f"ERROR: {e}")
             failed_cases.append({"case_id": case["id"], "error": str(e)})
-        time.sleep(0.5)  # be polite to rate limits
+        time.sleep(float(os.environ.get("LLM_REQUEST_DELAY", "2.1")))
 
     if not taxonomy_results:
         raise RuntimeError("All cases failed — see failed_cases for errors")
@@ -173,11 +177,17 @@ def main():
         print(f"WARNING: categories with zero successful cases: {zero_success}")
 
     report = {
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "provider": os.environ.get("LLM_PROVIDER", "anthropic"),
+        "model": os.environ.get("LLM_MODEL", "gpt-4o-mini") if os.environ.get("LLM_PROVIDER") == "openai" else "claude-sonnet-4-5",
         "n_cases": len(cases),
+        "metric_note": "Both correctness accuracies use all cases as denominator; failed or missing predictions count as incorrect. F1 uses returned diagnoses only.",
         "n_failed": len(failed_cases),
         "failed_cases": failed_cases,
         "taxonomy_classifier": {
             "overall_exact_match_rate": exact_match_rate,
+            "correctness_call_accuracy": sum(r["correctness_call_matches"] for r in taxonomy_results) / len(cases),
+            "n_successful": len(taxonomy_results),
             "exact_match_rate_by_category": category_rates,
             "macro_f1": metrics["macro_f1"],
             "per_misconception": metrics["per_class"],
@@ -186,12 +196,11 @@ def main():
         },
         "naive_baseline": {
             "correctness_call_accuracy": baseline_correctness_rate,
+            "n_successful": len(baseline_results),
             "raw_results": baseline_results,
-            "note": "Baseline has no structured misconception ids to score against the "
-                    "taxonomy — it can only be checked on the simple 'is this even "
-                    "correct' call. It cannot, by construction, produce an actionable "
-                    "diagnosis — that's the actual argument for the taxonomy-grounded "
-                    "approach, not just the accuracy delta.",
+            "note": "Baseline produces free-text error labels and follow-up questions, "
+                    "rather than fixed taxonomy ids. Binary correctness accuracy is "
+                    "directly comparable; exact taxonomy-set agreement is not.",
         },
     }
 
@@ -200,6 +209,7 @@ def main():
         json.dump(report, f, indent=2)
 
     print("\n--- SUMMARY ---")
+    print(f"Taxonomy correct/incorrect accuracy: {report['taxonomy_classifier']['correctness_call_accuracy']:.1%}")
     print(f"Taxonomy classifier exact-match rate: {exact_match_rate:.1%}")
     print(f"By category: {json.dumps(category_rates, indent=2)}")
     print(f"Macro F1 (known misconceptions): {metrics['macro_f1']}")

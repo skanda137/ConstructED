@@ -1,0 +1,37 @@
+{
+  "note": "Four fresh authored examples for manual smoke testing. Separate from the original 42-case benchmark; not real student data.",
+  "cases": [
+    {
+      "id": "elevator",
+      "question": "An elevator rises at a constant velocity. Is the upward cable force greater than, equal to, or less than the elevator's weight? Why?",
+      "correct_answer": "Equal: constant velocity means zero acceleration and zero net force.",
+      "student_answer": "Greater, because it needs an upward net force to keep moving upward.",
+      "expected_misconceptions": ["motion_implies_force"],
+      "reply": "They must balance. It is already moving, and constant velocity means no net force."
+    },
+    {
+      "id": "ice_puck",
+      "question": "A puck is pushed once on perfectly frictionless level ice, then released. What happens to its horizontal speed?",
+      "correct_answer": "It stays constant because there is no horizontal net force after release.",
+      "student_answer": "It gradually stops because the force stored in the puck gets used up.",
+      "expected_misconceptions": ["impetus_force"],
+      "reply": "The push does not stay inside it. With no horizontal force it keeps a constant horizontal velocity."
+    },
+    {
+      "id": "moon_drop",
+      "question": "On the airless Moon, a hammer and feather are released from rest at the same height. Which lands first? Explain.",
+      "correct_answer": "They arrive together: at the same location gravitational acceleration is independent of mass.",
+      "student_answer": "The hammer lands first because its greater mass makes it accelerate faster.",
+      "expected_misconceptions": ["heavier_falls_faster"],
+      "reply": "Both have the same gravitational acceleration; the greater force on the hammer is accompanied by greater mass."
+    },
+    {
+      "id": "skaters",
+      "question": "Two skaters of different masses push off one another on frictionless ice. Compare the forces and their accelerations.",
+      "correct_answer": "The interaction forces are equal and opposite. The lighter skater has the larger acceleration magnitude because a=F/m.",
+      "student_answer": "They exert equal opposite forces, and the lighter skater accelerates more because the same force acts on less mass.",
+      "expected_misconceptions": [],
+      "reply": ""
+    }
+  ]
+}

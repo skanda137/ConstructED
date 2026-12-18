@@ -1,0 +1,79 @@
+"""API behavior tests. Provider calls are mocked; these tests spend no quota."""
+import os
+import time
+import unittest
+from unittest.mock import patch
+
+from fastapi.testclient import TestClient
+from app import dashboard_api as api
+from app.classifier import Diagnosis, MisconceptionHit
+
+
+class DashboardApiTests(unittest.TestCase):
+    def setUp(self):
+        self.client = TestClient(api.app)
+        api.sessions.clear()
+        self.environment = patch.dict(os.environ, {"LLM_API_KEY": "private-test-value", "LLM_SERVICE": "Test provider"})
+        self.environment.start()
+        self.addCleanup(self.environment.stop)
+
+    def test_bootstrap_keeps_keys_and_seed_reference_private(self):
+        response = self.client.get('/api/bootstrap')
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(len(response.json()['questions']), 8)
+        self.assertNotIn('private-test-value', response.text)
+        self.assertNotIn('correct_answer', response.text)
+
+    def test_seed_diagnosis_and_followup_use_server_context(self):
+        d = Diagnosis([MisconceptionHit('velocity_acceleration_confusion', 'Velocity and acceleration', .9)], False, 'Zero velocity is not zero acceleration.', 'What does gravity do?')
+        with patch.object(api, 'diagnose', return_value=d) as initial:
+            response = self.client.post('/api/diagnose', json={'question_id':'q1','answer':'It stops so acceleration is zero.'})
+        self.assertEqual(response.status_code, 200)
+        self.assertNotIn('raw_model_output', response.text)
+        self.assertIn('acceleration is still', initial.call_args.args[1])
+        session = response.json()['session_id']
+        with patch.object(api, 'diagnose_followup', return_value=Diagnosis(is_correct=True)) as followup:
+            checked = self.client.post('/api/followup', json={'session_id':session, 'reply':'Gravity still accelerates it down.'})
+        self.assertTrue(checked.json()['diagnosis']['is_correct'])
+        self.assertEqual(followup.call_args.args[2], 'It stops so acceleration is zero.')
+
+    def test_custom_reference_is_required_and_passed_to_classifier(self):
+        invalid = self.client.post('/api/diagnose', json={'question':'A custom question','answer':'An answer'})
+        self.assertEqual(invalid.status_code, 422)
+        with patch.object(api, 'diagnose', return_value=Diagnosis(is_correct=True)) as diagnose:
+            valid = self.client.post('/api/diagnose', json={'question':'An elevator rises steadily?','reference':'Zero net force.','answer':'Forces balance.'})
+        self.assertEqual(valid.status_code, 200)
+        self.assertEqual(diagnose.call_args.args, ('An elevator rises steadily?', 'Zero net force.', 'Forces balance.'))
+
+    def test_no_key_and_empty_answer_cannot_call_model(self):
+        with patch.object(api, 'diagnose') as diagnose:
+            self.assertEqual(self.client.post('/api/diagnose', json={'question_id':'q1','answer':'   '}).status_code, 422)
+            with patch.dict(os.environ, {'LLM_API_KEY':''}):
+                self.assertEqual(self.client.post('/api/diagnose', json={'question_id':'q1','answer':'Something'}).status_code, 503)
+            diagnose.assert_not_called()
+
+    def test_rate_limit_message_does_not_leak_provider_details(self):
+        error = RuntimeError('secret provider detail private-test-value')
+        error.status_code = 429
+        with patch.object(api, 'diagnose', side_effect=error):
+            response = self.client.post('/api/diagnose', json={'question_id':'q1','answer':'An answer'})
+        self.assertEqual(response.status_code, 429)
+        self.assertIn('allowance', response.json()['detail'])
+        self.assertNotIn('private-test-value', response.text)
+
+    def test_expired_followup_requires_new_diagnosis(self):
+        api.sessions['expired-session'] = (time.monotonic()-3601, 'q', 'r', 'a', Diagnosis())
+        with patch.object(api, 'diagnose_followup') as followup:
+            response = self.client.post('/api/followup', json={'session_id':'expired-session','reply':'My reply'})
+        self.assertEqual(response.status_code, 410)
+        followup.assert_not_called()
+
+    def test_invalid_model_json_is_recoverable(self):
+        with patch.object(api, 'diagnose', side_effect=ValueError('bad JSON')):
+            response = self.client.post('/api/diagnose', json={'question_id':'q1','answer':'An answer'})
+        self.assertEqual(response.status_code, 502)
+        self.assertIn('try again', response.json()['detail'])
+
+
+if __name__ == '__main__':
+    unittest.main()
