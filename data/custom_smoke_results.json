@@ -1,0 +1,74 @@
+{
+  "generated_at": "2026-12-18T17:55:54.481813+00:00",
+  "note": "Live results on fresh authored examples, not a classroom validation study.",
+  "cases": [
+    {
+      "case_id": "elevator",
+      "expected": [
+        "motion_implies_force"
+      ],
+      "predicted": [
+        "motion_implies_force"
+      ],
+      "is_correct": false,
+      "explanation": "The student assumes that a constant upward net force is required to keep the elevator moving at constant velocity, confusing the need for force with the presence of motion.",
+      "followup": "If the cable were to suddenly provide no net upward force, what would happen to the elevator\u2019s speed?",
+      "exact_match": true,
+      "after": {
+        "predicted": [],
+        "is_correct": true,
+        "explanation": "The student now correctly states that constant velocity implies balanced forces, indicating the original motion\u2011implies\u2011force misconception has been resolved."
+      },
+      "status": "completed"
+    },
+    {
+      "case_id": "ice_puck",
+      "expected": [
+        "impetus_force"
+      ],
+      "predicted": [
+        "impetus_force",
+        "motion_implies_force"
+      ],
+      "is_correct": false,
+      "explanation": "The student assumes the puck contains a \u201cstored force\u201d that runs out, implying that motion requires an internal force that dissipates, rather than recognizing that no net external force means constant velocity.",
+      "followup": "If no external force ever acts on the puck after it\u2019s released, what could cause its speed to decrease?",
+      "exact_match": false,
+      "after": {
+        "predicted": [],
+        "is_correct": true,
+        "explanation": "The student now states that without any horizontal force the puck maintains a constant horizontal velocity, showing they have abandoned the idea of an internal \u2018impetus\u2019 and the belief that motion requires a continual force."
+      },
+      "status": "completed"
+    },
+    {
+      "case_id": "moon_drop",
+      "expected": [
+        "heavier_falls_faster"
+      ],
+      "predicted": [
+        "heavier_falls_faster"
+      ],
+      "is_correct": false,
+      "explanation": "The student equates greater mass with a larger gravitational acceleration, overlooking that on the Moon all objects experience the same gravitational acceleration regardless of mass.",
+      "followup": "How does the gravitational force on the hammer compare to that on the feather, and what does that tell you about the acceleration each experiences?",
+      "exact_match": true,
+      "after": {
+        "predicted": [],
+        "is_correct": true,
+        "explanation": "The student now correctly states that both objects have the same gravitational acceleration, recognizing that the larger force on the hammer is balanced by its larger mass."
+      },
+      "status": "completed"
+    },
+    {
+      "case_id": "skaters",
+      "expected": [],
+      "predicted": [],
+      "is_correct": true,
+      "explanation": "The student correctly applied Newton's third law (equal and opposite forces) and Newton's second law (a = F/m) to explain why the lighter skater has the larger acceleration.",
+      "followup": "",
+      "exact_match": true,
+      "status": "completed"
+    }
+  ]
+}

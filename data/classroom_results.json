@@ -1,0 +1,215 @@
+{
+  "n_students": 25,
+  "misconception_frequency": {
+    "motion_implies_force": 7,
+    "impetus_force": 4,
+    "mass_implies_force": 4,
+    "centrifugal_force": 3,
+    "novel": 1,
+    "velocity_acceleration_confusion": 2,
+    "heavier_falls_faster": 2,
+    "obstacles_no_force": 2,
+    "only_active_agents_exert_force": 2
+  },
+  "per_student": [
+    {
+      "student_id": "S01",
+      "question_id": "q2",
+      "misconceptions": [
+        "motion_implies_force"
+      ],
+      "is_correct": false
+    },
+    {
+      "student_id": "S02",
+      "question_id": "q2",
+      "misconceptions": [
+        "motion_implies_force"
+      ],
+      "is_correct": false
+    },
+    {
+      "student_id": "S03",
+      "question_id": "q2",
+      "misconceptions": [],
+      "is_correct": true
+    },
+    {
+      "student_id": "S04",
+      "question_id": "q2",
+      "misconceptions": [],
+      "is_correct": true
+    },
+    {
+      "student_id": "S05",
+      "question_id": "q2",
+      "misconceptions": [
+        "impetus_force",
+        "motion_implies_force"
+      ],
+      "is_correct": false
+    },
+    {
+      "student_id": "S06",
+      "question_id": "q4",
+      "misconceptions": [
+        "mass_implies_force"
+      ],
+      "is_correct": false
+    },
+    {
+      "student_id": "S07",
+      "question_id": "q4",
+      "misconceptions": [
+        "mass_implies_force"
+      ],
+      "is_correct": false
+    },
+    {
+      "student_id": "S08",
+      "question_id": "q4",
+      "misconceptions": [],
+      "is_correct": true
+    },
+    {
+      "student_id": "S09",
+      "question_id": "q4",
+      "misconceptions": [
+        "mass_implies_force"
+      ],
+      "is_correct": false
+    },
+    {
+      "student_id": "S10",
+      "question_id": "q5",
+      "misconceptions": [
+        "centrifugal_force"
+      ],
+      "is_correct": false
+    },
+    {
+      "student_id": "S11",
+      "question_id": "q5",
+      "misconceptions": [
+        "novel"
+      ],
+      "is_correct": false
+    },
+    {
+      "student_id": "S12",
+      "question_id": "q5",
+      "misconceptions": [
+        "centrifugal_force",
+        "impetus_force"
+      ],
+      "is_correct": false
+    },
+    {
+      "student_id": "S13",
+      "question_id": "q5",
+      "misconceptions": [
+        "centrifugal_force",
+        "motion_implies_force"
+      ],
+      "is_correct": false
+    },
+    {
+      "student_id": "S14",
+      "question_id": "q1",
+      "misconceptions": [
+        "velocity_acceleration_confusion"
+      ],
+      "is_correct": false
+    },
+    {
+      "student_id": "S15",
+      "question_id": "q1",
+      "misconceptions": [],
+      "is_correct": true
+    },
+    {
+      "student_id": "S16",
+      "question_id": "q1",
+      "misconceptions": [
+        "velocity_acceleration_confusion",
+        "motion_implies_force"
+      ],
+      "is_correct": false
+    },
+    {
+      "student_id": "S17",
+      "question_id": "q3",
+      "misconceptions": [
+        "heavier_falls_faster",
+        "mass_implies_force"
+      ],
+      "is_correct": false
+    },
+    {
+      "student_id": "S18",
+      "question_id": "q3",
+      "misconceptions": [],
+      "is_correct": true
+    },
+    {
+      "student_id": "S19",
+      "question_id": "q3",
+      "misconceptions": [
+        "heavier_falls_faster"
+      ],
+      "is_correct": false
+    },
+    {
+      "student_id": "S20",
+      "question_id": "q6",
+      "misconceptions": [
+        "impetus_force",
+        "motion_implies_force"
+      ],
+      "is_correct": false
+    },
+    {
+      "student_id": "S21",
+      "question_id": "q6",
+      "misconceptions": [],
+      "is_correct": true
+    },
+    {
+      "student_id": "S22",
+      "question_id": "q6",
+      "misconceptions": [
+        "impetus_force",
+        "motion_implies_force"
+      ],
+      "is_correct": false
+    },
+    {
+      "student_id": "S23",
+      "question_id": "q7",
+      "misconceptions": [
+        "obstacles_no_force",
+        "only_active_agents_exert_force"
+      ],
+      "is_correct": false
+    },
+    {
+      "student_id": "S24",
+      "question_id": "q7",
+      "misconceptions": [],
+      "is_correct": true
+    },
+    {
+      "student_id": "S25",
+      "question_id": "q8",
+      "misconceptions": [
+        "obstacles_no_force",
+        "only_active_agents_exert_force"
+      ],
+      "is_correct": false
+    }
+  ],
+  "generated_at": "2026-12-18T18:11:11.909002+00:00",
+  "provider": "Groq OpenAI-compatible endpoint",
+  "model": "openai/gpt-oss-120b",
+  "note": "25 simulated responses analyzed by the actual model; not real student observations."
+}

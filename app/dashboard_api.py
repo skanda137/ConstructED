@@ -1,0 +1,129 @@
+"""Local dashboard API. Provider keys and reference reasoning stay on the server."""
+import json
+import os
+import secrets
+import threading
+import time
+from dataclasses import asdict
+from pathlib import Path
+
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field, model_validator
+
+from app.classifier import diagnose, diagnose_followup, load_misconceptions, load_questions
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+DIST = ROOT / "dashboard/dist"
+app = FastAPI(title="Misconception Radar", docs_url=None, redoc_url=None)
+sessions = {}
+session_lock = threading.Lock()
+capacity = threading.BoundedSemaphore(2)
+
+
+class AnswerRequest(BaseModel):
+    question_id: str | None = None
+    question: str = Field(default="", max_length=3000)
+    reference: str = Field(default="", max_length=5000)
+    answer: str = Field(min_length=1, max_length=12000)
+
+    @model_validator(mode="after")
+    def complete(self):
+        if not self.answer.strip():
+            raise ValueError("Write an answer first.")
+        if not self.question_id and (not self.question.strip() or not self.reference.strip()):
+            raise ValueError("Custom questions need a question and reference reasoning.")
+        return self
+
+
+class ReplyRequest(BaseModel):
+    session_id: str = Field(min_length=10, max_length=100)
+    reply: str = Field(min_length=1, max_length=12000)
+
+
+def model_call(function, *args):
+    if not os.environ.get("LLM_API_KEY"):
+        raise HTTPException(503, "Connect a model API key on the server to analyze answers.")
+    if not capacity.acquire(blocking=False):
+        raise HTTPException(429, "Two analyses are already running. Please try again shortly.")
+    try:
+        return function(*args)
+    except Exception as error:
+        if getattr(error, "status_code", None) == 429:
+            raise HTTPException(429, "The AI provider's request allowance is temporarily exhausted. Wait for quota to replenish, then try again.") from None
+        if getattr(error, "status_code", None) in (401, 403):
+            raise HTTPException(503, "The AI provider did not accept the server's key or model access. Check provider settings.") from None
+        if isinstance(error, (ValueError, TypeError, KeyError, AttributeError)):
+            raise HTTPException(502, "The model returned an incomplete diagnosis. Please try again.") from None
+        raise HTTPException(503, "The AI provider could not finish this analysis. Check the connection and try again.") from None
+    finally:
+        capacity.release()
+
+
+@app.get("/api/bootstrap")
+def bootstrap():
+    taxonomy = load_misconceptions()
+    classroom_path = DATA / "classroom_results.json"
+    return {
+        "ready": bool(os.environ.get("LLM_API_KEY")),
+        "provider": os.environ.get("LLM_SERVICE", "Configured model"),
+        "model": os.environ.get("LLM_MODEL", ""),
+        "questions": [{"id": q["id"], "prompt": q["prompt"]} for q in load_questions()["questions"]],
+        "taxonomy": taxonomy["misconceptions"],
+        "classroom": json.loads(classroom_path.read_text(encoding="utf-8")) if classroom_path.exists() else None,
+    }
+
+
+@app.post("/api/diagnose")
+def analyze(body: AnswerRequest):
+    if body.question_id:
+        question = next((q for q in load_questions()["questions"] if q["id"] == body.question_id), None)
+        if not question:
+            raise HTTPException(422, "Choose a question from the question bank.")
+        prompt, reference = question["prompt"], question["correct_answer"]
+    else:
+        prompt, reference = body.question.strip(), body.reference.strip()
+    diagnosis = model_call(diagnose, prompt, reference, body.answer.strip())
+    session_id = secrets.token_urlsafe(24)
+    with session_lock:
+        expired = [sid for sid, state in sessions.items() if time.monotonic() - state[0] > 3600]
+        for sid in expired:
+            sessions.pop(sid, None)
+        while len(sessions) >= 256:
+            sessions.pop(next(iter(sessions)))
+        sessions[session_id] = (time.monotonic(), prompt, reference, body.answer.strip(), diagnosis)
+    result = asdict(diagnosis)
+    result.pop("raw_model_output", None)
+    return {"session_id": session_id, "diagnosis": result}
+
+
+@app.post("/api/followup")
+def followup(body: ReplyRequest):
+    if not body.reply.strip():
+        raise HTTPException(422, "Write your reply first.")
+    with session_lock:
+        state = sessions.get(body.session_id)
+    if state is None or time.monotonic() - state[0] > 3600:
+        raise HTTPException(410, "This diagnosis session expired. Analyze the original answer again.")
+    _, prompt, reference, original, diagnosis = state
+    result = asdict(model_call(diagnose_followup, prompt, reference, original, diagnosis, body.reply.strip()))
+    result.pop("raw_model_output", None)
+    return {"diagnosis": result}
+
+
+@app.get("/api/health")
+def health():
+    return {"status": "ok"}
+
+
+if (DIST / "assets").exists():
+    app.mount("/assets", StaticFiles(directory=DIST / "assets"), name="assets")
+
+
+@app.get("/")
+def index():
+    if not (DIST / "index.html").exists():
+        raise HTTPException(503, "Build the dashboard first: cd dashboard, npm install, npm run build.")
+    return FileResponse(DIST / "index.html")

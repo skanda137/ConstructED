@@ -1,0 +1,13 @@
+{
+  "method": "Streamlit AppTest using real model calls, no mocks",
+  "provider": "https://integrate.api.nvidia.com/v1",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "case_id": "elevator",
+  "initial_labels": [
+    "motion_implies_force"
+  ],
+  "followup_is_correct": true,
+  "followup_labels": [],
+  "followup_explanation": "The student now correctly recognizes that constant velocity implies zero net force, and that the cable force and weight must balance. The original misconception that motion requires an active upward force is resolved.",
+  "teacher_chart_rendered": true
+}
