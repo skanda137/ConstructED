@@ -143,18 +143,34 @@ def main():
             failed_cases.append({"case_id": case["id"], "error": str(e)})
         time.sleep(0.5)  # be polite to rate limits
 
+    if not taxonomy_results:
+        raise RuntimeError("All cases failed — see failed_cases for errors")
+
     exact_match_rate = sum(r["exact_match"] for r in taxonomy_results) / len(cases)
     metrics = macro_f1_and_per_class(taxonomy_results, known_ids)
     novel_stats = novel_detection_stats(taxonomy_results)
-    baseline_correctness_rate = sum(r["correctness_call_matches"] for r in baseline_results) / len(baseline_results)
+    if baseline_results:
+        baseline_correctness_rate = sum(r["correctness_call_matches"] for r in baseline_results) / len(cases)
+    else:
+        baseline_correctness_rate = None
+        print("WARNING: no baseline results; baseline accuracy is None.")
 
     # Per-category exact-match breakdown — this is the number that actually
     # matters: a classifier that aces "single" but face-plants on "compound"
     # and "right_answer_wrong_reasoning" is not actually diagnosing reasoning.
+    category_totals = {}
+    for c in cases:
+        category_totals[c["category"]] = category_totals.get(c["category"], 0) + 1
     by_category = {}
     for r in taxonomy_results:
         by_category.setdefault(r["category"], []).append(r["exact_match"])
-    category_rates = {cat: sum(v) / len(v) for cat, v in by_category.items()}
+    category_rates = {
+        cat: (sum(by_category[cat]) / total if cat in by_category else None)
+        for cat, total in category_totals.items()
+    }
+    zero_success = [cat for cat, rate in category_rates.items() if rate is None]
+    if zero_success:
+        print(f"WARNING: categories with zero successful cases: {zero_success}")
 
     report = {
         "n_cases": len(cases),
@@ -188,7 +204,8 @@ def main():
     print(f"By category: {json.dumps(category_rates, indent=2)}")
     print(f"Macro F1 (known misconceptions): {metrics['macro_f1']}")
     print(f"Novel-detection precision/recall: {novel_stats['precision']}, {novel_stats['recall']}")
-    print(f"Baseline 'is this correct' accuracy: {baseline_correctness_rate:.1%}")
+    baseline_str = "None" if baseline_correctness_rate is None else f"{baseline_correctness_rate:.1%}"
+    print(f"Baseline 'is this correct' accuracy: {baseline_str}")
     print(f"\nFull results written to {out_path}")
     print(f"Failed cases: {len(failed_cases)}/{len(cases)} {json.dumps(failed_cases, indent=2)}")
     if len(failed_cases) > 0.2 * len(cases):
