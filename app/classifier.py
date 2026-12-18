@@ -195,9 +195,9 @@ def _call_llm(prompt: str) -> str:
         return resp.content[0].text
     elif provider == "openai":
         from openai import OpenAI
-        client = OpenAI(api_key=api_key)
+        client = OpenAI(api_key=api_key, base_url=os.environ.get("LLM_BASE_URL"))
         resp = client.chat.completions.create(
-            model="gpt-4o-mini",
+            model=os.environ.get("LLM_MODEL", "gpt-4o-mini"),
             messages=[{"role": "user", "content": prompt}],
         )
         return resp.choices[0].message.content
