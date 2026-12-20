@@ -179,6 +179,7 @@ export function App() {
     [question, setQuestion] = useState(""),
     [reference, setReference] = useState(""),
     [answer, setAnswer] = useState("");
+  const [assessedText, setAssessedText] = useState("");
   const [result, setResult] = useState<Result | null>(null),
     [reply, setReply] = useState(""),
     [after, setAfter] = useState<Diagnosis | null>(null),
@@ -249,6 +250,7 @@ export function App() {
       );
       if (ticket !== pending.current) return;
       setResult(response);
+      setAssessedText(answer.trim());
       setHistory((h) =>
         [
           { label: custom ? question : titles[currentIndex], result: response },
@@ -285,7 +287,26 @@ export function App() {
         "/api/followup",
         { session_id: result.session_id, reply },
       );
-      if (ticket === pending.current) setAfter(response.diagnosis);
+      if (ticket === pending.current) {
+        if (
+          result.diagnosis.needs_clarification ||
+          after?.needs_clarification
+        ) {
+          setResult({ ...result, diagnosis: response.diagnosis });
+          setHistory((h) =>
+            h.map((item) =>
+              item.result.session_id === result.session_id
+                ? {
+                    ...item,
+                    result: { ...result, diagnosis: response.diagnosis },
+                  }
+                : item,
+            ),
+          );
+          setAssessedText(reply.trim());
+          setReply("");
+        } else setAfter(response.diagnosis);
+      }
     } catch (e) {
       if (ticket === pending.current) setError((e as Error).message);
     } finally {
@@ -705,11 +726,12 @@ export function App() {
                       ) : (
                         <DiagnosisView
                           result={result.diagnosis}
+                          studentText={assessedText}
                           reply={reply}
                           setReply={(value) => {
                             pending.current++;
                             setReply(value);
-                            setAfter(null);
+                            if (!after?.needs_clarification) setAfter(null);
                             setBusy(null);
                             setError("");
                           }}
@@ -741,9 +763,11 @@ export function App() {
                         <div key={item.result.session_id}>
                           <span>{item.label}</span>
                           <span>
-                            {item.result.diagnosis.is_correct
-                              ? "Sound reasoning"
-                              : `${item.result.diagnosis.misconceptions.length} concept${item.result.diagnosis.misconceptions.length === 1 ? "" : "s"} to revisit`}
+                            {item.result.diagnosis.needs_clarification
+                              ? "Needs clarification"
+                              : item.result.diagnosis.is_correct
+                                ? "Sound reasoning"
+                                : `${item.result.diagnosis.misconceptions.length} concept${item.result.diagnosis.misconceptions.length === 1 ? "" : "s"} to revisit`}
                           </span>
                           <span className="subtle">
                             {i === 0 ? "Latest" : "Earlier"}
@@ -813,8 +837,51 @@ export function App() {
   );
 }
 
+function EvidenceView({ result, text }: { result: Diagnosis; text: string }) {
+  if (!result.misconceptions.length) return null;
+  const ranges: { start: number; end: number; name: string }[] = [];
+  for (const hit of result.misconceptions) {
+    if (!hit.evidence_quote) continue;
+    let start = text.indexOf(hit.evidence_quote);
+    while (start !== -1) {
+      ranges.push({
+        start,
+        end: start + hit.evidence_quote.length,
+        name: hit.name ?? "Unfamiliar error",
+      });
+      start = text.indexOf(hit.evidence_quote, start + 1);
+    }
+  }
+  const edges = [
+    ...new Set([0, text.length, ...ranges.flatMap((r) => [r.start, r.end])]),
+  ].sort((a, b) => a - b);
+  return (
+    <section className="evidence-view" aria-label="Evidence in your words">
+      <h4>Evidence in your words</h4>
+      <p>
+        {edges.slice(0, -1).map((start, i) => {
+          const end = edges[i + 1];
+          const hits = ranges.filter((r) => r.start <= start && r.end >= end);
+          return hits.length ? (
+            <mark key={start} title={hits.map((h) => h.name).join("; ")}>
+              {text.slice(start, end)}
+            </mark>
+          ) : (
+            <span key={start}>{text.slice(start, end)}</span>
+          );
+        })}
+      </p>
+      <small>
+        Highlighted words support the model’s interpretation; that
+        interpretation can still be wrong.
+      </small>
+    </section>
+  );
+}
+
 function DiagnosisView({
   result,
+  studentText,
   reply,
   setReply,
   after,
@@ -822,12 +889,14 @@ function DiagnosisView({
   onSubmit,
 }: {
   result: Diagnosis;
+  studentText: string;
   reply: string;
   setReply: (v: string) => void;
   after: Diagnosis | null;
   busy: boolean;
   onSubmit: (e: FormEvent) => void;
 }) {
+  const active = after?.needs_clarification ? after : result;
   return (
     <div className="diagnosis-content">
       <div className={`diagnosis-verdict ${result.is_correct ? "sound" : ""}`}>
@@ -840,17 +909,22 @@ function DiagnosisView({
         </span>
         <div>
           <h3>
-            {result.is_correct
-              ? "Your reasoning looks sound."
-              : "An idea worth a second look."}
+            {result.needs_clarification
+              ? "Tell us a little more."
+              : result.is_correct
+                ? "Your reasoning looks sound."
+                : "An idea worth a second look."}
           </h3>
           <p>
-            {result.is_correct
-              ? "No misconception identified in this explanation."
-              : "Let’s look at what is behind your answer."}
+            {result.needs_clarification
+              ? "There isn’t enough reasoning to make a diagnosis yet."
+              : result.is_correct
+                ? "No misconception identified in this explanation."
+                : "Let’s look at what is behind your answer."}
           </p>
         </div>
       </div>
+      <EvidenceView result={result} text={studentText} />
       {result.misconceptions.map((hit) => (
         <div className="concept-hit" key={hit.id}>
           <div>
@@ -870,13 +944,22 @@ function DiagnosisView({
           Confidence is the model’s estimate, not a measured probability.
         </p>
       )}
-      {result.socratic_followup && (
+      {(active.socratic_followup || active.clarification_question) && (
         <form className="followup-form" onSubmit={onSubmit}>
           <h4>
-            <Sparkles size={16} />A question to think about
+            <Sparkles size={16} />
+            {active.needs_clarification
+              ? "Before we diagnose"
+              : "A question to think about"}
           </h4>
-          <blockquote>{result.socratic_followup}</blockquote>
-          <label htmlFor="followup-reply">What do you think now?</label>
+          <blockquote>
+            {active.clarification_question || active.socratic_followup}
+          </blockquote>
+          <label htmlFor="followup-reply">
+            {active.needs_clarification
+              ? "Explain your reasoning"
+              : "What do you think now?"}
+          </label>
           <textarea
             id="followup-reply"
             value={reply}
@@ -898,7 +981,9 @@ function DiagnosisView({
               </>
             ) : (
               <>
-                Check my new reasoning
+                {active.needs_clarification
+                  ? "Submit clarification"
+                  : "Check my new reasoning"}
                 <ArrowRight size={15} />
               </>
             )}
@@ -909,11 +994,17 @@ function DiagnosisView({
         <div className={`after-result ${after.is_correct ? "resolved" : ""}`}>
           <h4>
             {after.is_correct ? <Check size={18} /> : <RotateCcw size={18} />}{" "}
-            {after.is_correct
-              ? "A clearer understanding."
-              : "There’s more to explore."}
+            {after.needs_clarification
+              ? "More reasoning is needed."
+              : after.is_correct
+                ? "A clearer understanding."
+                : "There’s more to explore."}
           </h4>
           <p>{after.explanation}</p>
+          <EvidenceView result={after} text={reply.trim()} />
+          {after.clarification_question && (
+            <blockquote>{after.clarification_question}</blockquote>
+          )}
           {after.socratic_followup && (
             <blockquote>{after.socratic_followup}</blockquote>
           )}
@@ -930,7 +1021,10 @@ function Teacher({ data }: { data: Bootstrap }) {
   const [query, setQuery] = useState(""),
     [question, setQuestion] = useState("all"),
     [concept, setConcept] = useState("all");
-  const students = useMemo(() => data.classroom?.per_student ?? [], [data.classroom]);
+  const students = useMemo(
+    () => data.classroom?.per_student ?? [],
+    [data.classroom],
+  );
   const rows = useMemo(
     () =>
       students.filter(

@@ -165,3 +165,152 @@ test("an old response never replaces edited input", async ({ page }) => {
     page.getByRole("heading", { name: "An idea worth a second look." }),
   ).not.toBeVisible();
 });
+
+test("clarification abstains, then highlights the clarified reply", async ({
+  page,
+}) => {
+  const reply = "It stops, so acceleration is zero.";
+  await page.route("**/api/diagnose", (route) =>
+    route.fulfill({
+      json: {
+        session_id: "clarify-session",
+        diagnosis: {
+          misconceptions: [],
+          is_correct: null,
+          needs_clarification: true,
+          clarification_question: "Why do you think the acceleration is zero?",
+          explanation: "A bare answer does not show reasoning.",
+          socratic_followup: "",
+        },
+      },
+    }),
+  );
+  await page.route("**/api/followup", (route) =>
+    route.fulfill({
+      json: {
+        diagnosis: {
+          ...diagnosis,
+          needs_clarification: false,
+          clarification_question: "",
+          misconceptions: [
+            {
+              ...diagnosis.misconceptions[0],
+              evidence_quote: "stops, so acceleration is zero",
+            },
+          ],
+        },
+      },
+    }),
+  );
+  await page.goto("/");
+  await page.getByLabel("Your answer", { exact: true }).fill("zero");
+  await page.getByRole("button", { name: "Analyze my reasoning" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Tell us a little more." }),
+  ).toBeVisible();
+  await expect(page.locator(".session-history")).toContainText(
+    "Needs clarification",
+  );
+  await expect(page.locator(".concept-hit")).toHaveCount(0);
+  await page.getByLabel("Explain your reasoning").fill(reply);
+  await page.getByRole("button", { name: "Submit clarification" }).click();
+  await expect(
+    page.getByRole("heading", { name: "An idea worth a second look." }),
+  ).toBeVisible();
+  await expect(page.locator(".evidence-view mark")).toHaveText(
+    "stops, so acceleration is zero",
+  );
+  await expect(page.locator(".evidence-view p")).toHaveText(reply);
+  await expect(page.getByLabel("What do you think now?")).toHaveValue("");
+  await page.screenshot({
+    path: "../../../outputs/day23-evidence-desktop.png",
+    fullPage: true,
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.screenshot({
+    path: "../../../outputs/day23-evidence-mobile.png",
+    fullPage: true,
+  });
+});
+
+test("overlapping repeated quotes and markup are rendered safely", async ({
+  page,
+}) => {
+  const answer = "<script>alert(1)</script> stops stops";
+  await page.route("**/api/diagnose", (route) =>
+    route.fulfill({
+      json: {
+        session_id: "overlap-session",
+        diagnosis: {
+          ...diagnosis,
+          needs_clarification: false,
+          clarification_question: "",
+          misconceptions: [
+            { ...diagnosis.misconceptions[0], evidence_quote: "stops stops" },
+            {
+              id: "novel",
+              name: null,
+              confidence: 0.5,
+              evidence_quote: "stops",
+            },
+          ],
+        },
+      },
+    }),
+  );
+  await page.goto("/");
+  await page.getByLabel("Your answer", { exact: true }).fill(answer);
+  await page.getByRole("button", { name: "Analyze my reasoning" }).click();
+  await expect(page.locator(".evidence-view p")).toHaveText(answer);
+  await expect(page.locator(".evidence-view script")).toHaveCount(0);
+  await expect(page.locator(".evidence-view mark")).toHaveCount(3);
+});
+
+test("an ambiguous Socratic reply can itself be clarified", async ({
+  page,
+}) => {
+  let calls = 0;
+  await page.route("**/api/diagnose", (route) =>
+    route.fulfill({ json: { session_id: "later-clarification", diagnosis } }),
+  );
+  await page.route("**/api/followup", (route) => {
+    calls++;
+    return route.fulfill({
+      json: {
+        diagnosis:
+          calls === 1
+            ? {
+                misconceptions: [],
+                is_correct: null,
+                needs_clarification: true,
+                clarification_question: "What does your yes refer to?",
+                explanation: "The reply is ambiguous.",
+                socratic_followup: "",
+              }
+            : {
+                misconceptions: [],
+                is_correct: true,
+                needs_clarification: false,
+                clarification_question: "",
+                explanation: "Gravity still accelerates the ball.",
+                socratic_followup: "",
+              },
+      },
+    });
+  });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Use an example" }).click();
+  await page.getByRole("button", { name: "Analyze my reasoning" }).click();
+  await page.getByLabel("What do you think now?").fill("yes");
+  await page.getByRole("button", { name: "Check my new reasoning" }).click();
+  await page
+    .getByLabel("Explain your reasoning")
+    .fill("Gravity still acts, so acceleration is downward.");
+  await expect(page.getByLabel("Explain your reasoning")).toHaveValue(
+    "Gravity still acts, so acceleration is downward.",
+  );
+  await page.getByRole("button", { name: "Submit clarification" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Your reasoning looks sound." }),
+  ).toBeVisible();
+});

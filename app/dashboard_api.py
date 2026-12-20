@@ -117,7 +117,11 @@ def followup(body: ReplyRequest):
     if state is None or time.monotonic() - state[0] > 3600:
         raise HTTPException(410, "This diagnosis session expired. Analyze the original answer again.")
     _, prompt, reference, original, diagnosis = state
-    result = asdict(model_call(diagnose_followup, prompt, reference, original, diagnosis, body.reply.strip()))
+    updated = model_call(diagnose_followup, prompt, reference, original, diagnosis, body.reply.strip())
+    if diagnosis.needs_clarification or updated.needs_clarification:
+        with session_lock:
+            sessions[body.session_id] = (time.monotonic(), prompt, reference, body.reply.strip(), updated)
+    result = asdict(updated)
     result.pop("raw_model_output", None)
     return {"diagnosis": result}
 

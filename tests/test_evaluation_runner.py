@@ -127,6 +127,27 @@ class EvaluationTests(unittest.TestCase):
                 self.assertEqual(report['slot_counts']['pending'],3)
                 self.assertIsNone(report['metrics'])
 
+    def test_literal_empty_response_is_failed_spent_and_never_scored_or_retried(self):
+        for system in ('taxonomy','baseline'):
+            for index, raw in enumerate(('', '   ', None)):
+                with self.subTest(system=system, raw=raw):
+                    args=self.args(budget=10,systems=(system,))
+                    args.run_dir=self.folder/f'empty-{system}-{index}'
+                    with patch.object(classifier,'_call_llm',return_value=raw) as call:
+                        result=runner.execute(args,evaluation.run_taxonomy_classifier,evaluation.run_baseline,
+                                              evaluation.macro_f1_and_per_class,evaluation.novel_detection_stats)
+                        self.assertEqual(call.call_count,1)
+                        self.assertEqual(result['n_failed'],1)
+                        self.assertEqual(result['failed_cases'],['case-a'])
+                        self.assertEqual(result['requests_total'],1)
+                        self.assertIsNone(result['metrics'])
+                        args.resume=True
+                        resumed=runner.execute(args,evaluation.run_taxonomy_classifier,evaluation.run_baseline,
+                                               evaluation.macro_f1_and_per_class,evaluation.novel_detection_stats)
+                        self.assertEqual(resumed['requests_this_invocation'],0)
+                        self.assertEqual(call.call_count,1)
+                        self.assertEqual(resumed['status'],'retry_flag_required')
+
     def test_interrupt_is_spent_and_not_silently_retried(self):
         first=self.execute(self.args(budget=10),taxonomy=Mock(side_effect=KeyboardInterrupt))
         self.assertEqual(first['status'],'interrupted')

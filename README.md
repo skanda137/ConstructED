@@ -81,3 +81,7 @@ Remove `-Plan` to send at most one request; add `-Resume` on later invocations. 
 `-Task classroom` and `-Task custom-tests` are separate live scripts, not checkpointed benchmark runners. They also use the shared model transport with SDK retries disabled. Provider keys remain private.
 
 See [docs/deployment.md](docs/deployment.md), [docs/local-test-report.md](docs/local-test-report.md), [DESIGN.md](DESIGN.md), and [docs/design-skill-notes.md](docs/design-skill-notes.md). Public deployment remains pending. The dashboard redesign was merged through PR #1. Day 1 model/evaluation work is delivered as a separate review branch.
+
+### Days 2–3 reliability update
+
+The shipping diagnosis now verifies verbatim evidence quotes and abstains with a clarification question when reasoning is insufficient. See [implementation, validation, failure accounting, and remaining gates](docs/day23-evidence-and-clarification.md). Saved historical accuracy does not describe this changed pipeline.

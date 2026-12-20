@@ -172,7 +172,10 @@ def summarize(checkpoint, cases, known_ids, score_fn, novelty_fn, requests_used)
         "dataset_case_count": manifest["dataset_case_count"], "selected_case_count": len(cases),
         "is_subset": manifest["is_subset"], "systems": manifest["systems"],
         "complete": completed, "status": "complete" if completed else checkpoint["status"],
-        "slot_counts": counts, "requests_this_invocation": requests_used,
+        "slot_counts": counts,
+        "failed_cases": sorted({key.rsplit(":", 1)[0] for key, slot in slots.items() if slot["status"] == "failed"}),
+        "n_failed": counts["failed"],  # failed inference slots, not distinct students
+        "n_failed_cases": len({key.rsplit(":", 1)[0] for key, slot in slots.items() if slot["status"] == "failed"}), "requests_this_invocation": requests_used,
         "requests_total": len(checkpoint["attempts"]), "max_total_requests": checkpoint["max_total_requests"],
         "attempt_outcomes": {status: sum(item["status"] == status for item in checkpoint["attempts"])
                              for status in ("succeeded", "failed", "interrupted", "in_flight")},
@@ -197,12 +200,13 @@ def summarize(checkpoint, cases, known_ids, score_fn, novelty_fn, requests_used)
                 }
             correct_cases = [row for row in rows if row["expected_is_correct"]]
             metrics["taxonomy"] = {
+                "needs_clarification_count": sum(r.get("needs_clarification", False) for r in rows),
                 "binary_correctness_accuracy": sum(r["correctness_call_matches"] for r in rows) / len(cases),
                 "exact_label_set_accuracy": sum(r["exact_match"] for r in rows) / len(cases),
                 **score_fn(rows, known_ids), "novel_detection": novelty_fn(rows),
                 "by_category": categories,
                 "correct_reasoning_cases": len(correct_cases),
-                "false_positive_correctness_calls": sum(not row["is_correct"] for row in correct_cases),
+                "false_positive_correctness_calls": sum(row["is_correct"] is False for row in correct_cases),
             }
         if "baseline" in records:
             metrics["baseline"] = {"binary_correctness_accuracy": sum(r["correctness_call_matches"] for r in records["baseline"]) / len(cases)}

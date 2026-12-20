@@ -30,10 +30,11 @@ def run_taxonomy_classifier(case: dict, questions_by_id: dict) -> dict:
         "category": case["category"],
         "expected": sorted(expected),
         "predicted": sorted(predicted),
-        "exact_match": predicted == expected,
+        "exact_match": not d.needs_clarification and predicted == expected,
+        "needs_clarification": d.needs_clarification,
         "is_correct": d.is_correct,
         "expected_is_correct": not expected,
-        "correctness_call_matches": d.is_correct == (not expected),
+        "correctness_call_matches": not d.needs_clarification and d.is_correct == (not expected),
         "explanation": d.explanation,
     }
 

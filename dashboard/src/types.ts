@@ -1,7 +1,14 @@
-export type Hit = { id: string; name: string | null; confidence: number };
+export type Hit = {
+  id: string;
+  name: string | null;
+  confidence: number;
+  evidence_quote: string;
+};
 export type Diagnosis = {
   misconceptions: Hit[];
-  is_correct: boolean;
+  is_correct: boolean | null;
+  needs_clarification: boolean;
+  clarification_question: string;
   explanation: string;
   socratic_followup: string;
 };
