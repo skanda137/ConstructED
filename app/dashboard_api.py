@@ -1,6 +1,5 @@
 """Local dashboard API. Provider keys and reference reasoning stay on the server."""
 import json
-import os
 import secrets
 import threading
 import time
@@ -13,6 +12,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, model_validator
 
 from app.classifier import diagnose, diagnose_followup, load_misconceptions, load_questions
+from app.model_config import api_key as configured_api_key, runtime_settings
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -44,7 +44,9 @@ class ReplyRequest(BaseModel):
 
 
 def model_call(function, *args):
-    if not os.environ.get("LLM_API_KEY"):
+    try:
+        configured_api_key(runtime_settings())
+    except RuntimeError:
         raise HTTPException(503, "Connect a model API key on the server to analyze answers.")
     if not capacity.acquire(blocking=False):
         raise HTTPException(429, "Two analyses are already running. Please try again shortly.")
@@ -64,12 +66,19 @@ def model_call(function, *args):
 
 @app.get("/api/bootstrap")
 def bootstrap():
+    settings = runtime_settings()
+    try:
+        configured_api_key(settings)
+        ready = True
+    except RuntimeError:
+        ready = False
     taxonomy = load_misconceptions()
     classroom_path = DATA / "classroom_results.json"
     return {
-        "ready": bool(os.environ.get("LLM_API_KEY")),
-        "provider": os.environ.get("LLM_SERVICE", "Configured model"),
-        "model": os.environ.get("LLM_MODEL", ""),
+        "ready": ready,
+        "provider": settings.service,
+        "model": settings.model,
+        "model_configuration": settings.public_metadata(),
         "questions": [{"id": q["id"], "prompt": q["prompt"]} for q in load_questions()["questions"]],
         "taxonomy": taxonomy["misconceptions"],
         "classroom": json.loads(classroom_path.read_text(encoding="utf-8")) if classroom_path.exists() else None,

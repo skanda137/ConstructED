@@ -17,9 +17,13 @@ provider.
 """
 
 import json
-import os
 from dataclasses import dataclass, field
 from pathlib import Path
+
+try:  # Streamlit imports this file directly; the API imports it as app.classifier.
+    from .model_config import api_key as configured_api_key, runtime_settings
+except ImportError:
+    from model_config import api_key as configured_api_key, runtime_settings
 
 DATA_DIR = Path(__file__).parent.parent / "data"
 
@@ -45,12 +49,12 @@ class Diagnosis:
 
 
 def load_misconceptions() -> dict:
-    with open(DATA_DIR / "misconceptions.json") as f:
+    with open(DATA_DIR / "misconceptions.json", encoding="utf-8") as f:
         return json.load(f)
 
 
 def load_questions() -> dict:
-    with open(DATA_DIR / "questions.json") as f:
+    with open(DATA_DIR / "questions.json", encoding="utf-8") as f:
         return json.load(f)
 
 
@@ -176,29 +180,31 @@ Respond ONLY with valid JSON:
 
 
 def _call_llm(prompt: str) -> str:
-    provider = os.environ.get("LLM_PROVIDER", "anthropic")
-    api_key = os.environ.get("LLM_API_KEY")
-    if not api_key:
-        raise RuntimeError(
-            "Set LLM_API_KEY (and optionally LLM_PROVIDER=anthropic|openai) "
-            "before running the classifier."
-        )
+    settings = runtime_settings()
+    provider = settings.provider
+    api_key = configured_api_key(settings)
 
     if provider == "anthropic":
         import anthropic
-        client = anthropic.Anthropic(api_key=api_key)
+        client = anthropic.Anthropic(api_key=api_key, timeout=settings.timeout_seconds, max_retries=0)
         resp = client.messages.create(
-            model="claude-sonnet-4-5",
-            max_tokens=600,
+            model=settings.model,
+            max_tokens=settings.max_output_tokens,
+            temperature=settings.temperature,
+            top_p=settings.top_p,
             messages=[{"role": "user", "content": prompt}],
         )
         return resp.content[0].text
     elif provider == "openai":
         from openai import OpenAI
-        client = OpenAI(api_key=api_key, base_url=os.environ.get("LLM_BASE_URL"))
+        client = OpenAI(api_key=api_key, base_url=settings.base_url,
+                        timeout=settings.timeout_seconds, max_retries=0)
         resp = client.chat.completions.create(
-            model=os.environ.get("LLM_MODEL", "gpt-4o-mini"),
+            model=settings.model,
             messages=[{"role": "user", "content": prompt}],
+            temperature=settings.temperature,
+            top_p=settings.top_p,
+            max_tokens=settings.max_output_tokens,
         )
         return resp.choices[0].message.content
     else:

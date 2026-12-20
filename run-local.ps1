@@ -1,6 +1,12 @@
 param(
-    [ValidateSet('app', 'legacy', 'classroom', 'eval', 'custom-tests', 'config')][string]$Task = 'app',
-    [ValidateSet('auto', 'nvidia', 'groq', 'custom')][string]$Provider = 'auto'
+    [ValidateSet('app', 'legacy', 'classroom', 'eval', 'custom-tests', 'config', 'smoke')][string]$Task = 'app',
+    [ValidateSet('auto', 'nvidia', 'groq', 'custom')][string]$Provider = 'auto',
+    [ValidateRange(1, 1000)][int]$MaxRequests = 2,
+    [ValidateRange(1, 1000)][int]$TotalRequests = 100,
+    [ValidatePattern('^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$')][string]$EvalRun = 'nvidia-development',
+    [switch]$Resume,
+    [switch]$RetryFailed,
+    [switch]$Plan
 )
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
@@ -9,29 +15,19 @@ $taskNvidiaKey = [Environment]::GetEnvironmentVariable('NVIDIA_API_KEY', 'User')
 if (-not $taskNvidiaKey) { $taskNvidiaKey = $env:NVIDIA_API_KEY }
 $taskGroqKey = [Environment]::GetEnvironmentVariable('GROQ_API_KEY', 'User')
 if (-not $taskGroqKey) { $taskGroqKey = $env:GROQ_API_KEY }
-if ($Provider -eq 'auto') {
-    if ($taskNvidiaKey) { $Provider = 'nvidia' }
-    elseif ($taskGroqKey) { $Provider = 'groq' }
-    else { $Provider = 'custom' }
-}
-switch ($Provider) {
-    'nvidia' {
-        if (-not $taskNvidiaKey) { throw 'NVIDIA_API_KEY is not configured.' }
-        $env:LLM_API_KEY = $taskNvidiaKey
-        $env:LLM_PROVIDER = 'openai'
-        $env:LLM_BASE_URL = 'https://integrate.api.nvidia.com/v1'
-        $env:LLM_MODEL = 'nvidia/nemotron-3.5-lightning-30b-a3b'
-        $env:LLM_SERVICE = 'NVIDIA'
-    }
-    'groq' {
-        if (-not $taskGroqKey) { throw 'GROQ_API_KEY is not configured.' }
-        $env:LLM_API_KEY = $taskGroqKey
-        $env:LLM_PROVIDER = 'openai'
-        $env:LLM_BASE_URL = 'https://api.groq.com/openai/v1'
-        $env:LLM_MODEL = 'openai/gpt-oss-120b'
-        $env:LLM_SERVICE = 'Groq'
-    }
-    'custom' { $env:LLM_SERVICE = 'Custom provider' }
+$taskProfiles = Get-Content -LiteralPath 'config/model_profiles.json' -Raw | ConvertFrom-Json
+if ($Provider -eq 'auto') { $Provider = $taskProfiles.shipping_profile }
+$env:LLM_PROFILE = $Provider
+if ($Provider -eq 'custom') {
+    $env:LLM_SERVICE = 'Custom provider'
+} else {
+    $taskProfile = $taskProfiles.profiles.$Provider
+    if ($Provider -eq 'nvidia') { $env:LLM_API_KEY = $taskNvidiaKey }
+    else { $env:LLM_API_KEY = $taskGroqKey }
+    $env:LLM_PROVIDER = $taskProfile.provider
+    $env:LLM_BASE_URL = $taskProfile.base_url
+    $env:LLM_MODEL = $taskProfile.model
+    $env:LLM_SERVICE = $taskProfile.service
 }
 if ($Task -eq 'config') {
     Write-Output "Provider: $env:LLM_SERVICE"
@@ -50,7 +46,14 @@ switch ($Task) {
     }
     'legacy' { & $taskPython -m streamlit run app/streamlit_app.py --server.address localhost --server.headless true --server.port 8502 }
     'classroom' { & $taskPython scripts/precompute_classroom.py }
-    'eval' { & $taskPython eval.py }
+    { $_ -in @('eval', 'smoke') } {
+        $taskEvalArgs = @('eval.py', '--run-dir', "runs/$EvalRun", '--max-requests', "$MaxRequests", '--max-total-requests', "$TotalRequests")
+        if ($Task -eq 'smoke') { $taskEvalArgs += @('--cases', 'data/day1_smoke_cases.json', '--systems', 'taxonomy') }
+        if ($Resume) { $taskEvalArgs += '--resume' }
+        if ($RetryFailed) { $taskEvalArgs += '--retry-failed' }
+        if ($Plan) { $taskEvalArgs += '--plan' }
+        & $taskPython @taskEvalArgs
+    }
     'custom-tests' { & $taskPython scripts/check_custom_questions.py }
 }
 exit $LASTEXITCODE

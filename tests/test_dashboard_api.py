@@ -48,7 +48,7 @@ class DashboardApiTests(unittest.TestCase):
     def test_no_key_and_empty_answer_cannot_call_model(self):
         with patch.object(api, 'diagnose') as diagnose:
             self.assertEqual(self.client.post('/api/diagnose', json={'question_id':'q1','answer':'   '}).status_code, 422)
-            with patch.dict(os.environ, {'LLM_API_KEY':''}):
+            with patch.dict(os.environ, {'LLM_API_KEY':'', 'NVIDIA_API_KEY':'', 'GROQ_API_KEY':''}):
                 self.assertEqual(self.client.post('/api/diagnose', json={'question_id':'q1','answer':'Something'}).status_code, 503)
             diagnose.assert_not_called()
 

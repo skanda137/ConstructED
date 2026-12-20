@@ -16,3 +16,4 @@ dashboard/build/
 .taste-skill/
 test-results/
 playwright-report/
+runs/

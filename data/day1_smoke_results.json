@@ -1,0 +1,123 @@
+{
+  "kind": "development_smoke",
+  "claim_note": "Two authored connectivity/resume checks only; not a model-quality benchmark.",
+  "report": {
+    "updated_at": "2026-12-20T06:42:24.386086+00:00",
+    "fingerprint": "db8936c96fac4e0ec8d1fc0bd39a13d6435b08befabf0634052acb82a4981407",
+    "model": {
+      "profile": "nvidia",
+      "service": "NVIDIA",
+      "provider": "openai",
+      "base_url": "https://integrate.api.nvidia.com/v1",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "temperature": 0.2,
+      "top_p": 1.0,
+      "max_output_tokens": 4096,
+      "timeout_seconds": 90,
+      "max_retries": 0
+    },
+    "dataset_kind": "development_smoke",
+    "dataset_case_count": 2,
+    "selected_case_count": 2,
+    "is_subset": false,
+    "systems": [
+      "taxonomy"
+    ],
+    "complete": true,
+    "status": "complete",
+    "slot_counts": {
+      "pending": 0,
+      "in_flight": 0,
+      "succeeded": 2,
+      "failed": 0,
+      "interrupted": 0
+    },
+    "requests_this_invocation": 0,
+    "requests_total": 2,
+    "max_total_requests": 2,
+    "attempt_outcomes": {
+      "succeeded": 2,
+      "failed": 0,
+      "interrupted": 0,
+      "in_flight": 0
+    },
+    "metrics": null,
+    "claim_note": "Development smoke only; not a model-quality benchmark."
+  },
+  "invocation_requests": [
+    1,
+    1,
+    0
+  ],
+  "cases": [
+    {
+      "slot": "smoke-zero-velocity:taxonomy",
+      "case_id": "smoke-zero-velocity",
+      "category": "single",
+      "expected": [
+        "velocity_acceleration_confusion"
+      ],
+      "predicted": [
+        "velocity_acceleration_confusion"
+      ],
+      "exact_match": true,
+      "is_correct": false,
+      "expected_is_correct": false,
+      "correctness_call_matches": true,
+      "explanation": "The student conflates velocity with acceleration, reasoning that because the ball's velocity is instantaneously zero at the top of its path, its acceleration must also be zero. This reflects the 'velocity_acceleration_confusion' misconception, as acceleration depends on the rate of change of velocity, not its instantaneous value."
+    },
+    {
+      "slot": "smoke-sound-free-fall:taxonomy",
+      "case_id": "smoke-sound-free-fall",
+      "category": "correct",
+      "expected": [],
+      "predicted": [],
+      "exact_match": true,
+      "is_correct": true,
+      "expected_is_correct": true,
+      "correctness_call_matches": true,
+      "explanation": "The student correctly reasons that gravitational acceleration is independent of mass, which is the correct physical principle. No misconceptions are present in their explanation."
+    }
+  ],
+  "run_manifest": {
+    "schema_version": 1,
+    "model": {
+      "profile": "nvidia",
+      "service": "NVIDIA",
+      "provider": "openai",
+      "base_url": "https://integrate.api.nvidia.com/v1",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "temperature": 0.2,
+      "top_p": 1.0,
+      "max_output_tokens": 4096,
+      "timeout_seconds": 90,
+      "max_retries": 0
+    },
+    "dataset_sha256": "2a088f333701ab68fba143ccc16842e0663f5415c95019fb54e360fab4500e1c",
+    "dataset_kind": "development_smoke",
+    "dataset_case_count": 2,
+    "selected_case_ids": [
+      "smoke-zero-velocity",
+      "smoke-sound-free-fall"
+    ],
+    "is_subset": false,
+    "systems": [
+      "taxonomy"
+    ],
+    "questions_sha256": "67810662fa0464a6dfac53d0a5bc79a9b3e8d12fde737616b002cd8ae7465444",
+    "taxonomy_sha256": "8a2b4f1fb346ade8c718bd526a8091ea4c2c088da398aaa91f7c41e094441605",
+    "source_sha256": {
+      "app/classifier.py": "37379fe1d1484f02fefd93f231c36bc401defa80472bc97047fc2e2c7ae34563",
+      "app/dashboard_api.py": "5416a316c4b795c672c564cf01976e89ad5ca48776811beedac5e81e359e6227",
+      "app/evaluation_runner.py": "d912dc01a6ca71f756a6f7d822548b9100cea3d20e333f1ca57ce00c405e6160",
+      "app/model_config.py": "644af800b747a557365232e4d613118d22414dd54d2a4ce49ecd27bbf39c4b98",
+      "app/streamlit_app.py": "8b5f5593a5c32288deb9ec10224168645c6d94c2f4d73e22fca18ff6714d5aa9",
+      "eval.py": "7b7cf30c9cc2c89d769319efaf0626f6ed67096bb1293f691b13713192c3a79b",
+      "config/model_profiles.json": "8fe0b1f7f3916207b14d7e425aacbf2c7a18ebe68fab49ccfd63e53e7dd4d0e3"
+    },
+    "sdk_versions": {
+      "openai": "3.74.0",
+      "anthropic": "2.22.0"
+    }
+  }
+}
