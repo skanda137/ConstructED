@@ -2213,3 +2213,9 @@ td:first-child strong {
     margin-bottom: 15px;
   }
 }
+
+.evidence-view { margin: 20px 0; padding: 16px; border: 1px solid #46523a; border-radius: 10px; }
+.evidence-view h4 { margin: 0 0 10px; }
+.evidence-view p { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.7; }
+.evidence-view mark { color: #15200e; background: #ccf481; border-radius: 2px; }
+.evidence-view small { color: #a7aea2; line-height: 1.5; }

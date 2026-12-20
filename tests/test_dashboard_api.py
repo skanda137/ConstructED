@@ -37,6 +37,21 @@ class DashboardApiTests(unittest.TestCase):
         self.assertTrue(checked.json()['diagnosis']['is_correct'])
         self.assertEqual(followup.call_args.args[2], 'It stops so acceleration is zero.')
 
+    def test_clarification_then_diagnosis_updates_session_context(self):
+        unclear=Diagnosis(is_correct=None,needs_clarification=True,
+                          clarification_question='Why do you think that?',explanation='No reasoning yet.')
+        with patch.object(api,'diagnose',return_value=unclear):
+            response=self.client.post('/api/diagnose',json={'question_id':'q1','answer':'zero'})
+        self.assertIsNone(response.json()['diagnosis']['is_correct'])
+        sid=response.json()['session_id']
+        sound=Diagnosis(is_correct=True,explanation='Sound reasoning.')
+        with patch.object(api,'diagnose_followup',return_value=sound) as call:
+            checked=self.client.post('/api/followup',json={'session_id':sid,'reply':'Gravity still acts.'})
+        self.assertTrue(checked.json()['diagnosis']['is_correct'])
+        self.assertTrue(call.call_args.args[3].needs_clarification)
+        self.assertEqual(api.sessions[sid][3],'Gravity still acts.')
+        self.assertIs(api.sessions[sid][4],sound)
+
     def test_custom_reference_is_required_and_passed_to_classifier(self):
         invalid = self.client.post('/api/diagnose', json={'question':'A custom question','answer':'An answer'})
         self.assertEqual(invalid.status_code, 422)
@@ -48,7 +63,7 @@ class DashboardApiTests(unittest.TestCase):
     def test_no_key_and_empty_answer_cannot_call_model(self):
         with patch.object(api, 'diagnose') as diagnose:
             self.assertEqual(self.client.post('/api/diagnose', json={'question_id':'q1','answer':'   '}).status_code, 422)
-            with patch.dict(os.environ, {'LLM_API_KEY':''}):
+            with patch.dict(os.environ, {'LLM_API_KEY':'', 'NVIDIA_API_KEY':'', 'GROQ_API_KEY':''}):
                 self.assertEqual(self.client.post('/api/diagnose', json={'question_id':'q1','answer':'Something'}).status_code, 503)
             diagnose.assert_not_called()
 
@@ -67,6 +82,19 @@ class DashboardApiTests(unittest.TestCase):
             response = self.client.post('/api/followup', json={'session_id':'expired-session','reply':'My reply'})
         self.assertEqual(response.status_code, 410)
         followup.assert_not_called()
+
+    def test_unverifiable_evidence_fails_request_without_creating_session(self):
+        import json
+        from app import classifier
+        payload={'misconceptions':[{'id':'velocity_acceleration_confusion','confidence':.9,'evidence_quote':'fabricated quote'}],
+                 'is_correct':False,'needs_clarification':False,'clarification_question':'',
+                 'explanation':'A model interpretation.','socratic_followup':'Why?'}
+        with patch.object(classifier,'_call_llm',return_value=json.dumps(payload)) as call:
+            response=self.client.post('/api/diagnose',json={'question_id':'q1','answer':'It stops so acceleration is zero.'})
+        self.assertEqual(response.status_code,502)
+        self.assertEqual(len(api.sessions),0)
+        call.assert_called_once()
+        self.assertNotIn('fabricated quote',response.text)
 
     def test_invalid_model_json_is_recoverable(self):
         with patch.object(api, 'diagnose', side_effect=ValueError('bad JSON')):

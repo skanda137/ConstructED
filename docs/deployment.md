@@ -9,6 +9,7 @@ The default frontend is a built React app, served with its API by `app.dashboard
 3. Configure private backend environment variables:
 
 ```text
+LLM_PROFILE=nvidia
 LLM_PROVIDER=openai
 LLM_BASE_URL=https://integrate.api.nvidia.com/v1
 LLM_MODEL=nvidia/nemotron-3.5-lightning-30b-a3b
@@ -29,3 +30,5 @@ This source contains no login or production account system. API diagnosis contex
 The old `app/streamlit_app.py` can still be deployed to Streamlit Community Cloud with its top-level LLM settings in private secret settings. That publishes the older interface, not the React redesign. See [Streamlit's documentation](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app).
 
 Groq remains available by changing backend endpoint/model/key together. Historical Groq benchmark numbers do not describe NVIDIA performance. Do not combine outputs from different models as a single benchmark run.
+
+The default configuration and request parameters are defined in `config/model_profiles.json`. Set `LLM_PROFILE=nvidia` for shipping and keep endpoint/model variables identical to that profile. See docs/day1-model-and-evaluation.md. The dashboard and evaluator read the same profile; no automatic Groq fallback occurs.

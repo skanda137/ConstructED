@@ -1,0 +1,20 @@
+{
+  "kind": "development_smoke",
+  "note": "Two authored development checks for connectivity and resume behavior. These are not a held-out benchmark or an independent educational evaluation.",
+  "cases": [
+    {
+      "id": "smoke-zero-velocity",
+      "question_id": "q1",
+      "category": "single",
+      "expected_misconceptions": ["velocity_acceleration_confusion"],
+      "student_answer": "At the top the ball stops moving, so its acceleration is zero."
+    },
+    {
+      "id": "smoke-sound-free-fall",
+      "question_id": "q3",
+      "category": "correct",
+      "expected_misconceptions": [],
+      "student_answer": "With no air resistance they land together: at the same location both have the same gravitational acceleration, independent of their mass."
+    }
+  ]
+}

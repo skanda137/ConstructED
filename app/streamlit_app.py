@@ -125,7 +125,9 @@ with tab_student:
 
     result = st.session_state.diagnosis
     if result:
-        if result.is_correct:
+        if result.needs_clarification:
+            st.info("More reasoning needed: " + result.explanation)
+        elif result.is_correct:
             st.success("✅ No known misconception detected — reasoning looks sound.")
         elif result.misconceptions:
             for hit in result.misconceptions:
@@ -137,13 +139,16 @@ with tab_student:
         else:
             st.warning("Model returned no misconceptions but did not mark the answer correct — check raw output below.")
 
+        for hit in result.misconceptions:
+            st.write("Evidence in the student’s words:")
+            st.text(hit.evidence_quote)
         if result.misconceptions:
             st.caption("Confidence is reported by the model and has not been calibrated against real student data.")
 
-        if result.socratic_followup:
+        if result.socratic_followup or result.clarification_question:
             st.markdown("---")
             st.markdown("**Socratic follow-up for the student:**")
-            st.markdown(f"> {result.socratic_followup}")
+            st.markdown(f"> {result.clarification_question or result.socratic_followup}")
 
             student_reply = st.text_area(
                 "Student's reply to the follow-up (multi-turn verification):",
@@ -180,11 +185,13 @@ with tab_student:
             c1, c2 = st.columns(2)
             with c1:
                 st.markdown("**Before:**")
-                st.write(sorted(before_ids) or "✅ correct")
+                st.write("Needs clarification" if result.needs_clarification else (sorted(before_ids) or "✅ correct"))
             with c2:
                 st.markdown("**After:**")
-                st.write(sorted(after_ids) or "✅ correct")
-            if fu.is_correct and not result.is_correct:
+                st.write("Needs clarification" if fu.needs_clarification else (sorted(after_ids) or "✅ correct"))
+            if fu.needs_clarification:
+                st.info("More reasoning needed: " + fu.clarification_question)
+            elif fu.is_correct and not result.is_correct:
                 st.success("The reply now appears to use sound reasoning. Lasting understanding has not been measured.")
             elif after_ids == before_ids:
                 st.warning("⚠️ Same misconception(s) persist — the nudge didn't land.")

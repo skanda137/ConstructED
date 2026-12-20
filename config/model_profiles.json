@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "shipping_profile": "nvidia",
+  "profiles": {
+    "nvidia": {
+      "service": "NVIDIA",
+      "provider": "openai",
+      "base_url": "https://integrate.api.nvidia.com/v1",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "temperature": 0.2,
+      "top_p": 1.0,
+      "max_output_tokens": 4096,
+      "timeout_seconds": 90,
+      "max_retries": 0
+    },
+    "groq": {
+      "service": "Groq",
+      "provider": "openai",
+      "base_url": "https://api.groq.com/openai/v1",
+      "model": "openai/gpt-oss-120b",
+      "temperature": 0.2,
+      "top_p": 1.0,
+      "max_output_tokens": 4096,
+      "timeout_seconds": 90,
+      "max_retries": 0
+    }
+  }
+}
