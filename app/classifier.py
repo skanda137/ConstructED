@@ -238,12 +238,18 @@ def _call_llm(prompt: str) -> str:
         from openai import OpenAI
         client = OpenAI(api_key=api_key, base_url=settings.base_url,
                         timeout=settings.timeout_seconds, max_retries=0)
+        provider_options = {}
+        if settings.enable_thinking is not None:
+            provider_options["extra_body"] = {
+                "chat_template_kwargs": {"enable_thinking": settings.enable_thinking}
+            }
         resp = client.chat.completions.create(
             model=settings.model,
             messages=[{"role": "user", "content": prompt}],
             temperature=settings.temperature,
             top_p=settings.top_p,
             max_tokens=settings.max_output_tokens,
+            **provider_options,
         )
         return resp.choices[0].message.content
     else:

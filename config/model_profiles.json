@@ -11,7 +11,8 @@
       "top_p": 1.0,
       "max_output_tokens": 4096,
       "timeout_seconds": 90,
-      "max_retries": 0
+      "max_retries": 0,
+      "enable_thinking": false
     },
     "groq": {
       "service": "Groq",

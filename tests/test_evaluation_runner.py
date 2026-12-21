@@ -259,6 +259,8 @@ class ModelConfigTests(unittest.TestCase):
         self.assertEqual(sent['temperature'],0.2)
         self.assertEqual(sent['top_p'],1.0)
         self.assertEqual(sent['max_tokens'],4096)
+        self.assertEqual(sent['extra_body'], {'chat_template_kwargs': {'enable_thinking': False}})
+
 
 
 if __name__=='__main__':unittest.main()
