@@ -2,7 +2,7 @@
 
 A physics reasoning workspace: identify the misconception behind an answer, ask a targeted question, and explore the student's next explanation.
 
-The default dashboard is now **React + Remotion Player**, served by a small **FastAPI** backend on http://localhost:8501. The existing Python classifier, prompts, taxonomy, and historical evaluation files are preserved. NVIDIA is the locked shipping default; Groq remains an explicit development alternative.
+The default dashboard is now **React + Remotion Player**, served by a small **FastAPI** backend on http://localhost:8501. The classifier evaluates the student's reasoning before assigning labels. See the [NVIDIA comparison](docs/reasoning-first.md) for measured strengths and limitations. NVIDIA is the locked shipping default; Groq remains an explicit development alternative.
 
 ## Run the dashboard on Windows
 
@@ -54,7 +54,7 @@ npm test
 npm run build
 ```
 
-The 31 Python checks and 5 browser checks use mocks, so they spend no model quota. Browser checks use installed Microsoft Edge (`channel: msedge`); change the Playwright configuration if using another installed browser. A separate live NVIDIA diagnosis and follow-up were verified in the redesigned interface. These small checks establish connectivity and workflow, not benchmark accuracy.
+The offline Python and browser checks use mocks, so they spend no model quota. Browser checks use installed Microsoft Edge (`channel: msedge`); change the Playwright configuration if using another installed browser. A separate live NVIDIA diagnosis and follow-up were verified in the redesigned interface. These small checks establish connectivity and workflow, not benchmark accuracy.
 
 ## Evidence and limits
 
@@ -76,11 +76,11 @@ Day 1 adds a shared model profile and checkpointed evaluator. Start with a no-ca
 powershell -ExecutionPolicy Bypass -File .\run-local.ps1 -Task smoke -EvalRun my-smoke -MaxRequests 1 -TotalRequests 2 -Plan
 ```
 
-Remove `-Plan` to send at most one request; add `-Resume` on later invocations. The completed run spends zero requests when resumed. Partial runs do not publish aggregate scores, and historical reports are never overwritten. See [the evaluation guide](docs/day1-model-and-evaluation.md) before any full run. The full benchmark remains deferred until the reliability features are finished.
+Remove `-Plan` to send at most one request; add `-Resume` on later invocations. The completed run spends zero requests when resumed. Partial runs do not publish aggregate scores, and historical reports are never overwritten. See [the evaluation guide](docs/day1-model-and-evaluation.md) before any full run. The [original benchmark](docs/nvidia-final-evaluation.md) is preserved separately from later runs.
 
 `-Task classroom` and `-Task custom-tests` are separate live scripts, not checkpointed benchmark runners. They also use the shared model transport with SDK retries disabled. Provider keys remain private.
 
-See [docs/deployment.md](docs/deployment.md), [docs/local-test-report.md](docs/local-test-report.md), [DESIGN.md](DESIGN.md), and [docs/design-skill-notes.md](docs/design-skill-notes.md). Public deployment remains pending. The dashboard redesign was merged through PR #1. Day 1 model/evaluation work is delivered as a separate review branch.
+See [docs/deployment.md](docs/deployment.md), [docs/local-test-report.md](docs/local-test-report.md), [DESIGN.md](DESIGN.md), and [docs/design-skill-notes.md](docs/design-skill-notes.md). [Try the public dashboard](https://constructed.onrender.com). The free service may take a moment to wake up. The dashboard redesign was merged through PR #1. Day 1 model/evaluation work is delivered as a separate review branch.
 
 ### Days 2–3 reliability update
 

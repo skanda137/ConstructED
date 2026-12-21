@@ -1,0 +1,18 @@
+{
+  "kind": "authored_contrast_cases",
+  "note": "New synthetic regression cases written after the reasoning-first prompt. Each group uses one seed question. These labels have not been independently reviewed.",
+  "cases": [
+    {"id":"a1","question_id":"q1","category":"correct","expected_misconceptions":[],"student_answer":"It pauses, but that does not turn off the Earth's pull. Its velocity is still changing downward at g."},
+    {"id":"a2","question_id":"q1","category":"single","expected_misconceptions":["velocity_acceleration_confusion"],"student_answer":"It pauses, so its acceleration must pause too. Both are zero for that instant."},
+    {"id":"a3","question_id":"q1","category":"novel","expected_misconceptions":["novel"],"student_answer":"It accelerates downward at twice g because Earth's pull doubles whenever a ball reverses direction."},
+    {"id":"b1","question_id":"q4","category":"correct","expected_misconceptions":[],"student_answer":"The bigger dent does not imply a bigger force. They form one interaction pair so the forces are opposite with matching magnitudes."},
+    {"id":"b2","question_id":"q4","category":"single","expected_misconceptions":["mass_implies_force"],"student_answer":"The forces are opposite but the truck weighs three times as much so its force on the car is triple."},
+    {"id":"b3","question_id":"q4","category":"novel","expected_misconceptions":["novel"],"student_answer":"The forces are equal and opposite because all collisions conserve kinetic energy and equal kinetic energies guarantee equal forces."},
+    {"id":"d1","question_id":"q6","category":"correct","expected_misconceptions":[],"student_answer":"No stored shove is needed. With zero resultant force the craft coasts at its cutoff velocity."},
+    {"id":"d2","question_id":"q6","category":"single","expected_misconceptions":["impetus_force"],"student_answer":"It coasts until the stored shove from the engine is exhausted and it comes to rest."},
+    {"id":"d3","question_id":"q6","category":"novel","expected_misconceptions":["novel"],"student_answer":"Its speed doubles right at cutoff because switching the motor off halves the rocket's mass instantly while keeping momentum constant."},
+    {"id":"f1","question_id":"q3","category":"correct","expected_misconceptions":[],"student_answer":"The bowling ball weighs more but has proportionally more inertia. Dividing weight by mass gives the same g so the drop times match."},
+    {"id":"f2","question_id":"q3","category":"single","expected_misconceptions":["heavier_falls_faster"],"student_answer":"The bowling ball weighs more so it gets a larger downward acceleration and arrives sooner even in vacuum."},
+    {"id":"f3","question_id":"q3","category":"novel","expected_misconceptions":["novel"],"student_answer":"Neither reaches the ground because gravity needs air molecules to carry it from Earth to each ball."}
+  ]
+}

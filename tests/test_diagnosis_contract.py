@@ -59,4 +59,32 @@ class DiagnosisContractTests(unittest.TestCase):
         data={**self.payload(),'misconceptions':[],'is_correct':True,'socratic_followup':''}
         self.assertTrue(self.parse(data).is_correct)
 
+    def test_all_known_beliefs_present_in_both_turns(self):
+        taxonomy = c.load_misconceptions()
+        self.assertEqual(set(c._BELIEFS), {m["id"] for m in taxonomy["misconceptions"]})
+        rules = c._assessment_rules(taxonomy)
+        self.assertIn(rules, c._build_diagnosis_prompt("q", "r", "answer", taxonomy))
+        self.assertIn(rules, c._build_followup_prompt("q", "r", "old", "why", "new", [], taxonomy))
+        for mid in c._BELIEFS:
+            self.assertEqual(rules.count(" -> " + mid + "\n"), 1)
+
+    def test_correction_does_not_inherit_previous_label(self):
+        old = self.parse(self.payload())
+        sound = {**self.payload(), "is_correct": True, "misconceptions": [],
+                 "explanation": "Gravity continues to act.", "socratic_followup": ""}
+        with patch.object(c, "_call_llm", return_value=json.dumps(sound)) as call:
+            result = c.diagnose_followup("q", "r", self.text, old, "Gravity still acts.")
+        call.assert_called_once()
+        self.assertTrue(result.is_correct)
+        self.assertEqual(result.misconception_ids, [])
+
+    def test_novel_error_can_stand_alone(self):
+        answer = "Gravity requires air to work."
+        data = {**self.payload(), "misconceptions": [
+            {"id": "novel", "confidence": 0.8, "evidence_quote": "requires air"}]}
+        self.assertEqual(self.parse(data, answer).misconception_ids, ["novel"])
+        del data["socratic_followup"]
+        with self.assertRaisesRegex(ValueError, "missing required"):
+            self.parse(data, answer)
+
 if __name__=='__main__':unittest.main()

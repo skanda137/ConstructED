@@ -1,6 +1,6 @@
 # Deployment handoff
 
-The default frontend is a built React app, served with its API by `app.dashboard_api:app`. No public deployment has been created.
+The default frontend is a built React app, served with its API by `app.dashboard_api:app`. The [public demo](https://constructed.onrender.com) runs on Render.
 
 ## React dashboard
 

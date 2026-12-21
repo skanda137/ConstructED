@@ -1,0 +1,126 @@
+{
+  "status": "all_attempted_with_validation_failures",
+  "model": {
+    "profile": "nvidia",
+    "service": "NVIDIA",
+    "provider": "openai",
+    "base_url": "https://integrate.api.nvidia.com/v1",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "temperature": 0.2,
+    "top_p": 1.0,
+    "max_output_tokens": 4096,
+    "timeout_seconds": 90,
+    "max_retries": 0,
+    "enable_thinking": false
+  },
+  "original_fingerprint": "b1ef53dd12bcafd085a2d84fa4841e3544f9ae1cb10c6d313436417b104259db",
+  "planned_cases": 42,
+  "planned_slots": 42,
+  "slot_counts": {
+    "succeeded": 41,
+    "failed": 1,
+    "pending": 0,
+    "in_flight": 0,
+    "interrupted": 0
+  },
+  "requests_total": 47,
+  "max_total_requests": 52,
+  "failed_attempts": 6,
+  "failed_slots": [
+    "p1:taxonomy"
+  ],
+  "n_failed": 1,
+  "failed_cases": [
+    "p1"
+  ],
+  "n_failed_cases": 1,
+  "unattempted_slots": [],
+  "first_attempt_failures": 5,
+  "attempted_all": true,
+  "all_slots_valid": false,
+  "metrics": {
+    "scope": "valid taxonomy outputs only",
+    "taxonomy": {
+      "n_valid": 41,
+      "n_planned": 42,
+      "exact_label_set_accuracy": 0.6341463414634146,
+      "binary_correctness_accuracy": 0.926829268292683,
+      "needs_clarification_count": 0,
+      "per_class": {
+        "impetus_force": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.8,
+          "recall": 0.6666666666666666,
+          "f1": 0.7272727272727273
+        },
+        "motion_implies_force": {
+          "tp": 4,
+          "fp": 4,
+          "fn": 2,
+          "precision": 0.5,
+          "recall": 0.6666666666666666,
+          "f1": 0.5714285714285714
+        },
+        "heavier_falls_faster": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "mass_implies_force": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5
+        },
+        "centrifugal_force": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "velocity_acceleration_confusion": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "obstacles_no_force": {
+          "tp": 4,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8
+        },
+        "only_active_agents_exert_force": {
+          "tp": 3,
+          "fp": 4,
+          "fn": 1,
+          "precision": 0.42857142857142855,
+          "recall": 0.75,
+          "f1": 0.5454545454545454
+        }
+      },
+      "macro_f1": 0.7680194805194805,
+      "novel_detection": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 3,
+        "precision": 0.75,
+        "recall": 0.5
+      }
+    }
+  },
+  "note": "Failed validation slots are excluded from conditional score denominators. All failures and attempts are retained."
+}
