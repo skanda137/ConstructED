@@ -2219,3 +2219,5 @@ td:first-child strong {
 .evidence-view p { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.7; }
 .evidence-view mark { color: #15200e; background: #ccf481; border-radius: 2px; }
 .evidence-view small { color: #a7aea2; line-height: 1.5; }
+
+.transfer-check { border-top: 1px solid #46523a; margin-top: 24px; padding-top: 24px; }

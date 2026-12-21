@@ -1,0 +1,52 @@
+{
+  "questions": [
+    {
+      "id": "t1",
+      "misconception_id": "impetus_force",
+      "prompt": "A puck is given a quick shove on perfectly frictionless horizontal ice. After the hand loses contact, what happens to its velocity over time? Explain.",
+      "correct_answer": "The puck travels with constant velocity because the net horizontal force is zero; no stored force fades away."
+    },
+    {
+      "id": "t2",
+      "misconception_id": "motion_implies_force",
+      "prompt": "An elevator travels straight upward at steady speed. Compare the upward cable force with the downward weight. Explain.",
+      "correct_answer": "The two forces balance because constant velocity means zero acceleration and zero net force."
+    },
+    {
+      "id": "t3",
+      "misconception_id": "heavier_falls_faster",
+      "prompt": "On the Moon, a 1 kg rock and a 4 kg rock are released from rest at the same height. Which reaches the ground first? Explain.",
+      "correct_answer": "They arrive together because gravitational acceleration is independent of mass; the larger gravitational force on the heavier rock is proportional to its mass."
+    },
+    {
+      "id": "t4",
+      "misconception_id": "mass_implies_force",
+      "prompt": "Two ice skaters of different masses push off each other. While their hands are in contact, compare the forces each exerts on the other. Explain.",
+      "correct_answer": "The forces are equal in magnitude and opposite in direction by Newton's third law. Their accelerations can differ because their masses differ."
+    },
+    {
+      "id": "t5",
+      "misconception_id": "centrifugal_force",
+      "prompt": "A car turns left on a level road at constant speed. In the ground frame, which direction is the net horizontal force on the car? Explain.",
+      "correct_answer": "It points inward, to the left toward the center of curvature, because the velocity direction changes. Static friction supplies this force; no outward force acts in the ground frame."
+    },
+    {
+      "id": "t6",
+      "misconception_id": "velocity_acceleration_confusion",
+      "prompt": "A cart rolls uphill on a smooth incline, briefly stops, and then rolls downhill. At the instant it stops, what is the direction of its acceleration? Explain.",
+      "correct_answer": "Acceleration points downhill even at zero instantaneous velocity because gravity has a nonzero component down the incline."
+    },
+    {
+      "id": "t7",
+      "misconception_id": "obstacles_no_force",
+      "prompt": "A stationary spring scale is compressed between a person's hand and a rigid post. Does the post exert a force on the scale? Explain.",
+      "correct_answer": "Yes. The stationary post exerts a contact force opposing the compression, balancing the force from the hand on the stationary scale."
+    },
+    {
+      "id": "t8",
+      "misconception_id": "only_active_agents_exert_force",
+      "prompt": "A crate rests on a stationary platform. A person presses vertically downward on the crate without moving it. How does the platform's upward contact force change? Explain.",
+      "correct_answer": "The upward normal force increases by the downward applied force to balance weight plus the applied force while acceleration is zero."
+    }
+  ]
+}

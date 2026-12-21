@@ -43,6 +43,20 @@ class ReplyRequest(BaseModel):
     reply: str = Field(min_length=1, max_length=12000)
 
 
+class TransferRequest(ReplyRequest):
+    question_id: str = Field(min_length=1, max_length=20)
+
+
+def transfer_question(diagnosis, original_prompt):
+    questions = json.loads((DATA / "transfer_questions.json").read_text(encoding="utf-8"))["questions"]
+    by_concept = {q["misconception_id"]: q for q in questions}
+    for hit in sorted(diagnosis.misconceptions, key=lambda hit: -hit.confidence):
+        question = by_concept.get(hit.id)
+        if question and question["prompt"] != original_prompt:
+            return question
+    return None
+
+
 def model_call(function, *args):
     try:
         configured_api_key(runtime_settings())
@@ -102,7 +116,7 @@ def analyze(body: AnswerRequest):
             sessions.pop(sid, None)
         while len(sessions) >= 256:
             sessions.pop(next(iter(sessions)))
-        sessions[session_id] = (time.monotonic(), prompt, reference, body.answer.strip(), diagnosis)
+        sessions[session_id] = (time.monotonic(), prompt, reference, body.answer.strip(), diagnosis, transfer_question(diagnosis, prompt), None)
     result = asdict(diagnosis)
     result.pop("raw_model_output", None)
     return {"session_id": session_id, "diagnosis": result}
@@ -116,12 +130,48 @@ def followup(body: ReplyRequest):
         state = sessions.get(body.session_id)
     if state is None or time.monotonic() - state[0] > 3600:
         raise HTTPException(410, "This diagnosis session expired. Analyze the original answer again.")
-    _, prompt, reference, original, diagnosis = state
+    _, prompt, reference, original, diagnosis, target, _ = state
+    # Rechecking the original reply revokes its previous transfer offer.
+    with session_lock:
+        if sessions.get(body.session_id) is not state:
+            raise HTTPException(409, "The session changed. Try again.")
+        state = (*state[:6], None)
+        sessions[body.session_id] = state
     updated = model_call(diagnose_followup, prompt, reference, original, diagnosis, body.reply.strip())
-    if diagnosis.needs_clarification or updated.needs_clarification:
-        with session_lock:
-            sessions[body.session_id] = (time.monotonic(), prompt, reference, body.reply.strip(), updated)
+    if diagnosis.needs_clarification and target is None:
+        target = transfer_question(updated, prompt)
+    offer = target if updated.is_correct is True and target else None
+    with session_lock:
+        if sessions.get(body.session_id) is not state:
+            raise HTTPException(409, "The session changed. Try again.")
+        if diagnosis.needs_clarification or updated.needs_clarification:
+            sessions[body.session_id] = (time.monotonic(), prompt, reference, body.reply.strip(), updated, target, offer)
+        else:
+            sessions[body.session_id] = (*state[:5], target, offer)
     result = asdict(updated)
+    result.pop("raw_model_output", None)
+    return {"diagnosis": result, "transfer_question": (
+        {"id": offer["id"], "prompt": offer["prompt"]} if offer else None
+    )}
+
+
+@app.post("/api/transfer")
+def check_transfer(body: TransferRequest):
+    if not body.reply.strip():
+        raise HTTPException(422, "Write your reasoning first.")
+    with session_lock:
+        state = sessions.get(body.session_id)
+    if state is None or time.monotonic() - state[0] > 3600:
+        raise HTTPException(410, "This diagnosis session expired. Analyze the original answer again.")
+    question = state[6]
+    if question is None or question["id"] != body.question_id:
+        raise HTTPException(409, "Complete the original reasoning check first.")
+    # Independent assessment: no original answer, diagnosis, or previous nudge in the prompt.
+    diagnosis = model_call(diagnose, question["prompt"], question["correct_answer"], body.reply.strip())
+    with session_lock:
+        if sessions.get(body.session_id) is not state:
+            raise HTTPException(409, "The session changed. Try again.")
+    result = asdict(diagnosis)
     result.pop("raw_model_output", None)
     return {"diagnosis": result}
 

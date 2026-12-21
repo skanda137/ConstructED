@@ -61,6 +61,7 @@ const shortNames: Record<string, string> = {
   only_active_agents_exert_force: "Passive forces",
   novel: "Unfamiliar error",
 };
+type TransferQuestion = { id: string; prompt: string };
 type Page = "student" | "teacher" | "library";
 const readPage = (): Page => {
   const view = new URLSearchParams(window.location.search).get("view");
@@ -179,6 +180,7 @@ export function App() {
     [question, setQuestion] = useState(""),
     [reference, setReference] = useState(""),
     [answer, setAnswer] = useState("");
+  const [transfer, setTransfer] = useState<TransferQuestion | null>(null);
   const [assessedText, setAssessedText] = useState("");
   const [result, setResult] = useState<Result | null>(null),
     [reply, setReply] = useState(""),
@@ -214,6 +216,7 @@ export function App() {
     pending.current++;
     setResult(null);
     setAfter(null);
+    setTransfer(null);
     setReply("");
     setError("");
     setBusy(null);
@@ -240,6 +243,7 @@ export function App() {
     setError("");
     setResult(null);
     setAfter(null);
+    setTransfer(null);
     setReply("");
     try {
       const response = await request<Result>(
@@ -282,12 +286,14 @@ export function App() {
     setBusy("followup");
     setError("");
     setAfter(null);
+    setTransfer(null);
     try {
-      const response = await request<{ diagnosis: Diagnosis }>(
-        "/api/followup",
-        { session_id: result.session_id, reply },
-      );
+      const response = await request<{
+        diagnosis: Diagnosis;
+        transfer_question?: TransferQuestion | null;
+      }>("/api/followup", { session_id: result.session_id, reply });
       if (ticket === pending.current) {
+        setTransfer(response.transfer_question ?? null);
         if (
           result.diagnosis.needs_clarification ||
           after?.needs_clarification
@@ -724,21 +730,31 @@ export function App() {
                           </div>
                         </div>
                       ) : (
-                        <DiagnosisView
-                          result={result.diagnosis}
-                          studentText={assessedText}
-                          reply={reply}
-                          setReply={(value) => {
-                            pending.current++;
-                            setReply(value);
-                            if (!after?.needs_clarification) setAfter(null);
-                            setBusy(null);
-                            setError("");
-                          }}
-                          after={after}
-                          busy={busy === "followup"}
-                          onSubmit={checkReply}
-                        />
+                        <>
+                          <DiagnosisView
+                            result={result.diagnosis}
+                            studentText={assessedText}
+                            reply={reply}
+                            setReply={(value) => {
+                              pending.current++;
+                              setReply(value);
+                              setTransfer(null);
+                              if (!after?.needs_clarification) setAfter(null);
+                              setBusy(null);
+                              setError("");
+                            }}
+                            after={after}
+                            busy={busy === "followup"}
+                            onSubmit={checkReply}
+                          />
+                          {transfer && (
+                            <TransferCheck
+                              key={result.session_id + transfer.id}
+                              sessionId={result.session_id}
+                              question={transfer}
+                            />
+                          )}
+                        </>
                       )}
                     </div>
                   </div>
@@ -875,6 +891,106 @@ function EvidenceView({ result, text }: { result: Diagnosis; text: string }) {
         Highlighted words support the model’s interpretation; that
         interpretation can still be wrong.
       </small>
+    </section>
+  );
+}
+
+function TransferCheck({
+  sessionId,
+  question,
+}: {
+  sessionId: string;
+  question: TransferQuestion;
+}) {
+  const [answer, setAnswer] = useState("");
+  const [outcome, setOutcome] = useState<Diagnosis | null>(null);
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  async function submit(event: FormEvent) {
+    event.preventDefault();
+    if (!answer.trim() || busy) return;
+    setBusy(true);
+    setError("");
+    setOutcome(null);
+    try {
+      const response = await request<{ diagnosis: Diagnosis }>(
+        "/api/transfer",
+        {
+          session_id: sessionId,
+          question_id: question.id,
+          reply: answer,
+        },
+      );
+      setOutcome(response.diagnosis);
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <section
+      className="diagnosis-content transfer-check"
+      aria-label="Fresh question check"
+    >
+      <Step number={3} title="Try a fresh question" active />
+      <p>
+        Apply the same idea in a different situation. This checks immediate
+        transfer for one concept.
+      </p>
+      <form className="followup-form" onSubmit={submit}>
+        <blockquote>{question.prompt}</blockquote>
+        <label htmlFor="transfer-answer">
+          Your reasoning on the fresh question
+        </label>
+        <textarea
+          id="transfer-answer"
+          rows={4}
+          value={answer}
+          maxLength={12000}
+          disabled={busy}
+          onChange={(e) => {
+            setAnswer(e.target.value);
+            setOutcome(null);
+            setError("");
+          }}
+          required
+        />
+        <button
+          className="primary-button"
+          disabled={busy || !answer.trim()}
+          type="submit"
+        >
+          {busy ? "Checking fresh reasoning…" : "Check fresh reasoning"}
+        </button>
+      </form>
+      {error && <p role="alert">{error}</p>}
+      {outcome && (
+        <div
+          className={`after-result ${outcome.is_correct ? "resolved" : ""}`}
+          aria-live="polite"
+        >
+          <h4>
+            {outcome.needs_clarification
+              ? "More reasoning needed"
+              : outcome.is_correct
+                ? "Sound reasoning on a fresh problem"
+                : "Keep exploring the concept"}
+          </h4>
+          <p>{outcome.explanation}</p>
+          <EvidenceView result={outcome} text={answer.trim()} />
+          {outcome.clarification_question && (
+            <blockquote>{outcome.clarification_question}</blockquote>
+          )}
+          {outcome.socratic_followup && (
+            <blockquote>{outcome.socratic_followup}</blockquote>
+          )}
+          <small>
+            This is a check of immediate reasoning on one new problem. Long-term
+            learning remains unmeasured.
+          </small>
+        </div>
+      )}
     </section>
   );
 }
