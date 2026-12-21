@@ -3,6 +3,7 @@ import type { FormEvent } from "react";
 import { Player } from "@remotion/player";
 import type { PlayerRef } from "@remotion/player";
 import { RadarScene } from "./RadarScene";
+import { teacherActions } from "./teacherActions";
 import {
   ArrowDownToLine,
   ArrowRight,
@@ -1160,6 +1161,10 @@ function Teacher({ data }: { data: Bootstrap }) {
     [rows],
   );
   const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+  const recommended =
+    concept !== "all"
+      ? concept
+      : sorted.find(([id]) => teacherActions[id])?.[0];
   const conceptName = (id: string) =>
     data.taxonomy.find((m) => m.id === id)?.name ?? "Unfamiliar error";
   const reset = () => {
@@ -1334,6 +1339,41 @@ function Teacher({ data }: { data: Bootstrap }) {
               </div>
             </section>
           </div>
+          {recommended && teacherActions[recommended] && rows.length > 0 && (
+            <section
+              className="panel teacher-action"
+              aria-label="Suggested teaching action"
+            >
+              <div className="chart-heading">
+                <div>
+                  <h2>Suggested teaching action</h2>
+                  <p>
+                    {conceptName(recommended)} · {counts[recommended] ?? 0}{" "}
+                    responses in this selection
+                  </p>
+                </div>
+                <Lightbulb size={22} />
+              </div>
+              <div className="teacher-action-grid">
+                <div>
+                  <h3>Discuss</h3>
+                  <p>{teacherActions[recommended].discussion}</p>
+                </div>
+                <div>
+                  <h3>Try in class</h3>
+                  <p>{teacherActions[recommended].activity}</p>
+                </div>
+                <div>
+                  <h3>Counterexample</h3>
+                  <p>{teacherActions[recommended].counterexample}</p>
+                </div>
+              </div>
+              <p className="chart-footnote">
+                Team-authored teaching suggestions. Use your professional
+                judgment to adapt them.
+              </p>
+            </section>
+          )}
           <section className="panel response-table">
             <div className="table-heading">
               <div>

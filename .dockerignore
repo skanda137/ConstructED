@@ -1,0 +1,12 @@
+.git
+.venv
+**/node_modules
+**/dist
+**/__pycache__
+**/.env*
+**/secrets.toml
+**/*.key
+**/*.pem
+runs
+**/test-results
+**/playwright-report

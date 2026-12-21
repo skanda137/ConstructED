@@ -32,3 +32,13 @@ The old `app/streamlit_app.py` can still be deployed to Streamlit Community Clou
 Groq remains available by changing backend endpoint/model/key together. Historical Groq benchmark numbers do not describe NVIDIA performance. Do not combine outputs from different models as a single benchmark run.
 
 The default configuration and request parameters are defined in `config/model_profiles.json`. Set `LLM_PROFILE=nvidia` for shipping and keep endpoint/model variables identical to that profile. See docs/day1-model-and-evaluation.md. The dashboard and evaluator read the same profile; no automatic Groq fallback occurs.
+# Render deployment
+
+The repository includes a multi-stage Dockerfile that builds the React frontend and serves it through the FastAPI backend. The Render blueprint specifies a free web service, NVIDIA profile, health endpoint and a private NVIDIA_API_KEY prompt. Use one worker because diagnosis sessions live in memory. Render may suspend an inactive free service; a recorded walkthrough is useful during cold starts.
+
+1. In Render, choose New Blueprint and connect the ConstructED GitHub repository. Select the deployment branch or merged main.
+2. Supply NVIDIA_API_KEY in Render's private environment settings. Never paste a key into GitHub, the blueprint, or frontend variables.
+3. Deploy the blueprint. Confirm the build succeeds and open the assigned HTTPS URL.
+4. Test /api/health, bootstrap, diagnosis, follow-up, transfer, teacher actions, filtering and export.
+
+References: https://render.com/docs/blueprint-spec and https://render.com/docs/free.
