@@ -1,5 +1,11 @@
 # Final NVIDIA authored-case evaluation
 
+The main educational reliability finding is poor recognition of sound reasoning. Of ten authored sound-reasoning cases, the model accepted three, falsely flagged four, and produced unusable outputs on three (c1, c4, c7). Among the seven usable responses, correct recognition was 3/7 (42.9%) and false flagging was 4/7 (57.1%). All three terminal validation failures occurred in this category. A learner with a sound explanation could therefore receive an incorrect misconception label or an analysis error.
+
+Novel-error recall was 0/6. All six expected novel errors were assigned known misconception labels, including two right-answer/wrong-reasoning cases and four cases in the novel category. The model never predicted the novel label in this run.
+
+The overall 89.7% binary correctness score is dominated by incorrect-reasoning cases, which account for 32 of the 39 usable taxonomy outputs. It should be read alongside the sound-reasoning and novel-error results. Seven usable sound-reasoning cases form a small sample: one changed judgment moves recognition by about 14.3 percentage points. The historical Groq run used a different model and pipeline, so differences between runs cannot be attributed to the provider alone. These observations identify a need for independent review and stronger recognition of valid explanations.
+
 The corrected public deployment uses the same NVIDIA model with thinking explicitly disabled. The initial configuration stopped after four attempts with two successes; that run is preserved independently. The replacement evaluation used identical prompts, source and model parameters throughout the original checkpoint and continuation shards.
 
 - Dataset: 42 authored synthetic cases, 84 planned taxonomy/baseline slots.
