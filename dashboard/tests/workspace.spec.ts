@@ -88,8 +88,13 @@ test("teacher filters, chart counts, reset and CSV export stay consistent", asyn
   await page.goto("/");
   await page.getByRole("button", { name: /Teacher radar/ }).click();
   await expect(page.locator("tbody tr")).toHaveCount(25);
+  const action = page.getByRole("region", { name: "Suggested teaching action" });
+  await expect(action).toContainText("Discuss");
+  await expect(action).toContainText("Try in class");
+  await expect(action).toContainText("Counterexample");
   await page.getByLabel("Filter by question").selectOption("q1");
   await expect(page.locator("tbody tr")).toHaveCount(3);
+  await expect(action).toContainText("velocity");
   await expect(page.locator(".focus-summary")).toContainText(
     "2responses to revisit",
   );

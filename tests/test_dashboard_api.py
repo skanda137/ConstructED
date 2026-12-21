@@ -131,6 +131,14 @@ class DashboardApiTests(unittest.TestCase):
         call.assert_called_once()
         self.assertNotIn('fabricated quote',response.text)
 
+    def test_provider_timeout_is_a_distinct_recoverable_error(self):
+        with patch.object(api, "diagnose", side_effect=TimeoutError("private detail")) as diagnose:
+            response = self.client.post("/api/diagnose", json={"question_id":"q1", "answer":"An answer"})
+        self.assertEqual(response.status_code, 504)
+        self.assertIn("timed out", response.json()["detail"])
+        self.assertNotIn("private detail", response.text)
+        diagnose.assert_called_once()
+
     def test_invalid_model_json_is_recoverable(self):
         with patch.object(api, 'diagnose', side_effect=ValueError('bad JSON')):
             response = self.client.post('/api/diagnose', json={'question_id':'q1','answer':'An answer'})

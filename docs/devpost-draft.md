@@ -1,29 +1,21 @@
-# Devpost draft — not submitted
+# Submission draft
 
 ## Inspiration
-
-A wrong answer can hide a consistent mental model: motion needs a continuing force, heavier objects fall faster, or zero velocity implies zero acceleration. We wanted feedback that identifies the reasoning error and invites the student to reconsider it.
+Students can give a correct final answer for the wrong reason, or reveal several competing misconceptions at once. Misconception Radar helps teachers and learners explore the reasoning behind a response.
 
 ## What it does
+A learner answers a conceptual mechanics question and receives a diagnosis grounded in eight documented misconception categories. Each detected misconception requires a verbatim triggering phrase that is checked against the actual response. Insufficient explanations trigger a neutral clarification question. A targeted Socratic follow-up invites the learner to reconsider their reasoning. After a sound reply, a fresh problem checks immediate application of one concept in a new context.
 
-Misconception Radar takes a free-text response to a conceptual mechanics question, identifies one or more misconception categories, explains the error, and asks a targeted Socratic follow-up. Students can reply to receive an updated assessment. Teachers can inspect misconception frequencies over a simulated class once batch analysis is generated.
+The teacher radar summarizes a simulated class of 25 authored explanations and offers team-authored discussion prompts, activities, and counterexamples. Teachers can filter responses and export the selection as CSV.
 
 ## How we built it
+React, TypeScript, Vite, Remotion, FastAPI, Python, and NVIDIA's OpenAI-compatible inference endpoint. Structured responses use strict validation and server-side API credentials. The app uses eight misconception categories mapped to the Force Concept Inventory, eight seed questions, and eight authored near-transfer questions.
 
-Python, Streamlit, Plotly, and an existing language model through Anthropic or an OpenAI-compatible API. Eight curated misconception categories are mapped to Force Concept Inventory codes. The interface supports eight seed questions and custom questions with supplied reference reasoning. Structured JSON connects classification to the interface.
+## Challenges
+A provider quota failure interrupted a historical evaluation. The current evaluator reserves inference attempts before calling the model and checkpoints each result. Empty or malformed model responses stop execution and require explicit retry. Invalid evidence quotes fail validation. Model confidence remains self-reported.
 
 ## What we measured
+Development verification included a successful three-request NVIDIA learning flow on an authored mechanics case. The 12-request transport probe returned 12 responses, including one empty response, with no observed rate-limit errors or timeouts. The teacher dashboard uses saved Groq analyses of simulated responses. The final NVIDIA authored-case evaluation attempted all 84 taxonomy/baseline slots. 81 yielded usable results and 3 failed validation after the retry policy. Exact taxonomy label-set agreement on usable responses was 51.3% (39/42 coverage). On 39 paired usable cases, binary correctness was 89.7% for the taxonomy and 89.7% for the baseline. Independent reviewer labels are pending. See the [evaluation report](nvidia-final-evaluation.md) for details.
 
-The new evaluation was interrupted by Groq quota limits. 9 of 42 cases recorded a failure: one token-rate limit and eight requests-per-day limit failures. Only 33 taxonomy and 33 baseline records were produced. The harness flagged this run as unreliable. **Do not publish its aggregate scores or claim a fair-comparison result.**
-
-Partial outputs, including actual binary correctness flags, are retained in `data/eval_results_partial.json` for inspection. The classifier prompt and original 42 cases were unchanged. Complete the missing predictions after quota becomes available before assessing the comparison.
-
-The dashboard keeps the original historical report in `data/eval_results.json`, also preserved byte-for-byte as `data/eval_results_historical.json`: 25/42 exact matches (59.5%), macro F1 about 0.83, one failed case. These historical authored synthetic results do not establish performance on real students.
-
-## Challenges and learning
-
-Overlapping passive-force categories can cause extra labels. Matching a final answer is easier than diagnosing all the reasoning behind it, and right-answer/wrong-reasoning cases remain difficult. Model confidence and an improved next reply should not be presented as proof of durable learning.
-
-## Next steps
-
-Manually inspect the generated demo and its model errors, publish a working public deployment, collect independently labeled student responses, and measure delayed understanding. The 25-response simulated-class analysis and four fresh direct smoke examples have run; a real-model automated UI flow also completed, with an inconsistent follow-up judgment retained in the test report. No public deployment is claimed.
+## What's next
+Measure performance against both the authored dataset and independent labels, investigate errors, and eventually study delayed transfer and classroom usefulness with consenting participants.

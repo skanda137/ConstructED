@@ -1,0 +1,178 @@
+{
+  "status": "all_attempted_with_validation_failures",
+  "model": {
+    "profile": "nvidia",
+    "service": "NVIDIA",
+    "provider": "openai",
+    "base_url": "https://integrate.api.nvidia.com/v1",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "temperature": 0.2,
+    "top_p": 1.0,
+    "max_output_tokens": 4096,
+    "timeout_seconds": 90,
+    "max_retries": 0,
+    "enable_thinking": false
+  },
+  "original_fingerprint": "e1502424c7d836f928da379d98443a8306d663e5d87b6a62663ee7d849e8f3c0",
+  "planned_cases": 42,
+  "planned_slots": 84,
+  "slot_counts": {
+    "succeeded": 81,
+    "failed": 3,
+    "pending": 0,
+    "in_flight": 0,
+    "interrupted": 0
+  },
+  "requests_total": 93,
+  "max_total_requests": 100,
+  "failed_attempts": 12,
+  "failed_slots": [
+    "c1:taxonomy",
+    "c4:taxonomy",
+    "c7:taxonomy"
+  ],
+  "n_failed": 3,
+  "failed_cases": [
+    "c1",
+    "c4",
+    "c7"
+  ],
+  "n_failed_cases": 3,
+  "unattempted_slots": [],
+  "first_attempt_failures": 9,
+  "attempted_all": true,
+  "all_slots_valid": false,
+  "metrics": {
+    "scope": "all valid outputs; paired comparison uses only cases with both outputs",
+    "taxonomy": {
+      "n_valid": 39,
+      "n_planned": 42,
+      "exact_label_set_accuracy": 0.5128205128205128,
+      "binary_correctness_accuracy": 0.8974358974358975,
+      "needs_clarification_count": 0,
+      "per_class": {
+        "impetus_force": {
+          "tp": 6,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.8571428571428571,
+          "recall": 0.8571428571428571,
+          "f1": 0.8571428571428571
+        },
+        "motion_implies_force": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 3,
+          "precision": 0.8,
+          "recall": 0.5714285714285714,
+          "f1": 0.6666666666666666
+        },
+        "heavier_falls_faster": {
+          "tp": 2,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666
+        },
+        "mass_implies_force": {
+          "tp": 3,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571428571428571
+        },
+        "centrifugal_force": {
+          "tp": 3,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.6,
+          "recall": 1.0,
+          "f1": 0.75
+        },
+        "velocity_acceleration_confusion": {
+          "tp": 3,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1": 0.75
+        },
+        "obstacles_no_force": {
+          "tp": 3,
+          "fp": 4,
+          "fn": 1,
+          "precision": 0.42857142857142855,
+          "recall": 0.75,
+          "f1": 0.5454545454545454
+        },
+        "only_active_agents_exert_force": {
+          "tp": 3,
+          "fp": 5,
+          "fn": 1,
+          "precision": 0.375,
+          "recall": 0.75,
+          "f1": 0.5
+        }
+      },
+      "macro_f1": 0.699134199134199,
+      "novel_detection": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 6,
+        "precision": null,
+        "recall": 0.0
+      },
+      "valid_correct_reasoning_cases": 7,
+      "incorrect_correctness_calls_on_sound_cases": 4,
+      "by_category_valid_only": {
+        "compound": {
+          "n_valid": 8,
+          "exact_match": 0.375,
+          "binary_correctness": 1.0
+        },
+        "correct": {
+          "n_valid": 7,
+          "exact_match": 0.42857142857142855,
+          "binary_correctness": 0.42857142857142855
+        },
+        "novel": {
+          "n_valid": 4,
+          "exact_match": 0.0,
+          "binary_correctness": 1.0
+        },
+        "right_answer_wrong_reasoning": {
+          "n_valid": 8,
+          "exact_match": 0.375,
+          "binary_correctness": 1.0
+        },
+        "single": {
+          "n_valid": 12,
+          "exact_match": 0.9166666666666666,
+          "binary_correctness": 1.0
+        }
+      }
+    },
+    "baseline": {
+      "n_valid": 42,
+      "n_planned": 42,
+      "binary_correctness_accuracy": 0.9047619047619048
+    },
+    "paired": {
+      "n_cases": 39,
+      "n_planned": 42,
+      "taxonomy_binary_accuracy": 0.8974358974358975,
+      "baseline_binary_accuracy": 0.8974358974358975
+    }
+  },
+  "note": "Failed validation slots are excluded from conditional score denominators. All failures and attempts are retained.",
+  "source_commit_at_start": "b97e67279a04e7cc85d0796fef118a280b46bbdd",
+  "dataset_sha256": "7191444f1e44a9deaa09721ecc2ccc0e19b7370fe416f32e130c27910807e722",
+  "attempt_error_types": {
+    "ValueError": 10,
+    "JSONDecodeError": 2
+  },
+  "first_attempt_successes": 75,
+  "public_functional_check_file": "nvidia_public_direct_check.json"
+}

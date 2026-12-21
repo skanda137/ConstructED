@@ -19,6 +19,7 @@ class ModelSettings:
     max_output_tokens: int
     timeout_seconds: int
     max_retries: int = 0
+    enable_thinking: bool | None = None
 
     def public_metadata(self):
         return asdict(self)

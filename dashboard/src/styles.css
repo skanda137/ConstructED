@@ -2221,3 +2221,10 @@ td:first-child strong {
 .evidence-view small { color: #a7aea2; line-height: 1.5; }
 
 .transfer-check { border-top: 1px solid #46523a; margin-top: 24px; padding-top: 24px; }
+
+.teacher-action { padding: 24px; margin: 20px 0; }
+.teacher-action-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 20px 0; }
+.teacher-action-grid > div { padding: 16px; background: #1d241a; border: 1px solid #3e4937; border-radius: 10px; }
+.teacher-action-grid h3 { color: #ccf481; font-size: 14px; margin: 0 0 8px; }
+.teacher-action-grid p { line-height: 1.6; margin: 0; }
+@media (max-width: 700px) { .teacher-action-grid { grid-template-columns: 1fr; } }

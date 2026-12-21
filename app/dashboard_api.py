@@ -10,6 +10,8 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, model_validator
+from openai import APITimeoutError as OpenAITimeoutError
+from anthropic import APITimeoutError as AnthropicTimeoutError
 
 from app.classifier import diagnose, diagnose_followup, load_misconceptions, load_questions
 from app.model_config import api_key as configured_api_key, runtime_settings
@@ -67,6 +69,8 @@ def model_call(function, *args):
     try:
         return function(*args)
     except Exception as error:
+        if isinstance(error, (TimeoutError, OpenAITimeoutError, AnthropicTimeoutError)):
+            raise HTTPException(504, "The AI provider timed out. Your answer is preserved; please try again.") from None
         if getattr(error, "status_code", None) == 429:
             raise HTTPException(429, "The AI provider's request allowance is temporarily exhausted. Wait for quota to replenish, then try again.") from None
         if getattr(error, "status_code", None) in (401, 403):

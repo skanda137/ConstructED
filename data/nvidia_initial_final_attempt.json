@@ -1,0 +1,49 @@
+{
+  "updated_at": "2026-12-21T07:17:50.892327+00:00",
+  "fingerprint": "ba9e2e4d1aa5c610a091adc082a3d5a66afc45558bb410e6e2eba789454c611a",
+  "model": {
+    "profile": "nvidia",
+    "service": "NVIDIA",
+    "provider": "openai",
+    "base_url": "https://integrate.api.nvidia.com/v1",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "temperature": 0.2,
+    "top_p": 1.0,
+    "max_output_tokens": 4096,
+    "timeout_seconds": 90,
+    "max_retries": 0
+  },
+  "dataset_kind": "authored_synthetic",
+  "dataset_case_count": 42,
+  "selected_case_count": 42,
+  "is_subset": false,
+  "systems": [
+    "taxonomy",
+    "baseline"
+  ],
+  "complete": false,
+  "status": "provider_or_model_error",
+  "slot_counts": {
+    "pending": 81,
+    "in_flight": 0,
+    "succeeded": 2,
+    "failed": 1,
+    "interrupted": 0
+  },
+  "failed_cases": [
+    "s2"
+  ],
+  "n_failed": 1,
+  "n_failed_cases": 1,
+  "requests_this_invocation": 1,
+  "requests_total": 4,
+  "max_total_requests": 100,
+  "attempt_outcomes": {
+    "succeeded": 2,
+    "failed": 2,
+    "interrupted": 0,
+    "in_flight": 0
+  },
+  "metrics": null,
+  "claim_note": "Results concern these provided labels only; they do not establish learning effectiveness."
+}

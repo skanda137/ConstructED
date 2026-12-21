@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: misconception-radar
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: LLM_PROFILE
+        value: nvidia
+      - key: NVIDIA_API_KEY
+        sync: false

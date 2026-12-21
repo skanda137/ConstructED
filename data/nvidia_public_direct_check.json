@@ -1,0 +1,65 @@
+{
+  "purpose": "Three-request public functional check",
+  "url": "https://constructed.onrender.com",
+  "model_configuration": {
+    "enable_thinking": false
+  },
+  "events": [
+    {
+      "path": "/api/diagnose",
+      "seconds": 2.51,
+      "diagnosis": {
+        "misconceptions": [
+          {
+            "id": "velocity_acceleration_confusion",
+            "name": "Velocity and acceleration not distinguished",
+            "confidence": 0.95,
+            "evidence_quote": "The ball stops moving at the top, so its acceleration is zero."
+          }
+        ],
+        "is_correct": false,
+        "explanation": "The student conflates velocity and acceleration, assuming that because the instantaneous velocity is zero at the peak, the acceleration must also be zero. This reflects the common misconception that zero velocity implies zero acceleration.",
+        "socratic_followup": "At the instant the ball reaches the very top of its path, its velocity is zero. But what forces are acting on the ball at that moment, and what does that imply about its acceleration?",
+        "needs_clarification": false,
+        "clarification_question": ""
+      },
+      "transfer_question": null
+    },
+    {
+      "path": "/api/followup",
+      "seconds": 1.64,
+      "diagnosis": {
+        "misconceptions": [],
+        "is_correct": true,
+        "explanation": "The student correctly identifies that gravity is the cause of the downward acceleration, even at the instant when velocity is zero. This reasoning is now sound and consistent with the correct physics concept.",
+        "socratic_followup": "",
+        "needs_clarification": false,
+        "clarification_question": ""
+      },
+      "transfer_question": {
+        "id": "t6",
+        "prompt": "A cart rolls uphill on a smooth incline, briefly stops, and then rolls downhill. At the instant it stops, what is the direction of its acceleration? Explain."
+      }
+    },
+    {
+      "path": "/api/transfer",
+      "seconds": 3.49,
+      "diagnosis": {
+        "misconceptions": [
+          {
+            "id": "velocity_acceleration_confusion",
+            "name": "Velocity and acceleration not distinguished",
+            "confidence": 0.95,
+            "evidence_quote": "The cart accelerates downhill even while stopped momentarily"
+          }
+        ],
+        "is_correct": false,
+        "explanation": "The student explicitly states that the cart accelerates while stopped, which directly reflects the misconception that zero velocity implies zero acceleration. They are conflating velocity and acceleration.",
+        "socratic_followup": "If the cart's velocity is zero at the highest point, what does that imply about its acceleration?",
+        "needs_clarification": false,
+        "clarification_question": ""
+      },
+      "transfer_question": null
+    }
+  ]
+}
