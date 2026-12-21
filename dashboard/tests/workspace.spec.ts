@@ -314,3 +314,55 @@ test("an ambiguous Socratic reply can itself be clarified", async ({
     page.getByRole("heading", { name: "Your reasoning looks sound." }),
   ).toBeVisible();
 });
+
+test("fresh question unlocks after corrected reasoning and resets on editing", async ({
+  page,
+}) => {
+  await page.route("**/api/diagnose", (route) =>
+    route.fulfill({ json: { session_id: "transfer-test-session", diagnosis } }),
+  );
+  const sound = {
+    misconceptions: [],
+    is_correct: true,
+    needs_clarification: false,
+    clarification_question: "",
+    explanation: "Sound reasoning.",
+    socratic_followup: "",
+  };
+  await page.route("**/api/followup", (route) =>
+    route.fulfill({
+      json: {
+        diagnosis: sound,
+        transfer_question: {
+          id: "t6",
+          prompt:
+            "A cart momentarily stops on an incline. Which way is acceleration?",
+        },
+      },
+    }),
+  );
+  await page.route("**/api/transfer", (route) =>
+    route.fulfill({ json: { diagnosis: sound } }),
+  );
+  await page.goto("/");
+  await page.getByRole("button", { name: "Use an example" }).click();
+  await page.getByRole("button", { name: "Analyze my reasoning" }).click();
+  await expect(
+    page.getByRole("region", { name: "Fresh question check" }),
+  ).toHaveCount(0);
+  await page.getByLabel("What do you think now?").fill("Gravity acts.");
+  await page.getByRole("button", { name: "Check my new reasoning" }).click();
+  await page
+    .getByLabel("Your reasoning on the fresh question")
+    .fill("Downhill because gravity acts.");
+  await page.getByRole("button", { name: "Check fresh reasoning" }).click();
+  await expect(
+    page.getByText("Sound reasoning on a fresh problem"),
+  ).toBeVisible();
+  await page
+    .getByLabel("Your answer", { exact: true })
+    .fill("Edited reasoning");
+  await expect(
+    page.getByRole("region", { name: "Fresh question check" }),
+  ).toHaveCount(0);
+});

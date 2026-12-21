@@ -52,6 +52,41 @@ class DashboardApiTests(unittest.TestCase):
         self.assertEqual(api.sessions[sid][3],'Gravity still acts.')
         self.assertIs(api.sessions[sid][4],sound)
 
+    def test_transfer_bank_covers_every_concept(self):
+        import json
+        bank = json.loads((api.DATA / "transfer_questions.json").read_text(encoding="utf-8"))["questions"]
+        known = {m["id"] for m in api.load_misconceptions()["misconceptions"]}
+        self.assertEqual(len(bank), 8)
+        self.assertEqual({q["misconception_id"] for q in bank}, known)
+        self.assertEqual(len({q["id"] for q in bank}), 8)
+        self.assertFalse({q["prompt"] for q in bank} & {q["prompt"] for q in api.load_questions()["questions"]})
+
+    def test_transfer_requires_sound_reply_and_uses_independent_prompt(self):
+        hit = MisconceptionHit("velocity_acceleration_confusion", "Velocity", .9)
+        with patch.object(api, "diagnose", return_value=Diagnosis([hit], False)):
+            initial = self.client.post("/api/diagnose", json={"question_id":"q1","answer":"It stops."}).json()
+        body = {"session_id":initial["session_id"],"reply":"Gravity acts."}
+        transfer = {**body,"question_id":"t6"}
+        self.assertEqual(self.client.post("/api/transfer",json=transfer).status_code,409)
+        with patch.object(api,"diagnose_followup",return_value=Diagnosis(is_correct=True)):
+            checked = self.client.post("/api/followup",json=body).json()
+        offer = checked["transfer_question"]
+        self.assertEqual(offer["id"],"t6")
+        self.assertEqual(set(offer),{"id","prompt"})
+        with patch.object(api,"diagnose",return_value=Diagnosis(is_correct=True)) as call:
+            self.assertEqual(self.client.post("/api/transfer",json={**transfer,"question_id":"t1"}).status_code,409)
+            response = self.client.post("/api/transfer",json=transfer)
+            self.assertEqual(response.status_code,200)
+            self.assertTrue(response.json()["diagnosis"]["is_correct"])
+            self.assertEqual(call.call_args.args[0],offer["prompt"])
+            self.assertEqual(call.call_args.args[2],body["reply"])
+            self.assertNotIn("It stops.",call.call_args.args)
+            call.assert_called_once()
+        with patch.object(api,"diagnose_followup",return_value=Diagnosis([hit],False)):
+            checked = self.client.post("/api/followup",json=body).json()
+        self.assertIsNone(checked["transfer_question"])
+        self.assertEqual(self.client.post("/api/transfer",json=transfer).status_code,409)
+
     def test_custom_reference_is_required_and_passed_to_classifier(self):
         invalid = self.client.post('/api/diagnose', json={'question':'A custom question','answer':'An answer'})
         self.assertEqual(invalid.status_code, 422)
