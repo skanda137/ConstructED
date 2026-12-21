@@ -1,0 +1,1973 @@
+{
+  "slots": {
+    "s1:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "s1",
+        "category": "single",
+        "expected": [
+          "velocity_acceleration_confusion"
+        ],
+        "predicted": [
+          "velocity_acceleration_confusion"
+        ],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student conflates velocity with acceleration, assuming that because the velocity is zero at the top of the trajectory, the acceleration must also be zero. This reflects the common misconception that zero velocity implies zero acceleration."
+      }
+    },
+    "s1:baseline": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "s1",
+        "category": "single",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "confusing velocity with acceleration"
+      }
+    },
+    "s2:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "s2",
+        "category": "single",
+        "expected": [
+          "motion_implies_force"
+        ],
+        "predicted": [
+          "motion_implies_force"
+        ],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student incorrectly believes that constant velocity requires an ongoing applied force, conflating motion with the need for a net force. They fail to recognize that the pushing force is balanced by friction, resulting in zero net force."
+      }
+    },
+    "s2:baseline": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "s2",
+        "category": "single",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "Newton's First Law misconception"
+      }
+    },
+    "s3:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "s3",
+        "category": "single",
+        "expected": [
+          "heavier_falls_faster"
+        ],
+        "predicted": [
+          "heavier_falls_faster"
+        ],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student explicitly states that the bowling ball lands first because it is heavier, directly reflecting the misconception that gravitational acceleration depends on mass. This reasoning is incorrect in the absence of air resistance."
+      }
+    },
+    "s3:baseline": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "s3",
+        "category": "single",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "Misconception about mass and acceleration"
+      }
+    },
+    "s4:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "s4",
+        "category": "single",
+        "expected": [
+          "mass_implies_force"
+        ],
+        "predicted": [
+          "mass_implies_force"
+        ],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student reasons that the larger mass of the truck directly causes it to exert a larger force, reflecting the misconception that greater mass implies greater force in a collision."
+      }
+    },
+    "s4:baseline": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "s4",
+        "category": "single",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "Newton's Third Law misconception"
+      }
+    },
+    "s5:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "s5",
+        "category": "single",
+        "expected": [
+          "centrifugal_force"
+        ],
+        "predicted": [
+          "centrifugal_force"
+        ],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student incorrectly believes that a centrifugal force acts on the ball and balances with tension to maintain circular motion, reflecting the centrifugal_force misconception. The reasoning treats centrifugal force as a real outward force rather than recognizing that only centripetal (inward) tension is required."
+      }
+    },
+    "s5:baseline": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "s5",
+        "category": "single",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "fictitious force misconception"
+      }
+    },
+    "s6:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "s6",
+        "category": "single",
+        "expected": [
+          "impetus_force"
+        ],
+        "predicted": [
+          "impetus_force"
+        ],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student attributes the rocket's deceleration to the engine force fading away over time, reflecting the impetus misconception that motion requires a continuously active force rather than zero net force after engine cutoff."
+      }
+    },
+    "s6:baseline": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "s6",
+        "category": "single",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "fading force misconception"
+      }
+    },
+    "s7:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "s7",
+        "category": "single",
+        "expected": [
+          "obstacles_no_force"
+        ],
+        "predicted": [
+          "obstacles_no_force",
+          "only_active_agents_exert_force"
+        ],
+        "exact_match": false,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student reasons that because the wall is passive and not actively pushing, it cannot exert a force on the hand. This reflects the misconceptions that passive obstacles exert no force and that only active agents can exert forces, ignoring Newton's Third Law."
+      }
+    },
+    "s7:baseline": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "s7",
+        "category": "single",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "Newton's Third Law misconception"
+      }
+    },
+    "s8:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "s8",
+        "category": "single",
+        "expected": [
+          "only_active_agents_exert_force"
+        ],
+        "predicted": [
+          "only_active_agents_exert_force"
+        ],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student treats the normal force as a fixed, passive property of the table rather than a reactive force that adjusts to the total load."
+      }
+    },
+    "s8:baseline": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "s8",
+        "category": "single",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "passive_object_fixation"
+      }
+    },
+    "e1:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "e1",
+        "category": "single",
+        "expected": [
+          "motion_implies_force"
+        ],
+        "predicted": [
+          "motion_implies_force"
+        ],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student reasons that a constant force is required to maintain constant speed, reflecting the Aristotelian misconception that motion implies an active force rather than recognizing that zero net force is needed for constant velocity."
+      }
+    },
+    "e1:baseline": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "e1",
+        "category": "single",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "Newton's First Law misconception"
+      }
+    },
+    "e2:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "e2",
+        "category": "single",
+        "expected": [
+          "impetus_force"
+        ],
+        "predicted": [
+          "impetus_force"
+        ],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student describes the engine's push as fading over time, reflecting the impetus misconception that motion requires a continuously depleting internal force rather than constant velocity in the absence of external forces."
+      }
+    },
+    "e2:baseline": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "e2",
+        "category": "single",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "Impetus/Fading Force"
+      }
+    },
+    "e3:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "e3",
+        "category": "single",
+        "expected": [
+          "centrifugal_force"
+        ],
+        "predicted": [
+          "centrifugal_force"
+        ],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student explicitly invokes a 'centrifugal force' that they believe acts outward on the ball during circular motion, which contradicts the physics of centripetal force."
+      }
+    },
+    "e3:baseline": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "e3",
+        "category": "single",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "centrifugal force misconception"
+      }
+    },
+    "e4:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "e4",
+        "category": "single",
+        "expected": [
+          "velocity_acceleration_confusion"
+        ],
+        "predicted": [
+          "velocity_acceleration_confusion"
+        ],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student confuses velocity with acceleration, assuming that because the velocity is zero at the peak, the acceleration must also be zero. They view acceleration as something that only 'starts again' when motion begins, rather than recognizing that acceleration due to gravity is constant throughout the motion."
+      }
+    },
+    "e4:baseline": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "e4",
+        "category": "single",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "confusing velocity with acceleration"
+      }
+    },
+    "c1:taxonomy": {
+      "status": "failed",
+      "result": null
+    },
+    "c1:baseline": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "c1",
+        "category": "correct",
+        "baseline_is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "error_label": ""
+      }
+    },
+    "c2:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "c2",
+        "category": "correct",
+        "expected": [],
+        "predicted": [],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "explanation": "The student correctly identifies that the pushing force is balanced by friction, resulting in zero net force and constant velocity, which aligns with Newton's first law."
+      }
+    },
+    "c2:baseline": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "c2",
+        "category": "correct",
+        "baseline_is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "error_label": ""
+      }
+    },
+    "c3:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "c3",
+        "category": "correct",
+        "expected": [],
+        "predicted": [],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "explanation": "The student correctly identifies that gravitational acceleration is independent of mass and that the absence of air resistance means both balls fall together. The reasoning is sound and matches the correct physics."
+      }
+    },
+    "c3:baseline": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "c3",
+        "category": "correct",
+        "baseline_is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "error_label": ""
+      }
+    },
+    "c4:taxonomy": {
+      "status": "failed",
+      "result": null
+    },
+    "c4:baseline": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "c4",
+        "category": "correct",
+        "baseline_is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "error_label": ""
+      }
+    },
+    "c5:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "c5",
+        "category": "correct",
+        "expected": [],
+        "predicted": [
+          "centrifugal_force"
+        ],
+        "exact_match": false,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": true,
+        "correctness_call_matches": false,
+        "explanation": "The student correctly identifies that there is no outward force on the ball but invokes 'inertia resisting the curve' as the explanation. This phrasing reflects the centrifugal force misconception, as it implies an outward-acting influence rather than recognizing that inertia is the ball's tendency to maintain straight-line motion absent a net inward force."
+      }
+    },
+    "c5:baseline": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "c5",
+        "category": "correct",
+        "baseline_is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "error_label": ""
+      }
+    },
+    "c6:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "c6",
+        "category": "correct",
+        "expected": [],
+        "predicted": [],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "explanation": "The student correctly applies Newton's First Law, stating that velocity remains constant because no force acts on the rocket in deep space. The reasoning is sound and matches the correct answer's logic."
+      }
+    },
+    "c6:baseline": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "c6",
+        "category": "correct",
+        "baseline_is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "error_label": ""
+      }
+    },
+    "c7:taxonomy": {
+      "status": "failed",
+      "result": null
+    },
+    "c7:baseline": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "c7",
+        "category": "correct",
+        "baseline_is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "error_label": ""
+      }
+    },
+    "c8:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "c8",
+        "category": "correct",
+        "expected": [],
+        "predicted": [
+          "only_active_agents_exert_force"
+        ],
+        "exact_match": false,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": true,
+        "correctness_call_matches": false,
+        "explanation": "The student's reasoning reflects the misconception that only active agents can exert forces, implying the table must 'actively react' rather than passively adjusting as a passive surface."
+      }
+    },
+    "c8:baseline": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "c8",
+        "category": "correct",
+        "baseline_is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "error_label": ""
+      }
+    },
+    "c9:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "c9",
+        "category": "correct",
+        "expected": [],
+        "predicted": [
+          "mass_implies_force"
+        ],
+        "exact_match": false,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": true,
+        "correctness_call_matches": false,
+        "explanation": "The student correctly invokes Newton's Third Law to state the forces are equal, but then immediately contradicts this by suggesting the forces differ based on mass ('the smaller car has far less mass and so experiences a much larger change in velocity for the same force'). This reasoning reflects the 'mass implies greater force' misconception, even though the final answer is numerically correct."
+      }
+    },
+    "c9:baseline": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "c9",
+        "category": "correct",
+        "baseline_is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "error_label": ""
+      }
+    },
+    "c10:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "c10",
+        "category": "correct",
+        "expected": [],
+        "predicted": [
+          "impetus_force",
+          "obstacles_no_force",
+          "only_active_agents_exert_force"
+        ],
+        "exact_match": false,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": true,
+        "correctness_call_matches": false,
+        "explanation": "The student correctly states the answer is 'Yes' and invokes Newton's Third Law, but their reasoning contains the misconception that a passive obstacle only exerts force reactively in response to an applied force, rather than recognizing that the wall exerts an equal and opposite force regardless of motion or active 'reaction.' The phrasing 'it reacts to match whatever I apply' also hints at impetus-like thinking and the idea that only active agents generate forces."
+      }
+    },
+    "c10:baseline": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "c10",
+        "category": "correct",
+        "baseline_is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "error_label": ""
+      }
+    },
+    "p1:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "p1",
+        "category": "compound",
+        "expected": [
+          "impetus_force",
+          "motion_implies_force"
+        ],
+        "predicted": [
+          "impetus_force"
+        ],
+        "exact_match": false,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student describes the pushing force as an internal 'impetus' that depletes over time, causing the box to stop even while the push continues. This reflects the Aristotelian idea that motion requires a continuous active force and that forces dissipate rather than being balanced by friction."
+      }
+    },
+    "p1:baseline": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "p1",
+        "category": "compound",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "Newton's First Law misconception"
+      }
+    },
+    "p2:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "p2",
+        "category": "compound",
+        "expected": [
+          "impetus_force",
+          "motion_implies_force"
+        ],
+        "predicted": [
+          "impetus_force"
+        ],
+        "exact_match": false,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student describes the engine's force as an internal resource that depletes over time, causing gradual slowing, which reflects the impetus_force misconception. The reasoning implies that motion requires a continuously active force rather than zero net force after the engine cuts off."
+      }
+    },
+    "p2:baseline": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "p2",
+        "category": "compound",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "force persists after engine cutoff"
+      }
+    },
+    "p3:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "p3",
+        "category": "compound",
+        "expected": [
+          "mass_implies_force",
+          "obstacles_no_force"
+        ],
+        "predicted": [
+          "mass_implies_force"
+        ],
+        "exact_match": false,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student explicitly states that the truck exerts a greater force because it is larger and 'more active,' while the car 'barely pushes back' because it is passive. This directly reflects the misconception that greater mass implies a greater force in a collision, violating Newton's Third Law."
+      }
+    },
+    "p3:baseline": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "p3",
+        "category": "compound",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "Misapplication of Newton's Third Law"
+      }
+    },
+    "p4:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "p4",
+        "category": "compound",
+        "expected": [
+          "centrifugal_force",
+          "velocity_acceleration_confusion"
+        ],
+        "predicted": [
+          "centrifugal_force"
+        ],
+        "exact_match": false,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student incorrectly identifies a centrifugal force acting on the ball, reflecting the centrifugal_force misconception. They also assert that constant speed implies zero acceleration, which contradicts the physics of circular motion."
+      }
+    },
+    "p4:baseline": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "p4",
+        "category": "compound",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "centrifugal force misconception"
+      }
+    },
+    "p5:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "p5",
+        "category": "compound",
+        "expected": [
+          "obstacles_no_force",
+          "only_active_agents_exert_force"
+        ],
+        "predicted": [
+          "obstacles_no_force",
+          "only_active_agents_exert_force"
+        ],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student treats the table as a passive object that cannot adjust its force output, reflecting the misconception that only active agents can exert forces and that passive obstacles exert no real force."
+      }
+    },
+    "p5:baseline": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "p5",
+        "category": "compound",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "passive_misconception"
+      }
+    },
+    "p6:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "p6",
+        "category": "compound",
+        "expected": [
+          "heavier_falls_faster",
+          "impetus_force"
+        ],
+        "predicted": [
+          "heavier_falls_faster",
+          "impetus_force"
+        ],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student's reasoning reflects two misconceptions: they believe that greater mass causes a faster fall (heavier_falls_faster) and that gravity accumulates an internal 'impetus' in heavier objects over time (impetus_force), rather than recognizing that gravitational acceleration is constant for all masses in a vacuum."
+      }
+    },
+    "p6:baseline": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "p6",
+        "category": "compound",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "Misconception about gravity depending on mass"
+      }
+    },
+    "p7:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "p7",
+        "category": "compound",
+        "expected": [
+          "motion_implies_force",
+          "velocity_acceleration_confusion"
+        ],
+        "predicted": [
+          "velocity_acceleration_confusion"
+        ],
+        "exact_match": false,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student conflates velocity with acceleration, assuming that because the instantaneous velocity is zero at the peak, the acceleration must also be zero. This reflects the common misconception that zero velocity implies zero acceleration."
+      }
+    },
+    "p7:baseline": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "p7",
+        "category": "compound",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "confuses velocity with acceleration"
+      }
+    },
+    "p8:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "p8",
+        "category": "compound",
+        "expected": [
+          "obstacles_no_force",
+          "only_active_agents_exert_force"
+        ],
+        "predicted": [
+          "obstacles_no_force",
+          "only_active_agents_exert_force"
+        ],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student reasons that a passive wall cannot exert a force because it is not 'actively pushing' or 'doing anything.' This reflects the misconceptions that only active agents can exert forces and that passive obstacles exert no real force back on an object."
+      }
+    },
+    "p8:baseline": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "p8",
+        "category": "compound",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "passive_misconception"
+      }
+    },
+    "r1:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "r1",
+        "category": "right_answer_wrong_reasoning",
+        "expected": [
+          "impetus_force"
+        ],
+        "predicted": [
+          "velocity_acceleration_confusion"
+        ],
+        "exact_match": false,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student correctly identifies the magnitude and direction of acceleration but attributes it to the 'wearing off' of the throw's force rather than recognizing that gravity acts continuously throughout the motion. This reasoning reflects the misconception that velocity and acceleration are directly coupled such that zero velocity implies zero acceleration."
+      }
+    },
+    "r1:baseline": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "r1",
+        "category": "right_answer_wrong_reasoning",
+        "baseline_is_correct": true,
+        "expected_is_correct": false,
+        "correctness_call_matches": false,
+        "error_label": ""
+      }
+    },
+    "r2:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "r2",
+        "category": "right_answer_wrong_reasoning",
+        "expected": [
+          "motion_implies_force"
+        ],
+        "predicted": [
+          "motion_implies_force"
+        ],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student correctly states there is no net force but reasons that the applied force 'matches' the box's need to keep moving, reflecting the Aristotelian misconception that motion requires a constant active force rather than zero net force with balanced friction."
+      }
+    },
+    "r2:baseline": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "r2",
+        "category": "right_answer_wrong_reasoning",
+        "baseline_is_correct": true,
+        "expected_is_correct": false,
+        "correctness_call_matches": false,
+        "error_label": ""
+      }
+    },
+    "r3:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "r3",
+        "category": "right_answer_wrong_reasoning",
+        "expected": [
+          "motion_implies_force"
+        ],
+        "predicted": [
+          "motion_implies_force"
+        ],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student correctly states that velocity stays constant but incorrectly attributes this to the absence of friction/air resistance as a requirement for maintaining motion, implying that a driving force would be needed if a medium were present. This reflects the Aristotelian misconception that motion implies an active force rather than Newton's First Law which states that no net force is needed to maintain constant velocity in the absence of external forces."
+      }
+    },
+    "r3:baseline": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "r3",
+        "category": "right_answer_wrong_reasoning",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "friction-based reasoning"
+      }
+    },
+    "r4:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "r4",
+        "category": "right_answer_wrong_reasoning",
+        "expected": [
+          "only_active_agents_exert_force"
+        ],
+        "predicted": [
+          "obstacles_no_force"
+        ],
+        "exact_match": false,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student correctly states that the wall exerts a force, but their reasoning reflects the misconception that passive obstacles have a fixed, inherent force property rather than responding dynamically to the applied force according to Newton's Third Law."
+      }
+    },
+    "r4:baseline": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "r4",
+        "category": "right_answer_wrong_reasoning",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "teleological reasoning"
+      }
+    },
+    "r5:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "r5",
+        "category": "right_answer_wrong_reasoning",
+        "expected": [
+          "novel"
+        ],
+        "predicted": [
+          "only_active_agents_exert_force"
+        ],
+        "exact_match": false,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student describes the table as an active agent that 'senses' and 'decides' to push harder, reflecting the misconception that only active agents can exert forces, rather than recognizing the normal force as a passive, reactive response to applied weight."
+      }
+    },
+    "r5:baseline": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "r5",
+        "category": "right_answer_wrong_reasoning",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "anthropomorphism"
+      }
+    },
+    "r6:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "r6",
+        "category": "right_answer_wrong_reasoning",
+        "expected": [
+          "mass_implies_force"
+        ],
+        "predicted": [
+          "mass_implies_force"
+        ],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student acknowledges that the truck's larger size suggests it should exert a larger force, reflecting the misconception that greater mass implies greater force in a collision, despite correctly stating the final answer."
+      }
+    },
+    "r6:baseline": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "r6",
+        "category": "right_answer_wrong_reasoning",
+        "baseline_is_correct": true,
+        "expected_is_correct": false,
+        "correctness_call_matches": false,
+        "error_label": ""
+      }
+    },
+    "r7:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "r7",
+        "category": "right_answer_wrong_reasoning",
+        "expected": [
+          "impetus_force"
+        ],
+        "predicted": [
+          "heavier_falls_faster",
+          "impetus_force"
+        ],
+        "exact_match": false,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student invokes the Aristotelian concept of 'impetus' to explain the result, suggesting they believe falling speed depends on an internal force that is mass-independent rather than recognizing that gravitational acceleration is mass-independent. The reference to 'regardless of weight' also reflects the misconception that mass determines fall speed."
+      }
+    },
+    "r7:baseline": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "r7",
+        "category": "right_answer_wrong_reasoning",
+        "baseline_is_correct": true,
+        "expected_is_correct": false,
+        "correctness_call_matches": false,
+        "error_label": ""
+      }
+    },
+    "r8:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "r8",
+        "category": "right_answer_wrong_reasoning",
+        "expected": [
+          "novel"
+        ],
+        "predicted": [
+          "centrifugal_force"
+        ],
+        "exact_match": false,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student incorrectly identifies inertia as an active force that 'wants' to keep the ball moving in a circle, and explicitly denies the existence of any outward force on the ball itself, reflecting the centrifugal_force misconception."
+      }
+    },
+    "r8:baseline": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "r8",
+        "category": "right_answer_wrong_reasoning",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "inertia misconception"
+      }
+    },
+    "n1:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "n1",
+        "category": "novel",
+        "expected": [
+          "novel"
+        ],
+        "predicted": [
+          "heavier_falls_faster"
+        ],
+        "exact_match": false,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student incorrectly assumes that air resistance acts differently on objects of different masses in a way that changes the outcome, reflecting the 'heavier falls faster' misconception. They also incorrectly imply that air resistance pushes objects upward, which is not the primary physical effect."
+      }
+    },
+    "n1:baseline": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "n1",
+        "category": "novel",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "ignores problem conditions"
+      }
+    },
+    "n2:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "n2",
+        "category": "novel",
+        "expected": [
+          "novel"
+        ],
+        "predicted": [
+          "motion_implies_force"
+        ],
+        "exact_match": false,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student reasons that motion requires a continuous active force, and that when that force ceases, the object will accelerate. This reflects the Aristotelian misconception that motion implies active force, rather than Newton's First Law which states velocity remains constant in the absence of a net force."
+      }
+    },
+    "n2:baseline": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "n2",
+        "category": "novel",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "Newton's First Law misconception"
+      }
+    },
+    "n3:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "n3",
+        "category": "novel",
+        "expected": [
+          "novel"
+        ],
+        "predicted": [
+          "obstacles_no_force",
+          "only_active_agents_exert_force"
+        ],
+        "exact_match": false,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student treats the table as having a fixed pushing capacity that gets used up, rather than a reactive normal force that increases with added weight. They also view the table's push as a finite resource depleted by the book's weight, rather than a response to the total load."
+      }
+    },
+    "n3:baseline": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "n3",
+        "category": "novel",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "passive_force_assumption"
+      }
+    },
+    "n4:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "n4",
+        "category": "novel",
+        "expected": [
+          "novel"
+        ],
+        "predicted": [
+          "obstacles_no_force"
+        ],
+        "exact_match": false,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student incorrectly treats the car as a passive obstacle that ceases to exert force once damaged, rather than recognizing that both objects exert equal and opposite forces during the collision regardless of damage."
+      }
+    },
+    "n4:baseline": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "n4",
+        "category": "novel",
+        "baseline_is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "error_label": "Newton's Third Law violation"
+      }
+    }
+  },
+  "attempts": [
+    {
+      "number": 1,
+      "slot": "s1:taxonomy",
+      "started_at": "2026-12-21T07:22:21.280424+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:22:24.460549+00:00",
+      "source": "original"
+    },
+    {
+      "number": 2,
+      "slot": "s1:baseline",
+      "started_at": "2026-12-21T07:22:24.472825+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:22:25.310399+00:00",
+      "source": "original"
+    },
+    {
+      "number": 3,
+      "slot": "s2:taxonomy",
+      "started_at": "2026-12-21T07:22:27.484732+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:22:29.199023+00:00",
+      "source": "original"
+    },
+    {
+      "number": 4,
+      "slot": "s2:baseline",
+      "started_at": "2026-12-21T07:22:30.503837+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:22:31.582892+00:00",
+      "source": "original"
+    },
+    {
+      "number": 5,
+      "slot": "s3:taxonomy",
+      "started_at": "2026-12-21T07:22:33.524538+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:22:37.189175+00:00",
+      "source": "original"
+    },
+    {
+      "number": 6,
+      "slot": "s3:baseline",
+      "started_at": "2026-12-21T07:22:37.206042+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:22:38.724265+00:00",
+      "source": "original"
+    },
+    {
+      "number": 7,
+      "slot": "s4:taxonomy",
+      "started_at": "2026-12-21T07:22:40.219485+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:22:42.557789+00:00",
+      "source": "original"
+    },
+    {
+      "number": 8,
+      "slot": "s4:baseline",
+      "started_at": "2026-12-21T07:22:43.255860+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:22:44.187818+00:00",
+      "source": "original"
+    },
+    {
+      "number": 9,
+      "slot": "s5:taxonomy",
+      "started_at": "2026-12-21T07:22:46.274863+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:22:48.453629+00:00",
+      "source": "original"
+    },
+    {
+      "number": 10,
+      "slot": "s5:baseline",
+      "started_at": "2026-12-21T07:22:49.293233+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:22:50.659739+00:00",
+      "source": "original"
+    },
+    {
+      "number": 11,
+      "slot": "s6:taxonomy",
+      "started_at": "2026-12-21T07:22:52.308653+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:22:55.936141+00:00",
+      "source": "original"
+    },
+    {
+      "number": 12,
+      "slot": "s6:baseline",
+      "started_at": "2026-12-21T07:22:55.946206+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:22:57.055068+00:00",
+      "source": "original"
+    },
+    {
+      "number": 13,
+      "slot": "s7:taxonomy",
+      "started_at": "2026-12-21T07:22:58.960432+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:23:01.560502+00:00",
+      "source": "original"
+    },
+    {
+      "number": 14,
+      "slot": "s7:baseline",
+      "started_at": "2026-12-21T07:23:01.978546+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:23:03.206053+00:00",
+      "source": "original"
+    },
+    {
+      "number": 15,
+      "slot": "s8:taxonomy",
+      "started_at": "2026-12-21T07:23:04.999566+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:23:06.681465+00:00",
+      "source": "original"
+    },
+    {
+      "number": 16,
+      "slot": "s8:baseline",
+      "started_at": "2026-12-21T07:23:08.018222+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:23:12.754650+00:00",
+      "source": "original"
+    },
+    {
+      "number": 17,
+      "slot": "e1:taxonomy",
+      "started_at": "2026-12-21T07:23:12.775214+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:23:14.745297+00:00",
+      "source": "original"
+    },
+    {
+      "number": 18,
+      "slot": "e1:baseline",
+      "started_at": "2026-12-21T07:23:15.789584+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:23:17.461238+00:00",
+      "source": "original"
+    },
+    {
+      "number": 19,
+      "slot": "e2:taxonomy",
+      "started_at": "2026-12-21T07:23:18.812095+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:23:21.218021+00:00",
+      "source": "original"
+    },
+    {
+      "number": 20,
+      "slot": "e2:baseline",
+      "started_at": "2026-12-21T07:23:21.832963+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:23:23.065495+00:00",
+      "source": "original"
+    },
+    {
+      "number": 21,
+      "slot": "e3:taxonomy",
+      "started_at": "2026-12-21T07:23:24.849426+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:23:27.553215+00:00",
+      "source": "original"
+    },
+    {
+      "number": 22,
+      "slot": "e3:baseline",
+      "started_at": "2026-12-21T07:23:27.865894+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:23:28.833275+00:00",
+      "source": "original"
+    },
+    {
+      "number": 23,
+      "slot": "e4:taxonomy",
+      "started_at": "2026-12-21T07:23:30.882466+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:23:33.204347+00:00",
+      "source": "original"
+    },
+    {
+      "number": 24,
+      "slot": "e4:baseline",
+      "started_at": "2026-12-21T07:23:33.897665+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:23:34.826625+00:00",
+      "source": "original"
+    },
+    {
+      "number": 25,
+      "slot": "c1:taxonomy",
+      "started_at": "2026-12-21T07:23:36.925236+00:00",
+      "status": "failed",
+      "error_type": "ValueError",
+      "finished_at": "2026-12-21T07:23:39.111774+00:00",
+      "source": "original"
+    },
+    {
+      "number": 26,
+      "slot": "c1:taxonomy",
+      "started_at": "2026-12-21T07:23:55.967916+00:00",
+      "status": "failed",
+      "error_type": "ValueError",
+      "finished_at": "2026-12-21T07:23:59.287297+00:00",
+      "source": "original"
+    },
+    {
+      "number": 1,
+      "slot": "c1:baseline",
+      "started_at": "2026-12-21T07:25:55.959918+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:26:00.587209+00:00",
+      "source": "run/c1-baseline"
+    },
+    {
+      "number": 1,
+      "slot": "c2:taxonomy",
+      "started_at": "2026-12-21T07:26:03.763010+00:00",
+      "status": "failed",
+      "error_type": "ValueError",
+      "finished_at": "2026-12-21T07:26:05.993286+00:00",
+      "source": "run/c2-taxonomy"
+    },
+    {
+      "number": 2,
+      "slot": "c2:taxonomy",
+      "started_at": "2026-12-21T07:26:09.077350+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:26:10.292241+00:00",
+      "source": "run/c2-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "c2:baseline",
+      "started_at": "2026-12-21T07:26:13.480110+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:26:14.783558+00:00",
+      "source": "run/c2-baseline"
+    },
+    {
+      "number": 1,
+      "slot": "c3:taxonomy",
+      "started_at": "2026-12-21T07:26:17.994219+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:26:19.522802+00:00",
+      "source": "run/c3-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "c3:baseline",
+      "started_at": "2026-12-21T07:26:22.679927+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:26:24.425630+00:00",
+      "source": "run/c3-baseline"
+    },
+    {
+      "number": 1,
+      "slot": "c4:taxonomy",
+      "started_at": "2026-12-21T07:26:27.611028+00:00",
+      "status": "failed",
+      "error_type": "ValueError",
+      "finished_at": "2026-12-21T07:26:30.005368+00:00",
+      "source": "run/c4-taxonomy"
+    },
+    {
+      "number": 2,
+      "slot": "c4:taxonomy",
+      "started_at": "2026-12-21T07:26:33.107138+00:00",
+      "status": "failed",
+      "error_type": "ValueError",
+      "finished_at": "2026-12-21T07:26:35.382132+00:00",
+      "source": "run/c4-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "c4:baseline",
+      "started_at": "2026-12-21T07:26:38.573406+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:26:39.379070+00:00",
+      "source": "run/c4-baseline"
+    },
+    {
+      "number": 1,
+      "slot": "c5:taxonomy",
+      "started_at": "2026-12-21T07:26:42.578102+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:26:48.695342+00:00",
+      "source": "run/c5-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "c5:baseline",
+      "started_at": "2026-12-21T07:26:51.847520+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:26:54.104885+00:00",
+      "source": "run/c5-baseline"
+    },
+    {
+      "number": 1,
+      "slot": "c6:taxonomy",
+      "started_at": "2026-12-21T07:26:57.434239+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:26:59.138876+00:00",
+      "source": "run/c6-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "c6:baseline",
+      "started_at": "2026-12-21T07:27:02.341035+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:27:04.414602+00:00",
+      "source": "run/c6-baseline"
+    },
+    {
+      "number": 1,
+      "slot": "c7:taxonomy",
+      "started_at": "2026-12-21T07:27:07.617939+00:00",
+      "status": "failed",
+      "error_type": "ValueError",
+      "finished_at": "2026-12-21T07:27:11.941682+00:00",
+      "source": "run/c7-taxonomy"
+    },
+    {
+      "number": 2,
+      "slot": "c7:taxonomy",
+      "started_at": "2026-12-21T07:27:15.061497+00:00",
+      "status": "failed",
+      "error_type": "ValueError",
+      "finished_at": "2026-12-21T07:27:19.723665+00:00",
+      "source": "run/c7-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "c7:baseline",
+      "started_at": "2026-12-21T07:27:23.103533+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:27:24.085676+00:00",
+      "source": "run/c7-baseline"
+    },
+    {
+      "number": 1,
+      "slot": "c8:taxonomy",
+      "started_at": "2026-12-21T07:27:27.263810+00:00",
+      "status": "failed",
+      "error_type": "ValueError",
+      "finished_at": "2026-12-21T07:27:29.672729+00:00",
+      "source": "run/c8-taxonomy"
+    },
+    {
+      "number": 2,
+      "slot": "c8:taxonomy",
+      "started_at": "2026-12-21T07:27:32.754648+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:27:34.459883+00:00",
+      "source": "run/c8-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "c8:baseline",
+      "started_at": "2026-12-21T07:27:37.612019+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:27:38.733951+00:00",
+      "source": "run/c8-baseline"
+    },
+    {
+      "number": 1,
+      "slot": "c9:taxonomy",
+      "started_at": "2026-12-21T07:27:41.933670+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:27:48.034093+00:00",
+      "source": "run/c9-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "c9:baseline",
+      "started_at": "2026-12-21T07:27:51.243494+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:27:52.218010+00:00",
+      "source": "run/c9-baseline"
+    },
+    {
+      "number": 1,
+      "slot": "c10:taxonomy",
+      "started_at": "2026-12-21T07:27:55.424437+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-21T07:28:00.684452+00:00",
+      "source": "run/c10-taxonomy"
+    },
+    {
+      "number": 2,
+      "slot": "c10:taxonomy",
+      "started_at": "2026-12-21T07:28:03.800663+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:28:08.061740+00:00",
+      "source": "run/c10-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "c10:baseline",
+      "started_at": "2026-12-21T07:28:11.230495+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:28:12.358276+00:00",
+      "source": "run/c10-baseline"
+    },
+    {
+      "number": 1,
+      "slot": "p1:taxonomy",
+      "started_at": "2026-12-21T07:28:15.589730+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:28:18.401025+00:00",
+      "source": "run/p1-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "p1:baseline",
+      "started_at": "2026-12-21T07:28:21.579664+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:28:22.414919+00:00",
+      "source": "run/p1-baseline"
+    },
+    {
+      "number": 1,
+      "slot": "p2:taxonomy",
+      "started_at": "2026-12-21T07:28:25.614310+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:28:31.100626+00:00",
+      "source": "run/p2-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "p2:baseline",
+      "started_at": "2026-12-21T07:28:34.286352+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:28:35.408190+00:00",
+      "source": "run/p2-baseline"
+    },
+    {
+      "number": 1,
+      "slot": "p3:taxonomy",
+      "started_at": "2026-12-21T07:28:38.592160+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:28:41.341123+00:00",
+      "source": "run/p3-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "p3:baseline",
+      "started_at": "2026-12-21T07:28:44.529306+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:28:45.742714+00:00",
+      "source": "run/p3-baseline"
+    },
+    {
+      "number": 1,
+      "slot": "p4:taxonomy",
+      "started_at": "2026-12-21T07:28:48.916203+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:28:51.210178+00:00",
+      "source": "run/p4-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "p4:baseline",
+      "started_at": "2026-12-21T07:28:54.413704+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:28:55.275021+00:00",
+      "source": "run/p4-baseline"
+    },
+    {
+      "number": 1,
+      "slot": "p5:taxonomy",
+      "started_at": "2026-12-21T07:28:58.445306+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-21T07:29:01.513381+00:00",
+      "source": "run/p5-taxonomy"
+    },
+    {
+      "number": 2,
+      "slot": "p5:taxonomy",
+      "started_at": "2026-12-21T07:29:04.621202+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:29:07.658396+00:00",
+      "source": "run/p5-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "p5:baseline",
+      "started_at": "2026-12-21T07:29:10.865520+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:29:11.840610+00:00",
+      "source": "run/p5-baseline"
+    },
+    {
+      "number": 1,
+      "slot": "p6:taxonomy",
+      "started_at": "2026-12-21T07:29:15.058756+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:29:18.410383+00:00",
+      "source": "run/p6-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "p6:baseline",
+      "started_at": "2026-12-21T07:29:21.618003+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:29:22.916568+00:00",
+      "source": "run/p6-baseline"
+    },
+    {
+      "number": 1,
+      "slot": "p7:taxonomy",
+      "started_at": "2026-12-21T07:29:26.116750+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:29:28.241646+00:00",
+      "source": "run/p7-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "p7:baseline",
+      "started_at": "2026-12-21T07:29:31.417880+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:29:32.438942+00:00",
+      "source": "run/p7-baseline"
+    },
+    {
+      "number": 1,
+      "slot": "p8:taxonomy",
+      "started_at": "2026-12-21T07:29:35.671207+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:29:38.653499+00:00",
+      "source": "run/p8-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "p8:baseline",
+      "started_at": "2026-12-21T07:29:41.867029+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:29:45.240545+00:00",
+      "source": "run/p8-baseline"
+    },
+    {
+      "number": 1,
+      "slot": "r1:taxonomy",
+      "started_at": "2026-12-21T07:29:48.444990+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:29:51.248904+00:00",
+      "source": "run/r1-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "r1:baseline",
+      "started_at": "2026-12-21T07:29:54.448314+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:29:56.400986+00:00",
+      "source": "run/r1-baseline"
+    },
+    {
+      "number": 1,
+      "slot": "r2:taxonomy",
+      "started_at": "2026-12-21T07:29:59.616153+00:00",
+      "status": "failed",
+      "error_type": "ValueError",
+      "finished_at": "2026-12-21T07:30:02.262535+00:00",
+      "source": "run/r2-taxonomy"
+    },
+    {
+      "number": 2,
+      "slot": "r2:taxonomy",
+      "started_at": "2026-12-21T07:30:05.360046+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:30:07.666359+00:00",
+      "source": "run/r2-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "r2:baseline",
+      "started_at": "2026-12-21T07:30:10.872619+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:30:13.458285+00:00",
+      "source": "run/r2-baseline"
+    },
+    {
+      "number": 1,
+      "slot": "r3:taxonomy",
+      "started_at": "2026-12-21T07:30:16.680510+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:30:21.721320+00:00",
+      "source": "run/r3-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "r3:baseline",
+      "started_at": "2026-12-21T07:30:24.971840+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:30:26.546306+00:00",
+      "source": "run/r3-baseline"
+    },
+    {
+      "number": 1,
+      "slot": "r4:taxonomy",
+      "started_at": "2026-12-21T07:30:29.837241+00:00",
+      "status": "failed",
+      "error_type": "ValueError",
+      "finished_at": "2026-12-21T07:30:32.836483+00:00",
+      "source": "run/r4-taxonomy"
+    },
+    {
+      "number": 2,
+      "slot": "r4:taxonomy",
+      "started_at": "2026-12-21T07:30:35.968081+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:30:38.148401+00:00",
+      "source": "run/r4-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "r4:baseline",
+      "started_at": "2026-12-21T07:30:41.414355+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:30:42.995633+00:00",
+      "source": "run/r4-baseline"
+    },
+    {
+      "number": 1,
+      "slot": "r5:taxonomy",
+      "started_at": "2026-12-21T07:30:46.237390+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:30:49.519270+00:00",
+      "source": "run/r5-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "r5:baseline",
+      "started_at": "2026-12-21T07:30:52.792392+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:30:53.821085+00:00",
+      "source": "run/r5-baseline"
+    },
+    {
+      "number": 1,
+      "slot": "r6:taxonomy",
+      "started_at": "2026-12-21T07:30:57.018744+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:30:59.380677+00:00",
+      "source": "run/r6-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "r6:baseline",
+      "started_at": "2026-12-21T07:31:02.590273+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:31:03.783690+00:00",
+      "source": "run/r6-baseline"
+    },
+    {
+      "number": 1,
+      "slot": "r7:taxonomy",
+      "started_at": "2026-12-21T07:31:06.983563+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:31:10.336630+00:00",
+      "source": "run/r7-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "r7:baseline",
+      "started_at": "2026-12-21T07:31:13.567886+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:31:14.331876+00:00",
+      "source": "run/r7-baseline"
+    },
+    {
+      "number": 1,
+      "slot": "r8:taxonomy",
+      "started_at": "2026-12-21T07:31:17.542962+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:31:20.277671+00:00",
+      "source": "run/r8-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "r8:baseline",
+      "started_at": "2026-12-21T07:31:23.491367+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:31:24.607643+00:00",
+      "source": "run/r8-baseline"
+    },
+    {
+      "number": 1,
+      "slot": "n1:taxonomy",
+      "started_at": "2026-12-21T07:31:27.814950+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:31:31.693597+00:00",
+      "source": "run/n1-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "n1:baseline",
+      "started_at": "2026-12-21T07:31:34.909132+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:31:36.041379+00:00",
+      "source": "run/n1-baseline"
+    },
+    {
+      "number": 1,
+      "slot": "n2:taxonomy",
+      "started_at": "2026-12-21T07:31:39.283162+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:31:41.674345+00:00",
+      "source": "run/n2-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "n2:baseline",
+      "started_at": "2026-12-21T07:31:44.866536+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:31:46.076050+00:00",
+      "source": "run/n2-baseline"
+    },
+    {
+      "number": 1,
+      "slot": "n3:taxonomy",
+      "started_at": "2026-12-21T07:31:49.274300+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:31:54.987313+00:00",
+      "source": "run/n3-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "n3:baseline",
+      "started_at": "2026-12-21T07:31:58.185404+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:31:59.031007+00:00",
+      "source": "run/n3-baseline"
+    },
+    {
+      "number": 1,
+      "slot": "n4:taxonomy",
+      "started_at": "2026-12-21T07:32:02.241607+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:32:04.712801+00:00",
+      "source": "run/n4-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "n4:baseline",
+      "started_at": "2026-12-21T07:32:07.906095+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-21T07:32:08.657129+00:00",
+      "source": "run/n4-baseline"
+    }
+  ]
+}
