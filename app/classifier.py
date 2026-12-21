@@ -64,13 +64,13 @@ def load_questions() -> dict:
 
 # Narrow inclusion criteria keep the model from treating topics as labels.
 _BELIEFS = {
-    "impetus_force": "a moving body stores, accumulates or uses up an internal push",
+    "impetus_force": "a body stores an applied push after contact or uses up that push over time",
     "motion_implies_force": "motion itself requires a sustaining force, or rest implies no force",
     "heavier_falls_faster": "greater weight causes faster free fall",
     "mass_implies_force": "the heavier collision partner exerts MORE force because of mass",
     "centrifugal_force": "a real outward force acts on the circling body in the lab frame",
     "velocity_acceleration_confusion": "zero velocity or constant speed implies zero acceleration",
-    "obstacles_no_force": "a passive object does not push back",
+    "obstacles_no_force": "an object exerts no reaction specifically because it is passive or stationary",
     "only_active_agents_exert_force": "a passive support gives a fixed force that cannot adjust, or only active agents can exert forces",
 }
 
@@ -108,19 +108,17 @@ For ERROR only, isolate each false claim. Match by logical meaning:
 {_misconception_list_text(taxonomy)}
 - ANY OTHER false claim or invented mechanism -> novel
 
-For each false claim, ask: would the student agree with the entire statement
-to the left of the arrow? If none, use id "novel". Never choose a nearest
-topic. An opposite claim does not match. Use each id once. Check for a second
-independent error, including stored push plus need for continued propulsion.
-Do not infer both from just one claim. A passive object exerting zero force
-and an unchanging support force are distinct beliefs.
-
-Examples of classification, not evidence to copy:
-"Falling objects pick up electric charge and that makes them fall" -> novel
-(no claim that heavier falls faster).
-"The skater needs thrust to coast" -> motion_implies_force.
-"Both skaters push equally because their temperatures match" -> novel
-(correct conclusion, invented reason, no claim of unequal force due to mass).
+Use "novel" for a false mechanism outside those precise beliefs, even when
+it mentions the same topic. Examples of novel mechanisms include invented
+material properties, intention attributed to matter, ignoring a stated
+condition, treating inertia as a balancing force, or reversing a causal
+relationship. Require the SAME cause and direction of effect for a known id:
+a force changing incorrectly is not a fixed force, slower is not faster,
+an object speeding up without propulsion is not a need for propulsion.
+A shared outcome with a different cause also requires "novel".
+Select each id only once. Include separate claims, not inferred implications.
+Check the reason even for a right answer. Never substitute a real opposing
+force for an imagined one or accept a push lingering after separation.
 
 Respond ONLY with JSON. Always include all six keys, in this order.
 Example for the temperature error above:

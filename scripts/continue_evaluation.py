@@ -8,6 +8,7 @@ Provider/transport errors stop the continuation.
 """
 import argparse
 import json
+import re
 import time
 from pathlib import Path
 
@@ -41,17 +42,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--original", type=Path, required=True)
     parser.add_argument("--continuation", type=Path, required=True)
+    parser.add_argument("--cases", type=Path, default=ROOT / "data/eval_cases.json")
     args = parser.parse_args()
     original_path = args.original / "checkpoint.json"
     original = read(original_path)
     original_hash = runner.digest(original)
     original_manifest = original["manifest"]
     full_args = runner.parser().parse_args(
-        ["--run-dir", str(args.original), "--max-requests", "1",
+        ["--cases", str(args.cases), "--systems", *original_manifest["systems"], "--run-dir", str(args.original), "--max-requests", "1",
          "--max-total-requests", str(original["max_total_requests"]), "--resume", "--plan"]
     )
     _, cases, _, known_ids, manifest = runner.prepare(full_args)
     runner.validate_checkpoint(original, manifest, original["max_total_requests"])
+    if any(not re.fullmatch(r"[A-Za-z0-9_-]+", case["id"]) for case in cases):
+        raise ValueError("Continuation case IDs must be safe directory names.")
     if original["status"] not in ("provider_or_model_error", "complete"):
         raise ValueError("Original run must be stopped.")
     if any(a["status"] in ("in_flight", "interrupted") for a in original["attempts"]):
@@ -117,8 +121,8 @@ def main():
                   "metrics": None,
                   "note": "Failed validation slots are excluded from conditional score denominators. All failures and attempts are retained."}
         if report["attempted_all"] and status in ("complete", "all_attempted_with_validation_failures"):
-            tax = results["taxonomy"]
-            baseline = results["baseline"]
+            tax = results.get("taxonomy", [])
+            baseline = results.get("baseline", [])
             tax_ids = {r["case_id"] for r in tax}
             baseline_ids = {r["case_id"] for r in baseline}
             paired = tax_ids & baseline_ids
@@ -135,6 +139,12 @@ def main():
                 "paired": {"n_cases": len(paired), "n_planned": len(cases),
                            "taxonomy_binary_accuracy": rate([r for r in tax if r["case_id"] in paired], "correctness_call_matches"),
                            "baseline_binary_accuracy": rate([r for r in baseline if r["case_id"] in paired], "correctness_call_matches")}}
+            if "baseline" not in results:
+                del report["metrics"]["baseline"], report["metrics"]["paired"]
+                report["metrics"]["scope"] = "valid taxonomy outputs only"
+            if "taxonomy" not in results:
+                del report["metrics"]["taxonomy"], report["metrics"]["paired"]
+                report["metrics"]["scope"] = "valid baseline outputs only"
         runner.atomic_json(directory / "report.json", report)
         runner.atomic_json(directory / "records.json", {"slots": slots, "attempts": attempts})
         return report

@@ -58,6 +58,32 @@ class EvaluationTests(unittest.TestCase):
     def checkpoint(self):
         return json.loads((self.folder/'run/checkpoint.json').read_text(encoding='utf-8'))
 
+    def test_taxonomy_continuation_retains_failed_slot_and_skips_baseline(self):
+        from scripts import continue_evaluation as continuation
+        from contextlib import redirect_stdout
+        from io import StringIO
+        error = ValueError("invalid evidence")
+        self.execute(self.args(systems=("taxonomy",)), taxonomy=Mock(side_effect=error))
+        folder = self.folder / "remaining"
+        argv = ["continue_evaluation", "--original", str(self.folder / "run"),
+                "--continuation", str(folder), "--cases", str(self.cases_path)]
+        def classify(case, questions):
+            if case["id"] == "case-a":
+                raise error
+            return self.taxonomy(case, questions)
+        with patch("sys.argv", argv), patch.object(continuation.time, "sleep"), \
+                patch.object(evaluation, "run_taxonomy_classifier", side_effect=classify) as call, \
+                patch.object(evaluation, "run_baseline") as baseline, redirect_stdout(StringIO()):
+            self.assertEqual(continuation.main(), 0)
+            self.assertEqual(continuation.main(), 0)
+            self.assertEqual(call.call_count, 2)
+            baseline.assert_not_called()
+        report = continuation.read(folder / "report.json")
+        self.assertEqual(report["requests_total"], 3)
+        self.assertEqual(report["failed_cases"], ["case-a"])
+        self.assertNotIn("paired", report["metrics"])
+        self.assertEqual(report["metrics"]["taxonomy"]["n_valid"], 1)
+
     def test_budget_resume_skips_success_and_complete_resume_spends_nothing(self):
         first=self.execute(self.args(budget=1))
         self.assertEqual(first['requests_this_invocation'],1)
