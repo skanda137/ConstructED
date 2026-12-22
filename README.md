@@ -2,7 +2,23 @@
 
 A physics reasoning workspace: identify the misconception behind an answer, ask a targeted question, and explore the student's next explanation.
 
-The default dashboard is now **React + Remotion Player**, served by a small **FastAPI** backend on http://localhost:8501. The classifier evaluates the student's reasoning before assigning labels. See the [NVIDIA comparison](docs/reasoning-first.md) for measured strengths and limitations. NVIDIA is the locked shipping default; Groq remains an explicit development alternative.
+[Try it live](https://constructed.onrender.com) (the free host may take a moment to wake) · [Write-up](docs/devpost-draft.md) · [Results](docs/reasoning-first.md)
+
+A student can reach the right answer through a wrong idea. This app judges the reasoning separately from the conclusion, quotes the student's words as evidence, and asks a question that helps them correct it.
+
+```mermaid
+flowchart LR
+  A[Student answer] --> B{Any reasoning?}
+  B -- no --> C[Ask for reasoning]
+  B -- yes --> D[NVIDIA Nemotron]
+  D --> E{Valid labels and exact quotes?}
+  E -- no --> F[Show an error, no diagnosis]
+  E -- yes --> G[Diagnosis and Socratic question]
+  G --> H[New reasoning]
+  H --> I[Fresh question]
+```
+
+React and TypeScript frontend, FastAPI backend, NVIDIA Nemotron by default. Groq is an explicit development option.
 
 ## Run the dashboard on Windows
 
@@ -54,13 +70,15 @@ npm test
 npm run build
 ```
 
-The offline Python and browser checks use mocks, so they spend no model quota. Browser checks use installed Microsoft Edge (`channel: msedge`); change the Playwright configuration if using another installed browser. A separate live NVIDIA diagnosis and follow-up were verified in the redesigned interface. These small checks establish connectivity and workflow, not benchmark accuracy.
+The offline Python and browser checks use mocks, so they spend no model quota. Browser checks use installed Microsoft Edge (`channel: msedge`); change the Playwright configuration if using another installed browser.
 
 ## Evidence and limits
 
-The historical 42-case synthetic report remains unchanged in `data/eval_results.json`: 25 exact matches (59.5%), macro F1 about 0.83, one failure. These results do **not** benchmark the current NVIDIA model. The later quota-interrupted Groq run is retained separately as `data/eval_results_partial.json` and is not a valid completed comparison.
+On 42 explanations we wrote, the tuned NVIDIA version accepted 10 of 10 sound answers, caught 28 of 31 wrong ones, recognized 3 of 6 unfamiliar errors, and gave exactly the right labels on 26 of 41. We tuned on those cases, so this is not independent evidence. It accepted three of eight explanations with a right answer and a wrong reason. Use it to guide discussion, not to grade.
 
-The 25 classroom examples are authored, simulated responses analyzed with Groq. They are not real student observations. Confidence is self-reported, categories can overlap, and a correct next reply does not establish durable learning. Diagnosis prompts and parsing remain unchanged through Day 1; model transport settings are now explicit and shared with evaluation.
+See the [before and after comparison](docs/reasoning-first.md) and the [changes made since that run](docs/offline-reliability.md), which have not been measured.
+
+The 25 classroom examples are simulated responses analyzed earlier with Groq. Confidence is reported by the model itself. A correct next reply does not show lasting learning. Older Groq results in `data/eval_results.json` describe a different model.
 
 ## Other entry points
 
@@ -80,8 +98,4 @@ Remove `-Plan` to send at most one request; add `-Resume` on later invocations. 
 
 `-Task classroom` and `-Task custom-tests` are separate live scripts, not checkpointed benchmark runners. They also use the shared model transport with SDK retries disabled. Provider keys remain private.
 
-See [docs/deployment.md](docs/deployment.md), [docs/local-test-report.md](docs/local-test-report.md), [DESIGN.md](DESIGN.md), and [docs/design-skill-notes.md](docs/design-skill-notes.md). [Try the public dashboard](https://constructed.onrender.com). The free service may take a moment to wake up. The dashboard redesign was merged through PR #1. Day 1 model/evaluation work is delivered as a separate review branch.
-
-### Days 2–3 reliability update
-
-The shipping diagnosis now verifies verbatim evidence quotes and abstains with a clarification question when reasoning is insufficient. See [implementation, validation, failure accounting, and remaining gates](docs/day23-evidence-and-clarification.md). Saved historical accuracy does not describe this changed pipeline.
+See also [deployment](docs/deployment.md), [design](DESIGN.md) and the [submission kit](docs/submission-kit.md).

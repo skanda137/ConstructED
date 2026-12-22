@@ -18,6 +18,7 @@ provider.
 
 import json
 import math
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -27,6 +28,10 @@ except ImportError:
     from model_config import api_key as configured_api_key, runtime_settings
 
 DATA_DIR = Path(__file__).parent.parent / "data"
+
+
+class DiagnosisValidationError(ValueError):
+    """Model output broke the contract. Messages are fixed text, safe to save."""
 
 
 @dataclass
@@ -247,66 +252,117 @@ def _call_llm(prompt: str) -> str:
         raise ValueError(f"Unknown LLM_PROVIDER: {provider}")
 
 
+def _decode_mojibake(raw):
+    """Undo UTF-8 text that the provider returned decoded as cp1252 ("\u00e2\u20ac\u201d" -> em dash).
+
+    Only sequences that are valid UTF-8 after re-encoding change; genuine
+    punctuation is left alone. This runs before validation, so evidence quotes
+    must still match the student's text exactly.
+    """
+    if not isinstance(raw, str):
+        return raw
+
+    def fix(match):
+        try:
+            return match.group().encode("cp1252").decode("utf-8")
+        except UnicodeError:
+            return match.group()
+
+    return re.sub(r"[^\x00-\x7f]+", fix, raw)
+
+
 def _strip_json_fence(raw: str) -> str:
     if not isinstance(raw, str) or not raw.strip():
-        raise ValueError("Model returned an empty response.")
+        raise DiagnosisValidationError("Model returned an empty response.")
     return raw[raw.find("{") : raw.rfind("}") + 1]
+
+
+# Words that can state a conclusion but cannot give a reason for it.
+_ANSWER_ONLY = frozenset("""
+yes no yeah yep nope maybe true false idk
+i think believe guess it its it's is are the a an they there be will would answer
+zero none nothing one two both neither same equal opposite different
+up down upward upwards downward downwards inward inwards outward outwards left right
+increases decreases increase decrease more less greater smaller bigger constant
+g m s ms n newton newtons per second squared meters metres
+""".split())
+
+
+def _is_bare_answer(text: str) -> bool:
+    """True when every word only states a conclusion ("Zero.", "9.8 m/s^2 down").
+
+    This is about content, not length: "Gravity still acts" is three words and
+    names a cause, so it goes to the model.
+    """
+    words = re.findall(r"[^\W\d_]+(?:'[^\W\d_]+)?", text.lower().replace("\u2019", "'"))
+    return all(word in _ANSWER_ONLY for word in words)
+
+
+def _ask_for_reasoning() -> Diagnosis:
+    return Diagnosis(
+        is_correct=None,
+        needs_clarification=True,
+        explanation="This states an answer but not the reasoning behind it.",
+        clarification_question="What makes you think so? Describe the physics behind your answer.",
+    )
 
 
 def _parse_diagnosis(raw: str, taxonomy: dict, student_text: str) -> Diagnosis:
     parsed = json.loads(_strip_json_fence(raw))
     if not isinstance(parsed, dict):
-        raise ValueError("Diagnosis must be a JSON object.")
+        raise DiagnosisValidationError("Diagnosis must be a JSON object.")
     required = ("misconceptions", "is_correct", "needs_clarification",
                 "clarification_question", "explanation", "socratic_followup")
     if any(key not in parsed for key in required):
-        raise ValueError("Diagnosis is missing required fields.")
+        raise DiagnosisValidationError("Diagnosis is missing required fields.")
     if type(parsed["needs_clarification"]) is not bool:
-        raise ValueError("needs_clarification must be a JSON boolean.")
+        raise DiagnosisValidationError("needs_clarification must be a JSON boolean.")
     for key in ("clarification_question", "explanation", "socratic_followup"):
         if not isinstance(parsed[key], str):
-            raise ValueError("Diagnosis text fields must be strings.")
+            raise DiagnosisValidationError("Diagnosis text fields must be strings.")
     if not parsed["explanation"].strip():
-        raise ValueError("Diagnosis requires an explanation.")
+        raise DiagnosisValidationError("Diagnosis requires an explanation.")
     if not isinstance(parsed["misconceptions"], list):
-        raise ValueError("misconceptions must be a list.")
+        raise DiagnosisValidationError("misconceptions must be a list.")
     name_by_id = {m["id"]: m["name"] for m in taxonomy["misconceptions"]}
     hits = []
     seen = set()
     for item in parsed["misconceptions"]:
         if not isinstance(item, dict):
-            raise ValueError("Each misconception must be an object.")
+            raise DiagnosisValidationError("Each misconception must be an object.")
         mid = item.get("id")
         if not isinstance(mid, str) or (mid != "novel" and mid not in name_by_id) or mid in seen:
-            raise ValueError("Unknown or duplicate misconception id.")
+            raise DiagnosisValidationError("Unknown or duplicate misconception id.")
         seen.add(mid)
         confidence = item.get("confidence")
         if type(confidence) not in (int, float) or not math.isfinite(confidence) or not 0 <= confidence <= 1:
-            raise ValueError("Confidence must be a finite number between zero and one.")
+            raise DiagnosisValidationError("Confidence must be a finite number between zero and one.")
         quote = item.get("evidence_quote")
         if not isinstance(quote, str) or not quote.strip() or quote not in student_text:
-            raise ValueError("Evidence quote must be a nonempty verbatim substring of the current student text.")
+            raise DiagnosisValidationError("Evidence quote must be a nonempty verbatim substring of the current student text.")
         hits.append(MisconceptionHit(mid, name_by_id.get(mid), confidence, quote))
     clarify = parsed["needs_clarification"]
     correct = parsed["is_correct"]
     if clarify:
         if correct is not None or hits or parsed["socratic_followup"] or not parsed["clarification_question"].strip():
-            raise ValueError("Clarification must abstain from correctness and misconception labels.")
+            raise DiagnosisValidationError("Clarification must abstain from correctness and misconception labels.")
     else:
         if type(correct) is not bool or parsed["clarification_question"]:
-            raise ValueError("A diagnosis requires a JSON boolean and no clarification question.")
+            raise DiagnosisValidationError("A diagnosis requires a JSON boolean and no clarification question.")
         if correct == bool(hits):
-            raise ValueError("Correctness and misconception labels contradict each other.")
+            raise DiagnosisValidationError("Correctness and misconception labels contradict each other.")
         if (correct and parsed["socratic_followup"]) or (not correct and not parsed["socratic_followup"].strip()):
-            raise ValueError("Incorrect reasoning needs a Socratic question; sound reasoning does not.")
+            raise DiagnosisValidationError("Incorrect reasoning needs a Socratic question; sound reasoning does not.")
     return Diagnosis(hits, correct, parsed["explanation"], parsed["socratic_followup"],
                      raw, clarify, parsed["clarification_question"])
 
 
 def diagnose(question_prompt: str, correct_answer: str, student_answer: str) -> Diagnosis:
+    if _is_bare_answer(student_answer):
+        return _ask_for_reasoning()
     taxonomy = load_misconceptions()
     prompt = _build_diagnosis_prompt(question_prompt, correct_answer, student_answer, taxonomy)
-    raw = _call_llm(prompt)
+    raw = _decode_mojibake(_call_llm(prompt))
     return _parse_diagnosis(raw, taxonomy, student_answer)
 
 
@@ -319,6 +375,8 @@ def diagnose_followup(
 ) -> Diagnosis:
     """Second-turn re-classification after the student replies to the
     Socratic follow-up. Lets the UI show a before/after confidence shift."""
+    if _is_bare_answer(student_reply):
+        return _ask_for_reasoning()
     taxonomy = load_misconceptions()
     prompt = _build_followup_prompt(
         question_prompt,
@@ -329,7 +387,7 @@ def diagnose_followup(
         original_diagnosis.misconception_ids,
         taxonomy,
     )
-    raw = _call_llm(prompt)
+    raw = _decode_mojibake(_call_llm(prompt))
     return _parse_diagnosis(raw, taxonomy, student_reply)
 
 
@@ -338,7 +396,7 @@ def naive_baseline_diagnose(question_prompt: str, correct_answer: str, student_a
     'is this right, what's wrong' prompt. Used only by eval.py to measure
     whether the FCI-grounded taxonomy actually earns its keep."""
     prompt = _build_naive_baseline_prompt(question_prompt, correct_answer, student_answer)
-    raw = _call_llm(prompt)
+    raw = _decode_mojibake(_call_llm(prompt))
     return json.loads(_strip_json_fence(raw))
 
 

@@ -12,6 +12,7 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
+from app.classifier import DiagnosisValidationError
 from app.model_config import api_key, profiles, runtime_settings
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -327,6 +328,8 @@ def execute(args, taxonomy_runner, baseline_runner, score_fn, novelty_fn):
                     except Exception as error:
                         slot["status"] = attempt["status"] = "failed"
                         attempt["error_type"] = type(error).__name__
+                        if isinstance(error, DiagnosisValidationError):
+                            attempt["validation_reason"] = str(error)
                         status = getattr(error, "status_code", None)
                         if isinstance(status, int):
                             attempt["http_status"] = status

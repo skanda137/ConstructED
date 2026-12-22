@@ -47,7 +47,7 @@ const samples = [
   "The bowling ball hits first because heavier objects fall faster.",
   "The truck pushes harder on the car because it has more mass.",
   "An outward centrifugal force pushes the ball away from the center.",
-  "The rocket slowly stops once its stored force runs out.",
+  "The velocity stays constant because space is a vacuum, so there is no friction. If there were any medium, a steady driving force would still be needed to keep it moving at that speed.",
   "The wall cannot push back because it is not moving.",
   "The table always exerts the same normal force regardless of the number of books.",
 ];
