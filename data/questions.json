@@ -27,7 +27,7 @@
     {
       "id": "q5",
       "prompt": "A ball on a string is swung in a horizontal circle. What force(s) act on the ball, and in which direction?",
-      "correct_answer": "Only tension (and gravity), directed toward the center (centripetal) — there is no outward 'centrifugal' force acting on the ball itself.",
+      "correct_answer": "Two forces act on the ball: tension along the string toward its fixed end, and gravity straight down. The vertical part of the tension balances gravity, and the horizontal part gives a net force toward the center of the circle. No outward 'centrifugal' force acts on the ball.",
       "likely_misconceptions": ["centrifugal_force"]
     },
     {

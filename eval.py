@@ -25,16 +25,24 @@ def run_taxonomy_classifier(case: dict, questions_by_id: dict) -> dict:
     d = diagnose(q["prompt"], q["correct_answer"], case["student_answer"])
     predicted = set(d.misconception_ids)
     expected = set(case["expected_misconceptions"])
+    if case.get("expects_clarification"):
+        # Abstaining is the right outcome here, so any verdict is a miss.
+        exact = correct_call = d.needs_clarification
+        expected_is_correct = None
+    else:
+        exact = not d.needs_clarification and predicted == expected
+        correct_call = not d.needs_clarification and d.is_correct == (not expected)
+        expected_is_correct = not expected
     return {
         "case_id": case["id"],
         "category": case["category"],
         "expected": sorted(expected),
         "predicted": sorted(predicted),
-        "exact_match": not d.needs_clarification and predicted == expected,
+        "exact_match": exact,
         "needs_clarification": d.needs_clarification,
         "is_correct": d.is_correct,
-        "expected_is_correct": not expected,
-        "correctness_call_matches": not d.needs_clarification and d.is_correct == (not expected),
+        "expected_is_correct": expected_is_correct,
+        "correctness_call_matches": correct_call,
         "explanation": d.explanation,
     }
 

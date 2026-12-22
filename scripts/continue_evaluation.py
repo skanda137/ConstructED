@@ -16,7 +16,7 @@ import eval as evaluation
 from app import evaluation_runner as runner
 
 ROOT = Path(__file__).resolve().parent.parent
-VALIDATION_ERRORS = {"ValueError", "JSONDecodeError", "TypeError", "KeyError", "AttributeError"}
+VALIDATION_ERRORS = {"DiagnosisValidationError", "ValueError", "JSONDecodeError", "TypeError", "KeyError", "AttributeError"}
 
 
 def read(path):
