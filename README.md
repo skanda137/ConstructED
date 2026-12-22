@@ -74,9 +74,17 @@ The offline Python and browser checks use mocks, so they spend no model quota. B
 
 ## Evidence and limits
 
-On 42 explanations we wrote, the tuned NVIDIA version accepted 10 of 10 sound answers, caught 28 of 31 wrong ones, recognized 3 of 6 unfamiliar errors, and gave exactly the right labels on 26 of 41. We tuned on those cases, so this is not independent evidence. It accepted three of eight explanations with a right answer and a wrong reason. Use it to guide discussion, not to grade.
+We ran the current prompt on two sets of explanations we wrote. Failed outputs count as misses.
 
-See the [before and after comparison](docs/reasoning-first.md) and the [changes made since that run](docs/offline-reliability.md), which have not been measured.
+| | 42 original cases | 32 new cases |
+|---|---:|---:|
+| Sound answers accepted | 10/10 | 8/8 |
+| Right answer, wrong reason: caught | 5/8 | 8/8 |
+| Exactly the right labels | 26/42 | 29/32 |
+
+These are development results. We tuned on the first set, and no one outside the team has confirmed the labels on either. Use the tool to guide discussion, not to grade.
+
+See the [before and after comparison](docs/reasoning-first.md), the [evaluation plan and result](docs/evaluation-plan.md) and the [latest reliability changes](docs/offline-reliability.md).
 
 The 25 classroom examples are simulated responses analyzed earlier with Groq. Confidence is reported by the model itself. A correct next reply does not show lasting learning. Older Groq results in `data/eval_results.json` describe a different model.
 

@@ -1,6 +1,6 @@
 # Offline reliability changes, December 22
 
-None of these changes has been measured against the live model. They were made without a provider key.
+These changes were made without a provider key. Run A later exercised them on 32 new cases. See the [result](evaluation-plan.md).
 
 ## Garbled punctuation
 
@@ -8,7 +8,9 @@ All 11 non-ASCII character runs in the saved v8 explanations are garbled in the 
 
 This is a likely cause, not a proven one. The harness did not save why outputs failed, and two contrast cases (b2, d2) failed with plain ASCII text. The garbling could also have happened when the records were exported.
 
-The app now decodes this pattern before validating. Quotes must still match exactly. The harness now saves `validation_reason` for contract failures, so the next run will show the actual cause.
+**Run A did not confirm this.** It had two answers with dashes. One passed first time. The other, g08, failed for a different reason: the Socratic question was missing or not allowed. The decoding is harmless and stays, but it should not be described as the fix for failed outputs.
+
+The app now decodes this pattern before validating. Quotes must still match exactly. The harness now saves `validation_reason` for contract failures, so later runs show the actual cause.
 
 ## Answers without reasoning
 
@@ -20,9 +22,9 @@ The q5 reference said tension and gravity both point toward the center. Gravity 
 
 ## New regression set
 
-`data/regression_v2.json` has 32 cases: eight sound, eight with a right answer and wrong reasoning, and four each of single, compound, unfamiliar and ambiguous. It was drafted with AI assistance by someone who had read the v8 failures, so it is a development set. Five cases carry a `physics_review` note and need a person's decision before the first run. The steps are in the [evaluation plan](evaluation-plan.md).
+`data/regression_v2.json` has 32 cases: eight sound, eight with a right answer and wrong reasoning, and four each of single, compound, unfamiliar and ambiguous. It was drafted with AI assistance by someone who had read the v8 failures, so it is a development set. Five cases carry a `physics_review` note and still need a person's decision. The steps and the result are in the [evaluation plan](evaluation-plan.md).
 
 ## Known and unchanged
 
 - The prompt is unchanged. It refers to "the temperature error above", but no such example appears above. Fix it with the next measured prompt change.
-- r1, r2 and r6 are still expected to be accepted wrongly.
+- r1, r2 and r6 were accepted wrongly in v8 and have not been rerun.

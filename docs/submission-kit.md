@@ -20,10 +20,8 @@ Record real output. If a take gives a wrong diagnosis, record again, but do not 
 | 1:15 | Fresh question, answer it | "Then a new situation, to check the idea and not the wording." |
 | 1:30 | Type "Zero." on question 1 | "If there's no reasoning, it asks for some." |
 | 1:38 | Teacher radar, filter one concept | "The teacher sees which idea to address, with an activity ready. These 25 responses are simulated." |
-| 1:55 | Results table | "On our own 42 cases it now accepts sound reasoning, but still misses three of eight right-answer, wrong-reason cases. We tuned on those cases, so we asked for outside labels." |
+| 1:55 | Results table | "On 32 new cases we wrote, it caught all eight right answers with wrong reasons. On our earlier set, the same prompt missed three of eight. So it starts a discussion. It doesn't give a grade." |
 | 2:08 | Title and link | "Misconception Radar. Find the wrong idea behind a right answer." |
-
-Only say "we asked for outside labels" if a reviewer outside the team has been asked.
 
 Open the live site two minutes before recording, because the free host sleeps. Keep the finished video as the fallback if the site is down during judging.
 
@@ -39,11 +37,11 @@ Open the live site two minutes before recording, because the free host sleeps. K
 
 **Why not ask ChatGPT?** You could, and on right versus wrong a generic prompt tied with us, 89.7% each on 39 cases. We add a named misconception, exact quoted evidence and a next step for the teacher.
 
-**How accurate is it?** 26 of 41 exact label sets on cases we wrote and tuned on. We don't have independent accuracy yet.
+**How accurate is it?** On cases we wrote ourselves, it gave exactly the right labels on 29 of 32 new ones and 26 of 42 older ones. We don't have independent accuracy yet, and the new cases may be easier.
 
 **Does it improve learning?** We haven't tested that. The fresh question checks immediate transfer only.
 
-**What is the worst failure?** Accepting a wrong reason because the answer is right: three of eight in our set. In each one the model restated the student's reason as correct physics and approved its own version. That is why the tool supports discussion and does not grade.
+**What is the worst failure?** Accepting a wrong reason because the answer is right: three of eight in our first set, none of eight in the second. In each miss the model restated the student's reason as correct physics and approved its own version. That is why the tool supports discussion and does not grade.
 
 **You tuned on your own test. Why should we trust the numbers?** Treat them as development results. We published what got worse as well as what improved, and wrote the pass criteria for the next change before running it.
 
@@ -60,8 +58,9 @@ Open the live site two minutes before recording, because the free host sleeps. K
 - [ ] Patch merged, and the live site redeployed from that commit
 - [ ] Rocket example gives the expected diagnosis on the live site, three tries in a row
 - [ ] "Zero." asks for reasoning on the live site
-- [ ] Regression labels checked by a person, then the [evaluation plan](evaluation-plan.md) followed once
-- [ ] Reviewer status in the write-up is true on the day you submit
+- [x] [Evaluation plan](evaluation-plan.md) followed once; tuning stopped after run A
+- [ ] Run A records saved in `data/`, so the published numbers can be checked
+- [ ] Reviewer status is still true on the day you submit. The write-up says no one outside the team has confirmed the labels
 - [ ] Both team members meet the students-only rule
 - [ ] Video is public and its link works in a private window
 - [ ] Repository is public and the README links work

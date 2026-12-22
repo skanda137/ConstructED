@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "model": {
+    "profile": "nvidia",
+    "service": "NVIDIA",
+    "provider": "openai",
+    "base_url": "https://integrate.api.nvidia.com/v1",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "temperature": 0.2,
+    "top_p": 1.0,
+    "max_output_tokens": 4096,
+    "timeout_seconds": 90,
+    "max_retries": 0,
+    "enable_thinking": false
+  },
+  "dataset_sha256": "536322db3065ee7c734a7e38355a22a99678d42d5eedb42dd14bc565bb1aa614",
+  "dataset_kind": "authored_regression_v2",
+  "dataset_case_count": 32,
+  "selected_case_ids": [
+    "g01",
+    "g02",
+    "g03",
+    "g04",
+    "g05",
+    "g06",
+    "g07",
+    "g08",
+    "g09",
+    "g10",
+    "g11",
+    "g12",
+    "g13",
+    "g14",
+    "g15",
+    "g16",
+    "g17",
+    "g18",
+    "g19",
+    "g20",
+    "g21",
+    "g22",
+    "g23",
+    "g24",
+    "g25",
+    "g26",
+    "g27",
+    "g28",
+    "g29",
+    "g30",
+    "g31",
+    "g32"
+  ],
+  "is_subset": false,
+  "systems": [
+    "taxonomy"
+  ],
+  "questions_sha256": "58eb8808627bcfe0eb6fc8966597f90023c44e7feb76dce1818aa77139aa9ae9",
+  "taxonomy_sha256": "8a2b4f1fb346ade8c718bd526a8091ea4c2c088da398aaa91f7c41e094441605",
+  "source_sha256": {
+    "app/classifier.py": "18d35dbd824319e50e279063614c46b60957c2454f6a5fca248f1bfbc12e3379",
+    "app/dashboard_api.py": "c19dd89c3c507eea37c1f03c8f402aaf78c0a615adf26fd2cb18b99f57bc8214",
+    "app/evaluation_runner.py": "a89c72e518ac08c79afb5e43cc617be477b0a850de916766c163f59b0fdfc82f",
+    "app/model_config.py": "55e46623291eba94ddedee8867b53ce65828cc49d9b34fd4f22239178429ace2",
+    "app/streamlit_app.py": "76bf1db33ddb0c5cf1751fc1fbc41e1c08c73072baef37152d77f9a43752e3a4",
+    "eval.py": "1c04199638614aacbb084a71672367242c0a5a88da25bc341347c3c77348006d",
+    "config/model_profiles.json": "11fcb9a1335ecfcee3e1e23dc8812911887e6b80e6f4bd827ff0da3789aace8d"
+  },
+  "sdk_versions": {
+    "openai": "3.74.0",
+    "anthropic": "2.22.0"
+  }
+}

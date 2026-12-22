@@ -31,31 +31,33 @@ React, TypeScript and Vite with a Remotion illustration, a FastAPI backend, and 
 
 ## What we measured
 
-We wrote 42 test explanations and ran them through the live model.
+We wrote two sets of test explanations and ran them through the live model. Failed outputs count as misses.
 
-| | First version | After tuning |
-|---|---:|---:|
-| Usable outputs | 39 of 42 | 41 of 42 |
-| Sound answers accepted | 3 of 7 | 10 of 10 |
-| Wrong reasoning caught | 32 of 32 | 28 of 31 |
-| Unfamiliar errors recognized | 0 of 6 | 3 of 6 |
-| Exactly the right labels | 20 of 39 | 26 of 41 |
+| | First version, 42 cases | Current prompt, same 42 | Current prompt, 32 new |
+|---|---:|---:|---:|
+| Sound answers accepted | 3/10 | 10/10 | 8/8 |
+| Right answer, wrong reason: caught | 8/8 | 5/8 | 8/8 |
+| Unfamiliar errors recognized | 0/6 | 3/6 | 8/9 |
+| Vague answers: asked for reasoning | not tested | not tested | 3/4 |
+| Exactly the right labels | 20/42 | 26/42 | 29/32 |
 
-**The second column is not independent evidence.** We read the first version's mistakes and changed the prompt because of them, then ran the same cases again.
+**These are development results, not independent accuracy.** We changed the prompt after reading the first version's mistakes, then ran the same 42 cases again. The 32 new cases were written and frozen before they were run, and we did not tune on them. But they were drafted with AI help by someone who knew the earlier failures, and no one outside the team has confirmed the labels. They may simply be easier.
 
-Tuning also cost us something. The first version told students with sound reasoning that they were wrong. The tuned one is fairer to them, but it accepted three of the eight explanations that reach the right answer for the wrong reason. That is the case we care about most. In all three, the model had restated the student's reason as correct physics and approved its own version. So we present the tool as a discussion aid and not a grader.
+The middle column matters most. Tuning made the tool fairer to students with sound reasoning, but it began to accept some wrong reasons. In all three cases it missed, the model had restated the student's reason as correct physics and approved its own version. It caught all eight in the new set with the same prompt, so we do not count that problem as fixed. We present the tool as a discussion aid, not a grader.
 
-On the first version, a generic prompt with no misconception list matched our approach at judging right from wrong: 89.7% each on 39 shared cases. What our approach adds is the name of the idea, the quoted evidence and the next teaching step.
+In the new set, one vague answer was accepted as sound and two answers got wrong or extra labels. Two outputs failed our checks and passed on a single recorded retry. The new set has no case for one of the eight misconceptions, the belief that only active agents exert force.
 
-After that run we corrected one reference answer, added the check for answers without reasoning, and fixed a text-encoding fault. The table does not include those changes.
+On the first version, a generic prompt with no misconception list matched ours at judging right from wrong: 89.7% each on 39 shared cases. What our approach adds is the name of the idea, the quoted evidence and the next teaching step.
 
 ## What we learned
+
+We set the rules for our last experiment before running it. We had a prompt change ready, and agreed to drop it if the current prompt already caught every wrong reason in the new set. It did, so we stopped tuning.
 
 A high overall score can hide the failure that matters. Our first version scored 89.7% overall while rejecting most sound explanations, because most test cases were wrong answers. Breaking results down by type of reasoning changed what we worked on.
 
 ## What's next
 
-- Labels from a reviewer outside the team, on cases we have not tuned against. *(Pending. Update or delete this line before submitting.)*
+- Labels from a physics reviewer outside the team, on cases we have not tuned against.
 - A trial with consenting students that measures whether a corrected idea lasts beyond the session.
 - More topics, each with its own documented misconceptions.
 
