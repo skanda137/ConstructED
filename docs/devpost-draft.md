@@ -27,7 +27,7 @@ Automatic graders check the answer. Chat tutors usually explain the solution. We
 
 ## How we built it
 
-React, TypeScript and Vite with a Remotion illustration, a FastAPI backend, and NVIDIA Nemotron for language. The model's output has to pass strict checks before anyone sees it: known labels only, exact quotes, and no contradiction between the verdict and the labels. We did not train a model. We used AI coding assistants, including OpenAI Codex and Claude, for code, tests and drafting.
+React, TypeScript and Vite with a Remotion illustration, a FastAPI backend, and NVIDIA Nemotron for language. The model's output has to pass strict checks before anyone sees it: known labels only, exact quotes, and no contradiction between the verdict and the labels. About one output in twenty failed those checks on the first try in our latest tests, so the live app asks the model once more and shows an error if the second output also fails. We did not train a model. We used AI coding assistants, including OpenAI Codex and Claude, for code, tests and drafting.
 
 ## What we measured
 

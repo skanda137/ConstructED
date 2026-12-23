@@ -46,6 +46,8 @@ Open the live site two minutes before recording, because the free host sleeps. K
 
 **Does it improve learning?** We haven't tested that. The fresh question checks immediate transfer only.
 
+**Does it ever fail to answer?** Sometimes. About 1 in 20 first outputs fail our checks (4 of 79). The app asks the model once more, records it in the server log, and shows an error if that fails too. Our test results count first tries separately.
+
 **What is the worst failure?** Accepting a wrong reason because the answer is right: three of eight in our first set, and 3 of 24 repeated checks in the second, all on the same answer. In each miss the model restated the student's reason as correct physics and approved its own version. That is why the tool supports discussion and does not grade.
 
 **You tuned on your own test. Why should we trust the numbers?** Treat them as development results. We published what got worse as well as what improved, and wrote the pass criteria for the next change before running it.
