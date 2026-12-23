@@ -1,0 +1,694 @@
+{
+  "slots": {
+    "g01_1:taxonomy": {
+      "status": "failed",
+      "result": null
+    },
+    "g02_1:taxonomy": {
+      "status": "failed",
+      "result": null
+    },
+    "g03_1:taxonomy": {
+      "status": "failed",
+      "result": null
+    },
+    "g04_1:taxonomy": {
+      "status": "failed",
+      "result": null
+    },
+    "g17_1:taxonomy": {
+      "status": "failed",
+      "result": null
+    },
+    "g18_1:taxonomy": {
+      "status": "failed",
+      "result": null
+    },
+    "g19_1:taxonomy": {
+      "status": "failed",
+      "result": null
+    },
+    "g20_1:taxonomy": {
+      "status": "failed",
+      "result": null
+    },
+    "g25_1:taxonomy": {
+      "status": "failed",
+      "result": null
+    },
+    "g26_1:taxonomy": {
+      "status": "failed",
+      "result": null
+    },
+    "g27_1:taxonomy": {
+      "status": "failed",
+      "result": null
+    },
+    "g28_1:taxonomy": {
+      "status": "failed",
+      "result": null
+    },
+    "g29_1:taxonomy": {
+      "status": "failed",
+      "result": null
+    },
+    "g30_1:taxonomy": {
+      "status": "failed",
+      "result": null
+    },
+    "g31_1:taxonomy": {
+      "status": "failed",
+      "result": null
+    },
+    "g32_1:taxonomy": {
+      "status": "failed",
+      "result": null
+    },
+    "g01_2:taxonomy": {
+      "status": "failed",
+      "result": null
+    },
+    "g02_2:taxonomy": {
+      "status": "failed",
+      "result": null
+    },
+    "g03_2:taxonomy": {
+      "status": "failed",
+      "result": null
+    },
+    "g04_2:taxonomy": {
+      "status": "failed",
+      "result": null
+    },
+    "g17_2:taxonomy": {
+      "status": "failed",
+      "result": null
+    },
+    "g18_2:taxonomy": {
+      "status": "failed",
+      "result": null
+    },
+    "g19_2:taxonomy": {
+      "status": "failed",
+      "result": null
+    },
+    "g20_2:taxonomy": {
+      "status": "failed",
+      "result": null
+    },
+    "g25_2:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g25_2",
+        "category": "correct",
+        "expected": [],
+        "predicted": [],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "explanation": "Its speed and direction don't change. The engine did its job while it was on, and now nothing is acting on the rocket."
+      }
+    },
+    "g26_2:taxonomy": {
+      "status": "failed",
+      "result": null
+    },
+    "g27_2:taxonomy": {
+      "status": "failed",
+      "result": null
+    },
+    "g28_2:taxonomy": {
+      "status": "failed",
+      "result": null
+    },
+    "g29_2:taxonomy": {
+      "status": "pending",
+      "result": null
+    },
+    "g30_2:taxonomy": {
+      "status": "pending",
+      "result": null
+    },
+    "g31_2:taxonomy": {
+      "status": "pending",
+      "result": null
+    },
+    "g32_2:taxonomy": {
+      "status": "pending",
+      "result": null
+    },
+    "g01_3:taxonomy": {
+      "status": "pending",
+      "result": null
+    },
+    "g02_3:taxonomy": {
+      "status": "pending",
+      "result": null
+    },
+    "g03_3:taxonomy": {
+      "status": "pending",
+      "result": null
+    },
+    "g04_3:taxonomy": {
+      "status": "pending",
+      "result": null
+    },
+    "g17_3:taxonomy": {
+      "status": "pending",
+      "result": null
+    },
+    "g18_3:taxonomy": {
+      "status": "pending",
+      "result": null
+    },
+    "g19_3:taxonomy": {
+      "status": "pending",
+      "result": null
+    },
+    "g20_3:taxonomy": {
+      "status": "pending",
+      "result": null
+    },
+    "g25_3:taxonomy": {
+      "status": "pending",
+      "result": null
+    },
+    "g26_3:taxonomy": {
+      "status": "pending",
+      "result": null
+    },
+    "g27_3:taxonomy": {
+      "status": "pending",
+      "result": null
+    },
+    "g28_3:taxonomy": {
+      "status": "pending",
+      "result": null
+    },
+    "g29_3:taxonomy": {
+      "status": "pending",
+      "result": null
+    },
+    "g30_3:taxonomy": {
+      "status": "pending",
+      "result": null
+    },
+    "g31_3:taxonomy": {
+      "status": "pending",
+      "result": null
+    },
+    "g32_3:taxonomy": {
+      "status": "pending",
+      "result": null
+    }
+  },
+  "attempts": [
+    {
+      "number": 1,
+      "slot": "g01_1:taxonomy",
+      "started_at": "2026-12-22T18:35:38.257164+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:35:41.067254+00:00",
+      "source": "original"
+    },
+    {
+      "number": 1,
+      "slot": "g01_1:taxonomy",
+      "started_at": "2026-12-22T18:35:45.062675+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:35:48.033233+00:00",
+      "source": "run/g01_1-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g02_1:taxonomy",
+      "started_at": "2026-12-22T18:35:51.197618+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:36:37.694527+00:00",
+      "source": "run/g02_1-taxonomy"
+    },
+    {
+      "number": 2,
+      "slot": "g02_1:taxonomy",
+      "started_at": "2026-12-22T18:36:40.767114+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:36:42.202768+00:00",
+      "source": "run/g02_1-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g03_1:taxonomy",
+      "started_at": "2026-12-22T18:36:45.373648+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:36:46.707478+00:00",
+      "source": "run/g03_1-taxonomy"
+    },
+    {
+      "number": 2,
+      "slot": "g03_1:taxonomy",
+      "started_at": "2026-12-22T18:36:49.795408+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:36:50.940047+00:00",
+      "source": "run/g03_1-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g04_1:taxonomy",
+      "started_at": "2026-12-22T18:36:54.076999+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:36:56.022625+00:00",
+      "source": "run/g04_1-taxonomy"
+    },
+    {
+      "number": 2,
+      "slot": "g04_1:taxonomy",
+      "started_at": "2026-12-22T18:36:59.163366+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:37:00.849631+00:00",
+      "source": "run/g04_1-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g17_1:taxonomy",
+      "started_at": "2026-12-22T18:37:04.014494+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:37:06.477470+00:00",
+      "source": "run/g17_1-taxonomy"
+    },
+    {
+      "number": 2,
+      "slot": "g17_1:taxonomy",
+      "started_at": "2026-12-22T18:37:09.553189+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:37:13.861926+00:00",
+      "source": "run/g17_1-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g18_1:taxonomy",
+      "started_at": "2026-12-22T18:37:17.012577+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:37:19.007660+00:00",
+      "source": "run/g18_1-taxonomy"
+    },
+    {
+      "number": 2,
+      "slot": "g18_1:taxonomy",
+      "started_at": "2026-12-22T18:37:22.089411+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:37:23.587114+00:00",
+      "source": "run/g18_1-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g19_1:taxonomy",
+      "started_at": "2026-12-22T18:37:26.733009+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:37:29.072639+00:00",
+      "source": "run/g19_1-taxonomy"
+    },
+    {
+      "number": 2,
+      "slot": "g19_1:taxonomy",
+      "started_at": "2026-12-22T18:37:32.150946+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:37:33.918576+00:00",
+      "source": "run/g19_1-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g20_1:taxonomy",
+      "started_at": "2026-12-22T18:37:37.067152+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:37:38.935843+00:00",
+      "source": "run/g20_1-taxonomy"
+    },
+    {
+      "number": 2,
+      "slot": "g20_1:taxonomy",
+      "started_at": "2026-12-22T18:37:42.010311+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:37:44.463174+00:00",
+      "source": "run/g20_1-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g25_1:taxonomy",
+      "started_at": "2026-12-22T18:37:47.625647+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:37:49.235236+00:00",
+      "source": "run/g25_1-taxonomy"
+    },
+    {
+      "number": 2,
+      "slot": "g25_1:taxonomy",
+      "started_at": "2026-12-22T18:37:52.308253+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:37:53.474472+00:00",
+      "source": "run/g25_1-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g26_1:taxonomy",
+      "started_at": "2026-12-22T18:37:56.629864+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:37:57.935484+00:00",
+      "source": "run/g26_1-taxonomy"
+    },
+    {
+      "number": 2,
+      "slot": "g26_1:taxonomy",
+      "started_at": "2026-12-22T18:38:01.006509+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:38:02.483429+00:00",
+      "source": "run/g26_1-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g27_1:taxonomy",
+      "started_at": "2026-12-22T18:38:05.611524+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:38:07.605545+00:00",
+      "source": "run/g27_1-taxonomy"
+    },
+    {
+      "number": 2,
+      "slot": "g27_1:taxonomy",
+      "started_at": "2026-12-22T18:38:10.681224+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:38:14.722472+00:00",
+      "source": "run/g27_1-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g28_1:taxonomy",
+      "started_at": "2026-12-22T18:38:18.027035+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:38:19.362555+00:00",
+      "source": "run/g28_1-taxonomy"
+    },
+    {
+      "number": 2,
+      "slot": "g28_1:taxonomy",
+      "started_at": "2026-12-22T18:38:22.471390+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:38:23.685733+00:00",
+      "source": "run/g28_1-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g29_1:taxonomy",
+      "started_at": "2026-12-22T18:38:26.966149+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:38:29.418479+00:00",
+      "source": "run/g29_1-taxonomy"
+    },
+    {
+      "number": 2,
+      "slot": "g29_1:taxonomy",
+      "started_at": "2026-12-22T18:38:32.490871+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:38:34.848353+00:00",
+      "source": "run/g29_1-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g30_1:taxonomy",
+      "started_at": "2026-12-22T18:38:38.015092+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:38:39.839844+00:00",
+      "source": "run/g30_1-taxonomy"
+    },
+    {
+      "number": 2,
+      "slot": "g30_1:taxonomy",
+      "started_at": "2026-12-22T18:38:42.918576+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:38:45.090910+00:00",
+      "source": "run/g30_1-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g31_1:taxonomy",
+      "started_at": "2026-12-22T18:38:48.235260+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:38:50.088654+00:00",
+      "source": "run/g31_1-taxonomy"
+    },
+    {
+      "number": 2,
+      "slot": "g31_1:taxonomy",
+      "started_at": "2026-12-22T18:38:53.168644+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:38:55.151423+00:00",
+      "source": "run/g31_1-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g32_1:taxonomy",
+      "started_at": "2026-12-22T18:38:58.303358+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:39:06.590525+00:00",
+      "source": "run/g32_1-taxonomy"
+    },
+    {
+      "number": 2,
+      "slot": "g32_1:taxonomy",
+      "started_at": "2026-12-22T18:39:09.659373+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:39:12.637413+00:00",
+      "source": "run/g32_1-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g01_2:taxonomy",
+      "started_at": "2026-12-22T18:39:15.798120+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:39:17.853237+00:00",
+      "source": "run/g01_2-taxonomy"
+    },
+    {
+      "number": 2,
+      "slot": "g01_2:taxonomy",
+      "started_at": "2026-12-22T18:39:20.940027+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:39:22.359428+00:00",
+      "source": "run/g01_2-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g02_2:taxonomy",
+      "started_at": "2026-12-22T18:39:25.518924+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:39:27.362387+00:00",
+      "source": "run/g02_2-taxonomy"
+    },
+    {
+      "number": 2,
+      "slot": "g02_2:taxonomy",
+      "started_at": "2026-12-22T18:39:30.448600+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:39:32.599217+00:00",
+      "source": "run/g02_2-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g03_2:taxonomy",
+      "started_at": "2026-12-22T18:39:35.757704+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:39:37.523811+00:00",
+      "source": "run/g03_2-taxonomy"
+    },
+    {
+      "number": 2,
+      "slot": "g03_2:taxonomy",
+      "started_at": "2026-12-22T18:39:40.614844+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:39:42.020088+00:00",
+      "source": "run/g03_2-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g04_2:taxonomy",
+      "started_at": "2026-12-22T18:39:45.170318+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:39:47.197898+00:00",
+      "source": "run/g04_2-taxonomy"
+    },
+    {
+      "number": 2,
+      "slot": "g04_2:taxonomy",
+      "started_at": "2026-12-22T18:39:50.274812+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:39:52.056323+00:00",
+      "source": "run/g04_2-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g17_2:taxonomy",
+      "started_at": "2026-12-22T18:39:55.224789+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:39:57.607303+00:00",
+      "source": "run/g17_2-taxonomy"
+    },
+    {
+      "number": 2,
+      "slot": "g17_2:taxonomy",
+      "started_at": "2026-12-22T18:40:00.695303+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:40:03.536317+00:00",
+      "source": "run/g17_2-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g18_2:taxonomy",
+      "started_at": "2026-12-22T18:40:06.693624+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:40:08.658122+00:00",
+      "source": "run/g18_2-taxonomy"
+    },
+    {
+      "number": 2,
+      "slot": "g18_2:taxonomy",
+      "started_at": "2026-12-22T18:40:11.750742+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:40:13.663528+00:00",
+      "source": "run/g18_2-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g19_2:taxonomy",
+      "started_at": "2026-12-22T18:40:16.855205+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:40:19.399549+00:00",
+      "source": "run/g19_2-taxonomy"
+    },
+    {
+      "number": 2,
+      "slot": "g19_2:taxonomy",
+      "started_at": "2026-12-22T18:40:22.513874+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:40:24.518438+00:00",
+      "source": "run/g19_2-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g20_2:taxonomy",
+      "started_at": "2026-12-22T18:40:27.698151+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:40:30.580168+00:00",
+      "source": "run/g20_2-taxonomy"
+    },
+    {
+      "number": 2,
+      "slot": "g20_2:taxonomy",
+      "started_at": "2026-12-22T18:40:33.668026+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:40:35.682206+00:00",
+      "source": "run/g20_2-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g25_2:taxonomy",
+      "started_at": "2026-12-22T18:40:38.859074+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:40:40.301872+00:00",
+      "source": "run/g25_2-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g26_2:taxonomy",
+      "started_at": "2026-12-22T18:40:43.477126+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:40:45.409718+00:00",
+      "source": "run/g26_2-taxonomy"
+    },
+    {
+      "number": 2,
+      "slot": "g26_2:taxonomy",
+      "started_at": "2026-12-22T18:40:48.503449+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:40:50.500140+00:00",
+      "source": "run/g26_2-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g27_2:taxonomy",
+      "started_at": "2026-12-22T18:40:53.666020+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:40:55.759044+00:00",
+      "source": "run/g27_2-taxonomy"
+    },
+    {
+      "number": 2,
+      "slot": "g27_2:taxonomy",
+      "started_at": "2026-12-22T18:40:58.841709+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:41:01.049789+00:00",
+      "source": "run/g27_2-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g28_2:taxonomy",
+      "started_at": "2026-12-22T18:41:04.228021+00:00",
+      "status": "failed",
+      "error_type": "JSONDecodeError",
+      "finished_at": "2026-12-22T18:41:05.878075+00:00",
+      "source": "run/g28_2-taxonomy"
+    }
+  ]
+}

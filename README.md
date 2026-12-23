@@ -78,9 +78,9 @@ We ran the current prompt on two sets of explanations we wrote. Failed outputs c
 
 | | 42 original cases | 32 new cases |
 |---|---:|---:|
-| Sound answers accepted | 10/10 | 8/8 |
-| Right answer, wrong reason: caught | 5/8 | 8/8 |
-| Exactly the right labels | 26/42 | 29/32 |
+| Sound answers accepted | 10/10 | 24/24 (8 cases, 3 runs) |
+| Right answer, wrong reason: caught | 5/8 | 21/24 (8 cases, 3 runs) |
+| Exactly the right labels | 26/42 | 29/32 (1 run) |
 
 These are development results. We tuned on the first set, and no one outside the team has confirmed the labels on either. Use the tool to guide discussion, not to grade.
 

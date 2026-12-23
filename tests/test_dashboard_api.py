@@ -61,6 +61,15 @@ class DashboardApiTests(unittest.TestCase):
         self.assertEqual(len({q["id"] for q in bank}), 8)
         self.assertFalse({q["prompt"] for q in bank} & {q["prompt"] for q in api.load_questions()["questions"]})
 
+    def test_unfamiliar_error_offers_the_seed_questions_concept(self):
+        novel = Diagnosis([MisconceptionHit("novel", None, .9)], False, "No.", "Why?")
+        for question in api.load_questions()["questions"]:
+            offer = api.transfer_question(novel, question["prompt"])
+            self.assertEqual(offer["misconception_id"], question["likely_misconceptions"][0])
+        self.assertIn("Moon", api.transfer_question(novel, api.load_questions()["questions"][2]["prompt"])["prompt"])
+        self.assertIsNone(api.transfer_question(novel, "A teacher's own question"))
+        self.assertIsNone(api.transfer_question(Diagnosis(is_correct=True), question["prompt"]))
+
     def test_transfer_requires_sound_reply_and_uses_independent_prompt(self):
         hit = MisconceptionHit("velocity_acceleration_confusion", "Velocity", .9)
         with patch.object(api, "diagnose", return_value=Diagnosis([hit], False)):

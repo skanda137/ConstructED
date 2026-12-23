@@ -1,5 +1,55 @@
 # Evaluation plan: judge the reason as written
 
+## Final result, December 23: candidate rejected, current prompt kept
+
+| Planned 48 | A3, current prompt | B3, candidate |
+|---|---:|---:|
+| Sound answers accepted | 24/24 | 1/24 |
+| Wrong reasons caught | 21/24 | 0/24 |
+| Exact labels | 41/48 | 1/48 |
+| Usable outputs | 48/48 | 1/48 |
+| Attempts | 50 | 54 |
+
+B3 failed every criterion, so C1 and C2 were not run. It reached its request limit with 27 cases failed and 20 never tried.
+
+- **What B3 shows.** 53 of its 54 attempts were not valid JSON. The likely cause is the new instruction to copy the student's reason "in single quotes", which invites single-quoted JSON values. Raw outputs were not saved, so this is not confirmed. B3 shows that this wording cannot ship. It does not show whether judging the reason as written would help.
+- **What A3 shows.** All three misses are the same case, g17 ("the upward force the hand put into the ball has been used up"). The other seven wrong-reason cases were caught in 3/3 repeats. The single run A result for g17 was the exception.
+- **Extra labels.** g32 was caught every time but always got a second label. g31 got a known label once in place of "unfamiliar".
+- **Prompt work ends here,** as the amendment below says.
+
+**Demo example: g20** ("with no air there is no gravity"). It was labeled exactly right in run A and in all three A3 repeats. This departs from the amendment, which asked for a known label. The app offered no fresh question after an unfamiliar error, and now it offers the one for the question's own concept. g17 failed 3/3 and g32 carried an extra label, so neither is used.
+
+## Amendment, December 22, late evening: repeat runs
+
+**Why the plan was reopened.** Run A caught g17 (the ball whose throwing force is "used up"). Hours later, the same sentence and the same prompt were tried once as a demo and the model accepted it as sound. Its explanation said gravity acts "after the hand's influence is spent", which is the rewriting seen in r1, r2 and r6. One pass over each case was not enough to say the problem was absent, so the 8/8 that triggered the stopping rule is not reliable.
+
+This amendment was written after seeing that failure and before any repeat run. The candidate prompt is the one written before run A, unchanged.
+
+**Method.** `data/repeat_v1.json` runs the eight sound and eight wrong-reason cases three times each: 24 verdicts per group. Repeats of one case are not independent cases.
+
+| Run | Prompt | Verdicts | Request limit |
+|---|---|---:|---:|
+| A3 | Current | 48 | 54 |
+| B3 | Candidate | 48 | 54 |
+| C1, only if B3 passes | Candidate, 32 newer cases | 32 | 36 |
+| C2, only if B3 passes | Candidate, 42 original cases | 42 | 46 |
+
+At most 190 requests. One recorded retry per failed output. Stop on a quota, timeout or connection error.
+
+**B3 passes only if all of these hold.** Failed outputs count as misses.
+
+1. Wrong reasons caught: at least 22/24, and at least three more than A3.
+2. Sound answers accepted: at least 22/24, and at most one fewer than A3.
+3. Usable outputs: at most two fewer than A3.
+
+**Then C1 and C2 must keep:** at least 27/32 exact labels and 3/4 vague answers sent back for reasoning on the newer cases, and at least 9/10 sound answers accepted and 26/42 exact labels on the original cases.
+
+If any check fails, keep the current prompt. Either way this is the last prompt experiment before submission, and all runs are reported, including the single failed demo attempt.
+
+**Demo example.** Use one with a known label that is right in 3/3 repeats under the prompt that ships, then 5/5 more in the browser. g32 is preferred. g30 is not: in a rotating frame an outward force is a legitimate description, so a physicist could defend the student.
+
+---
+
 ## Result, December 22: stopped after run A
 
 Run A used the current prompt on the 32 new cases, at commit 3ada0ff. It caught 8/8 right answers with wrong reasoning, so the plan's stopping rule applied. The candidate prompt was not applied, and runs B and C were not made.
@@ -96,6 +146,7 @@ These five can change exact-label scores. They do not affect criteria 1 and 2, b
 
 Original cases, for the record only (do not edit them):
 
+- **r3:** says a force would be needed to keep a rocket at constant speed in a medium. With drag, that is true. The label may be wrong, so flagging it may be a false flag. All versions flagged it. Without r3, wrong reasons caught are 7/7 for the first version and 4/7 for v8. It was briefly the demo example and has been replaced.
 - **c5:** says gravity points toward the center. Should it count as sound?
 - **r5:** the same question as g19.
 - **n4:** a destroyed car exerts no force. Unfamiliar error, or obstacles exert no force?
