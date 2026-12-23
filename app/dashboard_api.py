@@ -56,6 +56,11 @@ def transfer_question(diagnosis, original_prompt):
         question = by_concept.get(hit.id)
         if question and question["prompt"] != original_prompt:
             return question
+    if diagnosis.misconceptions:
+        # Unfamiliar errors have no bank entry, so test the concept the seed question is about.
+        seed = next((q for q in load_questions()["questions"] if q["prompt"] == original_prompt), None)
+        if seed:
+            return by_concept[seed["likely_misconceptions"][0]]
     return None
 
 

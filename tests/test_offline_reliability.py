@@ -107,6 +107,15 @@ class DataTests(unittest.TestCase):
         used = {x["student_answer"] for n in ("eval_cases.json", "reasoning_contrasts.json") for x in read(n)["cases"]}
         self.assertFalse(used & {x["student_answer"] for x in cases})
 
+    def test_repeat_set_is_three_exact_copies(self):
+        source = {x["id"]: x for x in read("regression_v2.json")["cases"]}
+        repeats = read("repeat_v1.json")["cases"]
+        self.assertEqual(Counter(x["category"] for x in repeats), {"correct": 24, "right_answer_wrong_reasoning": 24})
+        for case in repeats:
+            original = source[case["id"].rsplit("_", 1)[0]]
+            for key in ("question_id", "category", "expected_misconceptions", "student_answer"):
+                self.assertEqual(case[key], original[key])
+
     def test_abstaining_scores_only_when_expected(self):
         questions = {"q": {"prompt": "p", "correct_answer": "r"}}
         case = {"id": "x", "question_id": "q", "category": "ambiguous", "expected_misconceptions": [],

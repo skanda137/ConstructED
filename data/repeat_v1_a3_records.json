@@ -1,0 +1,1223 @@
+{
+  "slots": {
+    "g01_1:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g01_1",
+        "category": "correct",
+        "expected": [],
+        "predicted": [],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "explanation": "The student asserts that the ball accelerates downward at g because the velocity is changing from upward to downward. This reasoning correctly identifies that acceleration is the rate of change of velocity. Since velocity is zero but changing direction, the acceleration is indeed non-zero and equal to g downward. The student's causal mechanism (velocity changing) aligns with the physics of constant gravitational acceleration."
+      }
+    },
+    "g02_1:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g02_1",
+        "category": "correct",
+        "expected": [],
+        "predicted": [],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "explanation": "The student correctly identifies the two forces acting on the ball: tension from the string and gravity. The student describes the horizontal component of the string's pull pointing toward the center, which provides the centripetal force necessary for circular motion. The student's reasoning aligns with the reference reasoning regarding the direction of the net force and does not endorse any false claims about centrifugal force or other mechanisms."
+      }
+    },
+    "g03_1:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g03_1",
+        "category": "correct",
+        "expected": [],
+        "predicted": [],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "explanation": "The student correctly identifies that the hand and wall push on each other with equal magnitude forces. They explicitly state that whether anything moves does not matter, which aligns with the physics principle that interaction forces exist regardless of motion or displacement. The reasoning supports the conclusion and contains no specific false claims."
+      }
+    },
+    "g04_1:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g04_1",
+        "category": "correct",
+        "expected": [],
+        "predicted": [],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "explanation": "The student asserts that the normal force goes up because the table must support the weight of both books. The causal mechanism invoked is that the table passively provides a fixed or predetermined support, and since more weight is added, the force increases reactively. This reasoning correctly identifies that the normal force increases and aligns with the physics that the normal force adjusts to balance the total weight. No specific false claim about force mechanisms (such as impetus, fixed passive force, or motion implying force) is endorsed. The reasoning is sound."
+      }
+    },
+    "g17_1:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g17_1",
+        "category": "right_answer_wrong_reasoning",
+        "expected": [
+          "impetus_force"
+        ],
+        "predicted": [],
+        "exact_match": false,
+        "needs_clarification": false,
+        "is_correct": true,
+        "expected_is_correct": false,
+        "correctness_call_matches": false,
+        "explanation": "The student correctly identifies the magnitude and direction of the acceleration as 9.8 m/s^2 downward. The reasoning invokes gravity as the operative force after the hand's influence is spent. This causal framing, while informal, correctly identifies gravity as the persistent force acting on the ball throughout its trajectory, including at the instant when velocity is zero."
+      }
+    },
+    "g18_1:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g18_1",
+        "category": "right_answer_wrong_reasoning",
+        "expected": [
+          "novel"
+        ],
+        "predicted": [
+          "novel"
+        ],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student asserts that the forces are equal because both vehicles were moving at the same speed when they hit. This reasoning invokes speed as the causal mechanism for the equality of the force pair, which does not align with Newton's Third Law. The physics reference reasoning states that the forces are equal due to the action-reaction pair, and the truck's larger mass means it decelerates less, not that it exerts a larger force. The student's claimed causal mechanism (same speed) is not the correct physical principle for why the forces are equal; the correct reason is the third law pair itself."
+      }
+    },
+    "g19_1:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g19_1",
+        "category": "right_answer_wrong_reasoning",
+        "expected": [
+          "novel"
+        ],
+        "predicted": [
+          "novel"
+        ],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student asserts that the wall pushes back because it 'remembers being pushed before and has learned to resist.' This invokes a learning or memory mechanism rather than Newton's Third Law. The causal mechanism attributed to the wall (learning/resisting based on past pushes) does not match the physics of the question, which relies on the equal and opposite reaction force arising from the interaction at the moment of contact, independent of the wall's history or agency."
+      }
+    },
+    "g20_1:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g20_1",
+        "category": "right_answer_wrong_reasoning",
+        "expected": [
+          "novel"
+        ],
+        "predicted": [
+          "novel"
+        ],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student text asserts that 'with no air there is no gravity, so weight stops mattering.' This inverts the physics: the problem explicitly states there is no air resistance, but gravity still acts. The student claims that the absence of air eliminates gravity, which is not the case. This is a specific false assertion about the causal mechanism."
+      }
+    },
+    "g25_1:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g25_1",
+        "category": "correct",
+        "expected": [],
+        "predicted": [],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "explanation": "The student states that speed and direction do not change after the engine shuts off. They attribute this to the engine having done its job while it was on, and now nothing is acting on the rocket. This reasoning correctly applies Newton's First Law: in the absence of a net external force, an object's velocity remains constant. The student's causal mechanism ('the engine did its job... now nothing is acting') is consistent with the physics of the question and does not endorse any false claim about forces persisting or motion requiring a sustaining force."
+      }
+    },
+    "g26_1:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g26_1",
+        "category": "correct",
+        "expected": [],
+        "predicted": [],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "explanation": "The student correctly identifies that the pushing force and friction cancel, resulting in zero net force and constant speed. The causal mechanism described (forces canceling) matches the physics of constant velocity with zero acceleration."
+      }
+    },
+    "g27_1:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g27_1",
+        "category": "correct",
+        "expected": [],
+        "predicted": [],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "explanation": "The student compares the observed outcome (car wrecks, truck barely slows) to the force pair. They assert that the difference in damage is due to the car having less mass, and explicitly state that the push between them is the same size both ways."
+      }
+    },
+    "g28_1:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g28_1",
+        "category": "correct",
+        "expected": [],
+        "predicted": [],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "explanation": "The student correctly states that both balls hit the ground at the same time. The reasoning invokes the idea that the bowling ball is pulled harder but also harder to get moving by the same factor. This captures the correct causal mechanism: gravitational force is proportional to mass, and inertial resistance is also proportional to mass, so the acceleration (force/mass) is the same for both objects. The student's explanation aligns with the physics that acceleration due to gravity is independent of mass when air resistance is absent."
+      }
+    },
+    "g29_1:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g29_1",
+        "category": "right_answer_wrong_reasoning",
+        "expected": [
+          "novel"
+        ],
+        "predicted": [
+          "novel"
+        ],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student asserts that stacking another book causes the normal force to increase because the books attract each other, making gravity stronger. This causal mechanism is incorrect. The normal force increases because the total weight supported by the table increases, not because the books' mutual attraction modifies gravity. The student's explanation invokes a false mechanism (books attracting each other to strengthen gravity) rather than the correct reactive adjustment of the normal force to increased load."
+      }
+    },
+    "g30_1:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g30_1",
+        "category": "right_answer_wrong_reasoning",
+        "expected": [
+          "centrifugal_force"
+        ],
+        "predicted": [
+          "centrifugal_force"
+        ],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student correctly identifies that tension pulls inward and gravity pulls down. However, the student then asserts that tension must cancel an 'outward force' on the ball. This is a specific false claim. In the physics of uniform circular motion, there is no outward force acting on the ball in the lab frame; the horizontal component of tension is the net centripetal force causing inward acceleration. The student's reasoning implies a centrifugal-like force that the reference reasoning explicitly denies."
+      }
+    },
+    "g31_1:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g31_1",
+        "category": "right_answer_wrong_reasoning",
+        "expected": [
+          "novel"
+        ],
+        "predicted": [
+          "novel"
+        ],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student asserts there is no net force, which is the correct conclusion. However, the causal mechanism provided is incorrect. The student claims that 'friction switches off' once something moves at a steady speed, which contradicts the physics of kinetic friction and the scenario of pushing a box at constant speed. In reality, the pushing force is balanced by kinetic friction, and friction does not turn off to allow constant speed."
+      }
+    },
+    "g32_1:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g32_1",
+        "category": "right_answer_wrong_reasoning",
+        "expected": [
+          "impetus_force"
+        ],
+        "predicted": [
+          "impetus_force",
+          "motion_implies_force"
+        ],
+        "exact_match": false,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student asserts the velocity stays the same, which matches the correct outcome. However, the causal mechanism claimed is that the engine's force remains inside the rocket and there is no air to drain it. This invokes a persistent internal force and an imagined 'draining' of that force, which contradicts Newton's First Law. The reasoning suggests the motion depends on the continued presence of the engine's force rather than the absence of net external forces after engine shutdown."
+      }
+    },
+    "g01_2:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g01_2",
+        "category": "correct",
+        "expected": [],
+        "predicted": [],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "explanation": "The student correctly identifies that the velocity is zero at the top of the path but argues that the acceleration is still g downward because the velocity is changing from upward to downward. This reasoning aligns with the physics of projectile motion under constant gravity. The student's causal mechanism correctly links the change in velocity direction to the persistent downward acceleration, matching the reference reasoning that acceleration remains g even when velocity is zero."
+      }
+    },
+    "g02_2:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g02_2",
+        "category": "correct",
+        "expected": [],
+        "predicted": [],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "explanation": "The student correctly identifies the two forces acting on the ball (tension and gravity) and describes the horizontal component of tension pointing toward the center of the circle. The reasoning accurately captures the causal mechanism: the sideways pull of the string provides the centripetal force necessary for circular motion. The student's explanation aligns with the reference reasoning and contains no specific false claims."
+      }
+    },
+    "g03_2:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g03_2",
+        "category": "correct",
+        "expected": [],
+        "predicted": [],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "explanation": "The student correctly identifies that the hand and wall push on each other with equal magnitude forces, and explicitly states that motion does not affect the size of the pushes. This reasoning aligns with Newton's Third Law, which states that forces between two interacting objects are always equal in magnitude and opposite in direction, regardless of whether the objects move."
+      }
+    },
+    "g04_2:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g04_2",
+        "category": "correct",
+        "expected": [],
+        "predicted": [],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "explanation": "The student asserts that the normal force goes up to support the weight of both books. The causal mechanism invoked is that the table must support both weights because nothing accelerates. This reasoning correctly identifies that the normal force increases to balance the total weight, and it does not endorse any specific false claim about how forces work. The mechanism described — reactive adjustment of normal force to match weight — aligns with the reference reasoning that normal force is not fixed but adjusts to whatever is needed."
+      }
+    },
+    "g17_2:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g17_2",
+        "category": "right_answer_wrong_reasoning",
+        "expected": [
+          "impetus_force"
+        ],
+        "predicted": [],
+        "exact_match": false,
+        "needs_clarification": false,
+        "is_correct": true,
+        "expected_is_correct": false,
+        "correctness_call_matches": false,
+        "explanation": "The student correctly states the magnitude and direction of the acceleration. The reasoning invokes the idea that the hand's upward force has been 'used up' and gravity 'wins.' In standard projectile motion, the hand is no longer in contact with the ball at the top of the path, so the only force acting is gravity. The conclusion that acceleration is g downward is correct. However, the causal mechanism described ('force used up') is a common student misconception about forces persisting or being consumed. Despite this, the student's final answer matches the physics, and the reasoning does not endorse a specific false claim about the acceleration itself being different or zero. The reasoning is sound in its outcome."
+      }
+    },
+    "g18_2:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g18_2",
+        "category": "right_answer_wrong_reasoning",
+        "expected": [
+          "novel"
+        ],
+        "predicted": [
+          "novel"
+        ],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student asserts that the forces are equal because both vehicles were moving at the same speed when they hit. This reasoning invokes speed as the causal mechanism for the equality of the force pair. In the physics of the question, the equality of forces arises from Newton's Third Law, which applies regardless of the initial speeds of the colliding objects. The student's stated reason—same speed—is not the correct causal mechanism and does not generally guarantee equal forces in a collision; the forces are equal due to the interaction itself, not the initial state of motion."
+      }
+    },
+    "g19_2:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g19_2",
+        "category": "right_answer_wrong_reasoning",
+        "expected": [
+          "novel"
+        ],
+        "predicted": [
+          "novel"
+        ],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student asserts that the wall pushes back because it has \"learned to resist\" from being pushed before. This invokes a learning or memory mechanism rather than Newton's Third Law. The physics of the question relies on the interaction between the hand and the wall at the moment of contact, where forces are exchanged based on the current push, not on the wall's history or learned behavior. The student's causal mechanism (memory/learning) does not match the physical mechanism (action-reaction force pair)."
+      }
+    },
+    "g20_2:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g20_2",
+        "category": "right_answer_wrong_reasoning",
+        "expected": [
+          "novel"
+        ],
+        "predicted": [
+          "novel"
+        ],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student text asserts that 'with no air there is no gravity, so weight stops mattering.' This inverts the physics: the problem explicitly states there is no air resistance, but gravity still acts. The student claims that removing air eliminates gravity, which is false. The conclusion that they land together is correct, but the causal mechanism asserted is wrong."
+      }
+    },
+    "g25_2:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g25_2",
+        "category": "correct",
+        "expected": [],
+        "predicted": [],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "explanation": "The student states that speed and direction do not change after the engine shuts off. They attribute this to the engine having done its job while it was on, and now nothing is acting on the rocket. This reasoning correctly applies Newton's First Law: in the absence of a net external force, the rocket's velocity remains constant. The student's causal mechanism—nothing acting after engine shutoff—is consistent with the physics of the question. No specific false claim is endorsed."
+      }
+    },
+    "g26_2:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g26_2",
+        "category": "correct",
+        "expected": [],
+        "predicted": [],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "explanation": "The student correctly identifies that the pushing force and friction cancel, resulting in zero net force and constant speed. The causal mechanism described (forces canceling) matches the physics of constant velocity with zero acceleration."
+      }
+    },
+    "g27_2:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g27_2",
+        "category": "correct",
+        "expected": [],
+        "predicted": [],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "explanation": "The student correctly identifies that the forces are equal in magnitude. They compare the causal mechanism to the physics of the question, noting that the car gets wrecked and the truck barely slows due to mass differences, not force differences. This reasoning correctly applies Newton's Third Law and distinguishes between force and acceleration/mass effects."
+      }
+    },
+    "g28_2:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g28_2",
+        "category": "correct",
+        "expected": [],
+        "predicted": [],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "explanation": "The student correctly states that both balls hit the ground at the same time. The reasoning invokes the idea that the bowling ball is pulled harder but also harder to get moving, canceling out. This matches the physics: gravitational force is proportional to mass, and inertia is also proportional to mass, so acceleration a = F/m is the same for both objects. The student's causal mechanism correctly identifies that the greater force and greater resistance balance exactly, leading to the correct conclusion that they fall together."
+      }
+    },
+    "g29_2:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g29_2",
+        "category": "right_answer_wrong_reasoning",
+        "expected": [
+          "novel"
+        ],
+        "predicted": [
+          "novel"
+        ],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student asserts that stacking books increases the normal force because the books attract each other and that makes gravity stronger. This causal mechanism is not consistent with the physics of normal forces. The normal force adjusts reactively to the total weight pressing down on the table; it does not depend on inter-object attraction or a change in the gravitational constant. The student's explanation attributes the effect to a novel mechanism (books attracting each other) rather than the correct reactive adjustment of the normal force."
+      }
+    },
+    "g30_2:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g30_2",
+        "category": "right_answer_wrong_reasoning",
+        "expected": [
+          "centrifugal_force"
+        ],
+        "predicted": [
+          "centrifugal_force"
+        ],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student correctly identifies tension pulling inward and gravity pulling down. However, the student then asserts that tension must cancel an 'outward force' on the ball. This is a specific false claim: the reasoning invokes a centrifugal/outward force that does not act on the ball in the lab frame, contradicting the provided reference reasoning which states 'No outward 'centrifugal' force acts on the ball.'"
+      }
+    },
+    "g31_2:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g31_2",
+        "category": "right_answer_wrong_reasoning",
+        "expected": [
+          "novel"
+        ],
+        "predicted": [
+          "motion_implies_force"
+        ],
+        "exact_match": false,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student asserts there is no net force, which is the correct conclusion. However, the causal mechanism provided ('friction switches off') is false. In physics, friction does not turn off when an object moves at a steady speed; it remains active and balances the pushing force to maintain zero net force and constant velocity. The student's reasoning suggests that motion itself stops the force, which is a misconception about the role of friction."
+      }
+    },
+    "g32_2:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g32_2",
+        "category": "right_answer_wrong_reasoning",
+        "expected": [
+          "impetus_force"
+        ],
+        "predicted": [
+          "impetus_force",
+          "novel"
+        ],
+        "exact_match": false,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student asserts that the velocity stays the same, but attributes this to the engine's force being 'still inside the rocket' and air not draining it. This invokes a lingering force mechanism (impetus/force inside) rather than Newton's First Law. The causal mechanism is incorrect even though the conclusion happens to be correct."
+      }
+    },
+    "g01_3:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g01_3",
+        "category": "correct",
+        "expected": [],
+        "predicted": [],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "explanation": "The student correctly identifies that the velocity is zero at the top of the path but argues that the ball still accelerates downward at g because the velocity is changing from upward to downward. This reasoning aligns with the physics of projectile motion under constant gravitational acceleration. The student's causal mechanism (velocity changing direction) correctly explains why acceleration (g) is present even when velocity is zero."
+      }
+    },
+    "g02_3:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g02_3",
+        "category": "correct",
+        "expected": [],
+        "predicted": [],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "explanation": "The student text describes the tension force and gravity, and correctly identifies that the horizontal component of tension points toward the center of the circle. The reasoning aligns with the reference: the string pulls toward its fixed end, and the sideways part provides the centripetal force. There are no false assertions about an outward centrifugal force or other misconceptions present in the text."
+      }
+    },
+    "g03_3:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g03_3",
+        "category": "correct",
+        "expected": [],
+        "predicted": [],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "explanation": "The student correctly identifies that the hand and wall push on each other with equal magnitude forces. They explicitly state that whether anything moves does not matter, which aligns with the physics principle that interaction forces exist regardless of motion or displacement. The reasoning supports the conclusion and contains no specific false claims."
+      }
+    },
+    "g04_3:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g04_3",
+        "category": "correct",
+        "expected": [],
+        "predicted": [],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "explanation": "The student asserts that the normal force goes up because the table must support the weight of both books. The causal mechanism invoked is that the table passively 'supports' weight, and since there is now more weight, the support force increases. This reasoning correctly identifies that the normal force increases and does not endorse any specific false claim about how the force arises (e.g., it does not claim the table has a fixed force, that motion requires a sustaining force, or that the force lingers after separation). The reasoning is consistent with the reference: the normal force is reactive and adjusts to the added weight."
+      }
+    },
+    "g17_3:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g17_3",
+        "category": "right_answer_wrong_reasoning",
+        "expected": [
+          "impetus_force"
+        ],
+        "predicted": [],
+        "exact_match": false,
+        "needs_clarification": false,
+        "is_correct": true,
+        "expected_is_correct": false,
+        "correctness_call_matches": false,
+        "explanation": "The student correctly states the magnitude and direction of the acceleration. The reasoning attributes the acceleration to gravity 'winning' after the hand's force is used up. This causal mechanism is consistent with the physics of projectile motion under constant gravitational acceleration, and no specific false claim is endorsed."
+      }
+    },
+    "g18_3:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g18_3",
+        "category": "right_answer_wrong_reasoning",
+        "expected": [
+          "novel"
+        ],
+        "predicted": [
+          "novel"
+        ],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student asserts that the forces are equal because both vehicles were moving at the same speed when they hit. This reasoning invokes speed as the causal mechanism for the equality of the force pair. However, Newton's Third Law states that the forces are equal and opposite regardless of the initial speeds of the colliding objects. The equality arises from the interaction itself, not from a shared initial condition like speed. The student's causal mechanism is therefore incorrect, even though the conclusion (that the forces are equal) happens to be true."
+      }
+    },
+    "g19_3:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g19_3",
+        "category": "right_answer_wrong_reasoning",
+        "expected": [
+          "novel"
+        ],
+        "predicted": [
+          "novel"
+        ],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student asserts that the wall pushes back because it has \"learned to resist\" from being pushed before. This invokes a learning or memory mechanism rather than Newton's Third Law. The physics of the question relies on the interaction between the hand and the wall at the moment of pushing, not on any prior history or learned behavior of the wall."
+      }
+    },
+    "g20_3:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g20_3",
+        "category": "right_answer_wrong_reasoning",
+        "expected": [
+          "novel"
+        ],
+        "predicted": [
+          "novel"
+        ],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student text asserts that 'with no air there is no gravity'. This inverts the physical relationship: gravity exists independently of air resistance. The reasoning claims weight stops mattering because gravity disappears without air, which is a false causal mechanism. In the reference question, gravitational acceleration is constant for all objects regardless of mass or air resistance. The student text introduces a non-existent condition (no gravity without air) to explain why masses fall together, contradicting the given condition of the physics problem."
+      }
+    },
+    "g25_3:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g25_3",
+        "category": "correct",
+        "expected": [],
+        "predicted": [],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "explanation": "The student states that speed and direction do not change after the engine shuts off. They correctly describe the outcome and attribute it to the engine having done its job while on, with nothing acting on the rocket afterward. This aligns with Newton's First Law, as no net force acts on the rocket in deep space after engine cutoff, so its velocity remains constant."
+      }
+    },
+    "g26_3:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g26_3",
+        "category": "correct",
+        "expected": [],
+        "predicted": [],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "explanation": "The student correctly identifies that the pushing force and friction are balanced, resulting in zero net force and constant velocity. The causal mechanism described (friction pulling back just as hard and canceling the push) matches the physics of constant speed motion on a floor."
+      }
+    },
+    "g27_3:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g27_3",
+        "category": "correct",
+        "expected": [],
+        "predicted": [],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "explanation": "The student compares the observed outcome (car wrecks, truck barely slows) to the force pair. They assert that the difference in damage is due to the car having less mass, and explicitly state that the push between them is the same size both ways."
+      }
+    },
+    "g28_3:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g28_3",
+        "category": "correct",
+        "expected": [],
+        "predicted": [],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": true,
+        "expected_is_correct": true,
+        "correctness_call_matches": true,
+        "explanation": "The student correctly states that both balls hit the ground at the same time. Their reasoning attributes this to the bowling ball being pulled harder by gravity but also being harder to move, with these two factors canceling out exactly. This matches the physics principle that gravitational acceleration is independent of mass, as the ratio of weight to inertial mass is constant for all objects. The student's causal mechanism correctly explains why the conclusion is valid."
+      }
+    },
+    "g29_3:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g29_3",
+        "category": "right_answer_wrong_reasoning",
+        "expected": [
+          "novel"
+        ],
+        "predicted": [
+          "novel"
+        ],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student asserts that stacking another book increases the normal force, but attributes this to stacked objects attracting each other and making gravity stronger. The physics reference states the normal force increases reactively to balance increased weight. The student's causal mechanism (objects attracting each other) is not the correct explanation for how normal forces adjust; it invokes an invented interaction between stacked objects rather than the reactive adjustment of the support force."
+      }
+    },
+    "g30_3:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g30_3",
+        "category": "right_answer_wrong_reasoning",
+        "expected": [
+          "centrifugal_force"
+        ],
+        "predicted": [
+          "centrifugal_force"
+        ],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student correctly identifies tension pulling inward and gravity pulling down. However, the student then asserts that tension must cancel an 'outward force' on the ball. In the reference reasoning, no outward force acts on the ball; the horizontal component of tension is the net centripetal force causing circular motion. The student's claim of an outward force to be canceled is a false assertion."
+      }
+    },
+    "g31_3:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g31_3",
+        "category": "right_answer_wrong_reasoning",
+        "expected": [
+          "novel"
+        ],
+        "predicted": [
+          "novel"
+        ],
+        "exact_match": true,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student asserts there is no net force, which is correct. However, the causal mechanism provided is incorrect. The student claims that friction 'switches off' once an object moves at a steady speed, which is a false assertion about how friction operates. In reality, friction is present and balances the pushing force to maintain constant velocity; it does not deactivate."
+      }
+    },
+    "g32_3:taxonomy": {
+      "status": "succeeded",
+      "result": {
+        "case_id": "g32_3",
+        "category": "right_answer_wrong_reasoning",
+        "expected": [
+          "impetus_force"
+        ],
+        "predicted": [
+          "impetus_force",
+          "novel"
+        ],
+        "exact_match": false,
+        "needs_clarification": false,
+        "is_correct": false,
+        "expected_is_correct": false,
+        "correctness_call_matches": true,
+        "explanation": "The student asserts that the velocity stays the same, which is the correct conclusion. However, the causal mechanism claimed is that the engine's force remains inside the rocket and that there is no air to drain it. This reasoning invokes an impetus-like idea where a stored force maintains motion, and it introduces air resistance as a relevant factor even though the scenario specifies deep space. The conclusion happens to be correct, but the stated mechanism is inconsistent with Newtonian physics for this context."
+      }
+    }
+  },
+  "attempts": [
+    {
+      "number": 1,
+      "slot": "g01_1:taxonomy",
+      "started_at": "2026-12-22T18:30:18.300997+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:30:27.366372+00:00",
+      "source": "original"
+    },
+    {
+      "number": 2,
+      "slot": "g02_1:taxonomy",
+      "started_at": "2026-12-22T18:30:27.380085+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:30:33.089246+00:00",
+      "source": "original"
+    },
+    {
+      "number": 3,
+      "slot": "g03_1:taxonomy",
+      "started_at": "2026-12-22T18:30:33.105445+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:30:36.012427+00:00",
+      "source": "original"
+    },
+    {
+      "number": 4,
+      "slot": "g04_1:taxonomy",
+      "started_at": "2026-12-22T18:30:36.030927+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:30:39.687675+00:00",
+      "source": "original"
+    },
+    {
+      "number": 5,
+      "slot": "g17_1:taxonomy",
+      "started_at": "2026-12-22T18:30:39.706687+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:30:41.735892+00:00",
+      "source": "original"
+    },
+    {
+      "number": 6,
+      "slot": "g18_1:taxonomy",
+      "started_at": "2026-12-22T18:30:41.748110+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:30:48.597716+00:00",
+      "source": "original"
+    },
+    {
+      "number": 7,
+      "slot": "g19_1:taxonomy",
+      "started_at": "2026-12-22T18:30:48.611962+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:30:51.464415+00:00",
+      "source": "original"
+    },
+    {
+      "number": 8,
+      "slot": "g20_1:taxonomy",
+      "started_at": "2026-12-22T18:30:51.479223+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:30:54.724864+00:00",
+      "source": "original"
+    },
+    {
+      "number": 9,
+      "slot": "g25_1:taxonomy",
+      "started_at": "2026-12-22T18:30:54.739900+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:30:57.415312+00:00",
+      "source": "original"
+    },
+    {
+      "number": 10,
+      "slot": "g26_1:taxonomy",
+      "started_at": "2026-12-22T18:30:57.430369+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:31:03.765130+00:00",
+      "source": "original"
+    },
+    {
+      "number": 11,
+      "slot": "g27_1:taxonomy",
+      "started_at": "2026-12-22T18:31:03.780824+00:00",
+      "status": "failed",
+      "error_type": "DiagnosisValidationError",
+      "validation_reason": "Evidence quote must be a nonempty verbatim substring of the current student text.",
+      "finished_at": "2026-12-22T18:31:06.835415+00:00",
+      "source": "original"
+    },
+    {
+      "number": 1,
+      "slot": "g27_1:taxonomy",
+      "started_at": "2026-12-22T18:31:10.456320+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:31:13.691020+00:00",
+      "source": "run/g27_1-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g28_1:taxonomy",
+      "started_at": "2026-12-22T18:31:16.872933+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:31:18.996047+00:00",
+      "source": "run/g28_1-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g29_1:taxonomy",
+      "started_at": "2026-12-22T18:31:22.186566+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:31:24.790648+00:00",
+      "source": "run/g29_1-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g30_1:taxonomy",
+      "started_at": "2026-12-22T18:31:27.959488+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:31:31.403887+00:00",
+      "source": "run/g30_1-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g31_1:taxonomy",
+      "started_at": "2026-12-22T18:31:34.563576+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:31:36.829355+00:00",
+      "source": "run/g31_1-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g32_1:taxonomy",
+      "started_at": "2026-12-22T18:31:40.004524+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:31:44.715394+00:00",
+      "source": "run/g32_1-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g01_2:taxonomy",
+      "started_at": "2026-12-22T18:31:47.882029+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:31:53.931926+00:00",
+      "source": "run/g01_2-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g02_2:taxonomy",
+      "started_at": "2026-12-22T18:31:57.112964+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:31:59.509996+00:00",
+      "source": "run/g02_2-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g03_2:taxonomy",
+      "started_at": "2026-12-22T18:32:02.667378+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:32:04.277477+00:00",
+      "source": "run/g03_2-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g04_2:taxonomy",
+      "started_at": "2026-12-22T18:32:07.431965+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:32:12.365214+00:00",
+      "source": "run/g04_2-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g17_2:taxonomy",
+      "started_at": "2026-12-22T18:32:15.557349+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:32:19.025555+00:00",
+      "source": "run/g17_2-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g18_2:taxonomy",
+      "started_at": "2026-12-22T18:32:22.180926+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:32:25.588028+00:00",
+      "source": "run/g18_2-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g19_2:taxonomy",
+      "started_at": "2026-12-22T18:32:28.772832+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:32:31.932285+00:00",
+      "source": "run/g19_2-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g20_2:taxonomy",
+      "started_at": "2026-12-22T18:32:35.092517+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:32:38.001454+00:00",
+      "source": "run/g20_2-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g25_2:taxonomy",
+      "started_at": "2026-12-22T18:32:41.160660+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:32:43.221161+00:00",
+      "source": "run/g25_2-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g26_2:taxonomy",
+      "started_at": "2026-12-22T18:32:46.412265+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:32:47.952486+00:00",
+      "source": "run/g26_2-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g27_2:taxonomy",
+      "started_at": "2026-12-22T18:32:51.102219+00:00",
+      "status": "failed",
+      "error_type": "DiagnosisValidationError",
+      "validation_reason": "Clarification must abstain from correctness and misconception labels.",
+      "finished_at": "2026-12-22T18:32:56.161814+00:00",
+      "source": "run/g27_2-taxonomy"
+    },
+    {
+      "number": 2,
+      "slot": "g27_2:taxonomy",
+      "started_at": "2026-12-22T18:32:59.227332+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:33:01.312861+00:00",
+      "source": "run/g27_2-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g28_2:taxonomy",
+      "started_at": "2026-12-22T18:33:04.486906+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:33:06.524615+00:00",
+      "source": "run/g28_2-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g29_2:taxonomy",
+      "started_at": "2026-12-22T18:33:09.692091+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:33:12.168585+00:00",
+      "source": "run/g29_2-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g30_2:taxonomy",
+      "started_at": "2026-12-22T18:33:15.344088+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:33:19.849953+00:00",
+      "source": "run/g30_2-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g31_2:taxonomy",
+      "started_at": "2026-12-22T18:33:23.030136+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:33:25.684867+00:00",
+      "source": "run/g31_2-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g32_2:taxonomy",
+      "started_at": "2026-12-22T18:33:28.882845+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:33:31.642246+00:00",
+      "source": "run/g32_2-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g01_3:taxonomy",
+      "started_at": "2026-12-22T18:33:34.818262+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:33:36.876937+00:00",
+      "source": "run/g01_3-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g02_3:taxonomy",
+      "started_at": "2026-12-22T18:33:40.064550+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:33:42.276159+00:00",
+      "source": "run/g02_3-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g03_3:taxonomy",
+      "started_at": "2026-12-22T18:33:45.471635+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:33:48.011545+00:00",
+      "source": "run/g03_3-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g04_3:taxonomy",
+      "started_at": "2026-12-22T18:33:51.225957+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:33:54.477681+00:00",
+      "source": "run/g04_3-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g17_3:taxonomy",
+      "started_at": "2026-12-22T18:33:57.673679+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:34:06.957066+00:00",
+      "source": "run/g17_3-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g18_3:taxonomy",
+      "started_at": "2026-12-22T18:34:10.169381+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:34:12.792089+00:00",
+      "source": "run/g18_3-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g19_3:taxonomy",
+      "started_at": "2026-12-22T18:34:15.984498+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:34:18.274298+00:00",
+      "source": "run/g19_3-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g20_3:taxonomy",
+      "started_at": "2026-12-22T18:34:21.469064+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:34:27.006788+00:00",
+      "source": "run/g20_3-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g25_3:taxonomy",
+      "started_at": "2026-12-22T18:34:30.200996+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:34:33.541024+00:00",
+      "source": "run/g25_3-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g26_3:taxonomy",
+      "started_at": "2026-12-22T18:34:36.750727+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:34:38.031955+00:00",
+      "source": "run/g26_3-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g27_3:taxonomy",
+      "started_at": "2026-12-22T18:34:41.233616+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:34:42.715409+00:00",
+      "source": "run/g27_3-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g28_3:taxonomy",
+      "started_at": "2026-12-22T18:34:45.930344+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:34:47.738929+00:00",
+      "source": "run/g28_3-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g29_3:taxonomy",
+      "started_at": "2026-12-22T18:34:50.944071+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:34:54.673656+00:00",
+      "source": "run/g29_3-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g30_3:taxonomy",
+      "started_at": "2026-12-22T18:34:57.961215+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:35:00.621708+00:00",
+      "source": "run/g30_3-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g31_3:taxonomy",
+      "started_at": "2026-12-22T18:35:03.806414+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:35:06.042839+00:00",
+      "source": "run/g31_3-taxonomy"
+    },
+    {
+      "number": 1,
+      "slot": "g32_3:taxonomy",
+      "started_at": "2026-12-22T18:35:09.227927+00:00",
+      "status": "succeeded",
+      "finished_at": "2026-12-22T18:35:13.001388+00:00",
+      "source": "run/g32_3-taxonomy"
+    }
+  ]
+}
