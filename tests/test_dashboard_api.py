@@ -52,6 +52,26 @@ class DashboardApiTests(unittest.TestCase):
         self.assertEqual(api.sessions[sid][3],'Gravity still acts.')
         self.assertIs(api.sessions[sid][4],sound)
 
+    def test_invalid_output_is_retried_once_and_logged_without_student_text(self):
+        good = Diagnosis(is_correct=True, explanation="Sound.")
+        bad = api.DiagnosisValidationError("Diagnosis is missing required fields.")
+        body = {"question_id": "q1", "answer": "private student text"}
+        for effects, status in (([bad, good], 200), ([bad, bad], 502), ([ValueError("private detail"), good], 200)):
+            with patch.object(api, "diagnose", side_effect=effects) as call, \
+                    self.assertLogs("uvicorn.error", "WARNING") as logs:
+                self.assertEqual(self.client.post("/api/diagnose", json=body).status_code, status)
+            self.assertEqual(call.call_count, 2)
+            self.assertIn("retrying once", logs.output[0])
+            self.assertNotIn("private", " ".join(logs.output))
+
+    def test_provider_errors_are_not_retried(self):
+        quota = RuntimeError("quota")
+        quota.status_code = 429
+        for error, status in ((TimeoutError(), 504), (quota, 429)):
+            with patch.object(api, "diagnose", side_effect=error) as call:
+                response = self.client.post("/api/diagnose", json={"question_id": "q1", "answer": "It stops."})
+            self.assertEqual((response.status_code, call.call_count), (status, 1))
+
     def test_transfer_bank_covers_every_concept(self):
         import json
         bank = json.loads((api.DATA / "transfer_questions.json").read_text(encoding="utf-8"))["questions"]
@@ -137,7 +157,7 @@ class DashboardApiTests(unittest.TestCase):
             response=self.client.post('/api/diagnose',json={'question_id':'q1','answer':'It stops so acceleration is zero.'})
         self.assertEqual(response.status_code,502)
         self.assertEqual(len(api.sessions),0)
-        call.assert_called_once()
+        self.assertEqual(call.call_count, 2)  # one logged retry, then the error is shown
         self.assertNotIn('fabricated quote',response.text)
 
     def test_provider_timeout_is_a_distinct_recoverable_error(self):
