@@ -72,6 +72,12 @@ class DashboardApiTests(unittest.TestCase):
                 response = self.client.post("/api/diagnose", json={"question_id": "q1", "answer": "It stops."})
             self.assertEqual((response.status_code, call.call_count), (status, 1))
 
+    def test_classroom_rows_carry_the_text_that_was_analyzed(self):
+        rows = self.client.get("/api/bootstrap").json()["classroom"]["per_student"]
+        self.assertEqual(len(rows), 25)
+        self.assertTrue(all(row["answer"].strip() for row in rows))
+        self.assertIn("no real outward force", next(r for r in rows if r["student_id"] == "S11")["answer"])
+
     def test_transfer_bank_covers_every_concept(self):
         import json
         bank = json.loads((api.DATA / "transfer_questions.json").read_text(encoding="utf-8"))["questions"]

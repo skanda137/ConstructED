@@ -1,6 +1,6 @@
 # Offline reliability changes, December 22
 
-These changes were made without a provider key. Run A later exercised them on 32 new cases. See the [result](evaluation-plan.md).
+These changes were made without a provider key. Run A later exercised them on 32 new cases. See the [result](../evaluation-plan.md).
 
 ## Garbled punctuation
 
@@ -22,7 +22,7 @@ The q5 reference said tension and gravity both point toward the center. Gravity 
 
 ## New regression set
 
-`data/regression_v2.json` has 32 cases: eight sound, eight with a right answer and wrong reasoning, and four each of single, compound, unfamiliar and ambiguous. It was drafted with AI assistance by someone who had read the v8 failures, so it is a development set. Five cases carry a `physics_review` note and still need a person's decision. The steps and the result are in the [evaluation plan](evaluation-plan.md).
+`data/regression_v2.json` has 32 cases: eight sound, eight with a right answer and wrong reasoning, and four each of single, compound, unfamiliar and ambiguous. It was drafted with AI assistance by someone who had read the v8 failures, so it is a development set. Five cases carry a `physics_review` note and still need a person's decision. The steps and the result are in the [evaluation plan](../evaluation-plan.md).
 
 ## Known and unchanged
 

@@ -81,7 +81,11 @@ Panels use 11px corners, compact controls 6px, textareas 7px, and the radar intr
 - **Navigation:** 7px rounded rows, 13px 12px padding; hover #20261b, selected #27311f with lime text. Mobile drawer uses an overlay and explicit menu control.
 - **Diagnosis:** distinguish waiting, busy, error and returned results. Verdict, named concepts, explanation and follow-up appear in sequence. Confidence is explicitly a model estimate; the next-reply check does not establish lasting learning.
 - **Teacher radar and records:** calculate counts from the filtered saved simulated responses. One response may occupy multiple axes. Preserve the simulated-data notice, table filters and empty states.
-- **Radar introduction:** one procedural Remotion graphic, not data. Keep its pause control reachable; honor reduced motion. CSS disables transitions and animations under prefers-reduced-motion.
+- **Particle radar:** a canvas of dots behind the introduction. Dots scatter from the cursor and spring back. It is decoration, not data. It pauses off screen.
+- **Answer X-ray:** wiping across a marked answer reveals the reasoning. It is a range input, so it also works by touch and keyboard.
+- **Moon landing:** appears only after a sound answer to the Moon question, because it gives the answer away.
+- **Exploded diagnosis:** four layers separate as the section scrolls into view.
+- **Reduced motion:** every effect shows its finished state and nothing moves. Smallest text is 12px.
 - **Focus:** buttons and links receive a 2px lime outline with 4px offset. Preserve input focus borders and the skip link.
 
 ## Do's and Don'ts

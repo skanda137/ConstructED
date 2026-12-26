@@ -8,11 +8,8 @@ web
 ## Users and purpose
 Students submit conceptual physics answers and receive a diagnosis of their reasoning, then answer a targeted follow-up. Teachers inspect misconception frequencies in a saved simulated class.
 
-## Existing truth
-Eight Newtonian-mechanics categories and eight seed questions. Custom questions require correct reference reasoning. The existing Python classifier supports multi-label and second-turn diagnosis. NVIDIA is the current local provider; Groq remains a separate option. Keys stay in server environment variables.
+## Current state
+Eight Newtonian-mechanics misconceptions, eight seed questions and eight fresh questions. Custom questions need correct reference reasoning. NVIDIA Nemotron is the live provider and Groq is a development option. The public site is https://constructed.onrender.com. Keys stay in server environment variables.
 
 ## Evidence and constraints
-Historical evaluation is synthetic and is not a benchmark of the NVIDIA model. The saved 25-response classroom batch was generated with Groq. No learning benefit or calibrated-confidence claim is established. No public deployment exists. Preserve the classifier, its prompts, taxonomy, and historical reports during the dashboard redesign.
-
-## Current request
-Replace the rejected dashboard presentation with a polished UI using the supplied design-skill references and Remotion guidance. An interactive dashboard remains the deliverable; no video export was requested.
+Test results come from cases the team wrote, so they are development results. The 25-response classroom is simulated and was analyzed with Groq. No learning benefit or calibrated confidence is claimed. See the [final report](docs/final-report.md).

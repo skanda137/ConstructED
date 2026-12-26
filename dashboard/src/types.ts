@@ -24,6 +24,7 @@ export type Question = { id: string; prompt: string };
 export type Student = {
   student_id: string;
   question_id: string;
+  answer: string;
   misconceptions: string[];
   is_correct: boolean;
 };

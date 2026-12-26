@@ -2,11 +2,13 @@
 
 *Find the wrong idea behind a right answer.*
 
+**Try it in one tap:** open [constructed.onrender.com](https://constructed.onrender.com) and press **See it work**. No sign-up or key. If the free host is asleep, the first load takes about a minute.
+
 ## The problem
 
 Drop a bowling ball and a tennis ball together, ignoring air resistance. Which lands first? A student answers: "They land together." Correct, and most quizzes would stop there. Then the student explains: "With no air there is no gravity, so weight stops mattering." The answer is right. The reason is not. Without gravity, neither ball would fall.
 
-A grade cannot show that difference, and a teacher with thirty written explanations rarely has time to look for it.
+Picture a teacher with thirty of these to read tonight. The answer is right, so it gets a tick and the wrong idea goes to the next class. A grade cannot show the difference.
 
 The problem is well documented. The Force Concept Inventory (Hestenes, Wells and Swackhamer, 1992) catalogs these beliefs. Hake's 1998 survey of 6,542 students in 62 introductory courses found that traditionally taught courses closed on average 23% of the possible gain on tests of this kind, compared with 48% for courses built around interactive engagement. Those figures describe teaching methods. They are not results from our tool.
 
@@ -19,7 +21,7 @@ The problem is well documented. The Force Concept Inventory (Hestenes, Wells and
 5. The student tries again. If the new reasoning holds, a fresh problem tests the same concept in a different setting.
 6. If the student gives only an answer, such as "Zero.", the app asks for their reasoning and does not guess.
 
-Teachers see which ideas recur across a class, the responses behind them, and a discussion question, activity and counterexample for each. The classroom shown is 25 simulated responses that we wrote, not real students.
+Teachers see which ideas recur across a class, what each student wrote, and a discussion question, activity and counterexample for each, ready to copy into a lesson plan. The classroom shown is 25 simulated responses that we wrote, not real students.
 
 ## What makes it different
 
@@ -27,7 +29,7 @@ Automatic graders check the answer. Chat tutors usually explain the solution. We
 
 ## How we built it
 
-React, TypeScript and Vite with a Remotion illustration, a FastAPI backend, and NVIDIA Nemotron for language. The model's output has to pass strict checks before anyone sees it: known labels only, exact quotes, and no contradiction between the verdict and the labels. About one output in twenty failed those checks on the first try in our latest tests, so the live app asks the model once more and shows an error if the second output also fails. We did not train a model. We used AI coding assistants, including OpenAI Codex and Claude, for code, tests and drafting.
+React, TypeScript and Vite and a FastAPI backend, with NVIDIA Nemotron for language. The moving graphics are our own canvas, SVG and CSS. The model's output has to pass strict checks before anyone sees it: known labels only, exact quotes, and no contradiction between the verdict and the labels. About one output in twenty failed those checks on the first try in our latest tests, so the live app asks the model once more and shows an error if the second output also fails. We did not train a model. We used AI coding assistants, including OpenAI Codex and Claude, for code, tests and drafting.
 
 ## What we measured
 
@@ -50,6 +52,8 @@ Repeating the runs changed our conclusion. Our first pass over the new set caugh
 One of the eight wrong-reason cases in the older set is disputed: part of what that student says is defensible physics. Without it, the first two columns read 7/7 and 4/7.
 
 In the new set, one vague answer was accepted as sound and two answers got wrong or extra labels. In that single run, two outputs failed our checks and passed on one recorded retry. The new set has no case for one of the eight misconceptions, the belief that only active agents exert force.
+
+These results cover first answers only. We have not measured how well the app judges a student's second reply. In live checks it rejected one reasonable correction because it left out a step, and accepted a more complete version five times out of five.
 
 On the first version, a generic prompt with no misconception list matched ours at judging right from wrong: 89.7% each on 39 shared cases. What our approach adds is the name of the idea, the quoted evidence and the next teaching step.
 

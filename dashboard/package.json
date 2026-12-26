@@ -3,22 +3,19 @@
   "version": "1.0.0",
   "description": "Misconception Radar interactive dashboard",
   "repository": {},
-  "license": "UNLICENSED",
+  "license": "MIT",
   "engines": {
     "node": "^20.19.0 || ^22.13.0 || >=24"
   },
   "private": true,
   "dependencies": {
     "@fontsource-variable/figtree": "^5.3.1",
-    "@remotion/player": "4.0.550",
     "lucide-react": "^1.94.0",
     "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "remotion": "4.0.550"
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",
-    "@remotion/cli": "4.0.550",
     "@remotion/eslint-config-flat": "4.0.550",
     "@types/react": "19.3.0",
     "@types/react-dom": "^19.3.0",
@@ -31,9 +28,7 @@
   "scripts": {
     "dev": "vite --host localhost",
     "build": "tsc --noEmit && vite build",
-    "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc",
-    "studio": "remotion studio src/index.ts --port 3000",
     "test": "playwright test"
   },
   "allowScripts": {

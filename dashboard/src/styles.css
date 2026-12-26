@@ -179,7 +179,7 @@ textarea {
   color: var(--lime);
 }
 .nav-count {
-  font-size: 10px;
+  font-size: 12px;
   margin-left: auto;
   border: 1px solid #3b4532;
   border-radius: 4px;
@@ -208,7 +208,7 @@ textarea {
 }
 .sidebar-note > span {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
   margin-top: 9px;
   color: #9aa38f;
 }
@@ -249,13 +249,13 @@ textarea {
 }
 .provider small {
   display: block;
-  font-size: 10px;
+  font-size: 12px;
   color: #9aa38f;
   margin-top: 3px;
 }
 .provider-monogram {
   margin-left: auto;
-  font-size: 10px;
+  font-size: 12px;
   background: #293221;
   border: 1px solid #3d4933;
   padding: 7px 6px;
@@ -263,7 +263,7 @@ textarea {
   color: #d8e2c8;
 }
 .build-credit {
-  font-size: 10px;
+  font-size: 12px;
   color: #9aa38f;
   padding: 16px 3px 19px;
 }
@@ -302,7 +302,7 @@ textarea {
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 11px;
+  font-size: 12px;
   color: #b4bda8;
 }
 .subject-chip > span {
@@ -319,7 +319,7 @@ textarea {
   background: #1c2218;
   padding: 9px 12px;
   border-radius: 6px;
-  font-size: 11px;
+  font-size: 12px;
 }
 .small-button:hover {
   border-color: #74885c;
@@ -366,19 +366,6 @@ main:focus {
   line-height: 1.65;
   color: #b5c0a7;
   margin-top: 17px;
-}
-.intro-art {
-  position: absolute;
-  right: 0;
-  top: 0;
-  width: 66%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
-  mask-image: linear-gradient(90deg, transparent, #000 25%);
-}
-.intro-art > div {
-  height: 100% !important;
 }
 .icon-button {
   display: inline-flex;
@@ -427,7 +414,7 @@ main:focus {
   gap: 7px;
   align-items: center;
   color: #a7b399;
-  font-size: 11px;
+  font-size: 12px;
 }
 .diagnosis-grid {
   display: grid;
@@ -468,7 +455,7 @@ main:focus {
   color: #a9b39c;
   border: 1px solid #3e4934;
   border-radius: 50%;
-  font-size: 10px;
+  font-size: 12px;
 }
 .section-heading.active .step {
   background: #2c3a20;
@@ -477,7 +464,7 @@ main:focus {
 }
 .subtle {
   color: var(--dim);
-  font-size: 11px;
+  font-size: 12px;
 }
 .mode-switch {
   display: flex;
@@ -578,7 +565,7 @@ main:focus {
   border: 0;
   padding: 0;
   color: #b1c69a;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.5;
   text-align: left;
 }
@@ -613,7 +600,7 @@ textarea:focus {
   align-items: start;
   justify-content: space-between;
   gap: 10px;
-  font-size: 9px;
+  font-size: 12px;
   color: #a3ae97;
   margin-top: 7px;
   line-height: 1.5;
@@ -666,7 +653,7 @@ textarea:focus {
   justify-content: center;
   gap: 6px;
   text-align: center;
-  font-size: 10px;
+  font-size: 12px;
   color: #a5b097;
   margin-top: 12px;
 }
@@ -685,7 +672,7 @@ textarea:focus {
   scroll-margin-top: 20px;
 }
 .result-status {
-  font-size: 9px;
+  font-size: 12px;
   background: #22291c;
   color: #acb69f;
   border: 1px solid #35412a;
@@ -759,7 +746,7 @@ textarea:focus {
   align-items: center;
   gap: 12px;
   margin-top: 28px;
-  font-size: 10px;
+  font-size: 12px;
   color: #a1b18f;
 }
 .empty-path > span {
@@ -781,7 +768,7 @@ textarea:focus {
 .custom-fields label span {
   font-weight: 400;
   color: var(--dim);
-  font-size: 10px;
+  font-size: 12px;
   margin-left: 5px;
 }
 .custom-fields textarea {
@@ -799,7 +786,7 @@ textarea:focus {
   display: flex;
   gap: 7px;
   align-items: center;
-  font-size: 10px;
+  font-size: 12px;
   color: #9aa68d;
 }
 .workspace-foot > span > svg {
@@ -813,7 +800,7 @@ footer {
   margin-top: 35px;
   border-top: 1px solid #292f25;
   padding: 20px 0 24px;
-  font-size: 10px;
+  font-size: 12px;
   color: #97a08d;
 }
 footer > span:first-child {
@@ -824,7 +811,7 @@ footer button {
   background: none;
   border: 0;
   color: #a3b294;
-  font-size: 10px;
+  font-size: 12px;
   padding: 0;
 }
 .diagnosis-content {
@@ -860,7 +847,7 @@ footer button {
   line-height: 1.3;
 }
 .diagnosis-verdict p {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
   margin-top: 6px;
   line-height: 1.5;
@@ -893,7 +880,7 @@ footer button {
 }
 .concept-hit small {
   display: block;
-  font-size: 10px;
+  font-size: 12px;
   color: #a0a993;
   font-weight: 400;
   margin-top: 3px;
@@ -906,7 +893,7 @@ footer button {
   margin-top: 17px;
 }
 .confidence-note {
-  font-size: 11px;
+  font-size: 12px;
   color: #a4ae99;
   margin-top: 11px;
   line-height: 1.6;
@@ -995,7 +982,7 @@ footer button {
 .after-result small {
   display: block;
   color: #b1bd9f;
-  font-size: 9px;
+  font-size: 12px;
   margin-top: 12px;
   line-height: 1.6;
 }
@@ -1034,7 +1021,7 @@ footer button {
   font-size: 16px;
 }
 .session-history > p {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
   margin: 6px 0 13px;
 }
@@ -1049,7 +1036,7 @@ footer button {
   color: #c1cbb6;
 }
 .session-history > div span:nth-child(2) {
-  font-size: 10px;
+  font-size: 12px;
   color: #9eaf8c;
 }
 .page-heading {
@@ -1079,7 +1066,7 @@ footer button {
   border: 1px solid #37472c;
   border-radius: 7px;
   color: #b3c49d;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.65;
 }
 .data-notice strong {
@@ -1131,11 +1118,11 @@ footer button {
 }
 .teacher-filters > .select-wrap select {
   padding: 11px 32px 11px 35px;
-  font-size: 11px;
+  font-size: 12px;
 }
 .filter-count {
   margin-left: auto;
-  font-size: 11px;
+  font-size: 12px;
   color: #aab79d;
 }
 .teacher-visuals {
@@ -1158,7 +1145,7 @@ footer button {
   letter-spacing: -0.3px;
 }
 .chart-heading p {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
   margin-top: 7px;
 }
@@ -1174,7 +1161,7 @@ footer button {
   overflow: visible;
 }
 .chart-footnote {
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.7;
   text-align: center;
   color: #a2ae96;
@@ -1199,7 +1186,7 @@ footer button {
 }
 .focus-summary small {
   display: block;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--muted);
   letter-spacing: 0;
   margin-top: 4px;
@@ -1222,16 +1209,16 @@ footer button {
   align-items: center;
   gap: 10px;
   margin-bottom: 7px;
-  font-size: 11px;
+  font-size: 12px;
   color: #c7d1bd;
 }
 .bar-row strong {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--lime);
 }
 .bar-row small {
-  font-size: 10px;
+  font-size: 12px;
   color: #a2ad97;
   font-weight: 400;
 }
@@ -1266,7 +1253,7 @@ footer button {
   font-size: 17px;
 }
 .table-heading p {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
   margin-top: 6px;
 }
@@ -1277,12 +1264,12 @@ table {
   width: 100%;
   border-collapse: collapse;
   text-align: left;
-  font-size: 11px;
+  font-size: 12px;
   min-width: 650px;
 }
 th {
   font-weight: 450;
-  font-size: 10px;
+  font-size: 12px;
   color: #b2bea4;
   background: #1e2519;
   padding: 13px 23px;
@@ -1301,7 +1288,7 @@ td:first-child {
 }
 td:first-child strong {
   font-weight: 500;
-  font-size: 11px;
+  font-size: 12px;
 }
 .student-avatar {
   display: inline-grid;
@@ -1311,7 +1298,7 @@ td:first-child strong {
   border-radius: 50%;
   background: #2a3422;
   border: 1px solid #3b4a30;
-  font-size: 9px;
+  font-size: 12px;
   color: #b5c8a0;
   margin-right: 10px;
 }
@@ -1319,7 +1306,7 @@ td:first-child strong {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 10px;
+  font-size: 12px;
   white-space: nowrap;
   color: #e7c58d;
 }
@@ -1341,7 +1328,7 @@ td:first-child strong {
   color: #c3d6ae;
   border-radius: 4px;
   padding: 4px 6px;
-  font-size: 9px;
+  font-size: 12px;
   margin: 2px 5px 2px 0;
   white-space: nowrap;
 }
@@ -1354,7 +1341,7 @@ td:first-child strong {
   gap: 12px;
   padding: 15px 23px;
   color: #a1ae94;
-  font-size: 10px;
+  font-size: 12px;
 }
 .filter-pill {
   display: inline-flex;
@@ -1365,7 +1352,7 @@ td:first-child strong {
   color: var(--lime);
   border-radius: 5px;
   padding: 7px 10px;
-  font-size: 10px;
+  font-size: 12px;
 }
 .no-records {
   padding: 32px;
@@ -1440,7 +1427,7 @@ td:first-child strong {
 }
 .concept-library small {
   display: block;
-  font-size: 10px;
+  font-size: 12px;
   color: #a3b294;
   margin-top: 12px;
 }
@@ -1520,7 +1507,7 @@ td:first-child strong {
   color: #dbe9c8;
 }
 .method-note p {
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.85;
   color: #bccba9;
   margin-top: 9px;
@@ -1557,7 +1544,7 @@ td:first-child strong {
     padding: 26px 28px;
   }
   .answer-hint {
-    font-size: 10px;
+    font-size: 12px;
   }
   .field-label,
   .custom-fields label,
@@ -1583,7 +1570,7 @@ td:first-child strong {
     font-size: 13px;
   }
   .empty-path {
-    font-size: 11px;
+    font-size: 12px;
   }
   .diagnosis-verdict h3 {
     font-size: 18px;
@@ -1595,7 +1582,7 @@ td:first-child strong {
     font-size: 14px;
   }
   .result-status {
-    font-size: 10px;
+    font-size: 12px;
   }
 }
 @media (min-width: 1900px) {
@@ -1700,11 +1687,11 @@ td:first-child strong {
     font-size: 13px;
   }
   .result-status {
-    font-size: 8px;
+    font-size: 12px;
     padding: 5px;
   }
   .answer-hint {
-    font-size: 9px;
+    font-size: 12px;
   }
   .quiet-tag {
     display: none;
@@ -1713,7 +1700,7 @@ td:first-child strong {
     gap: 15px;
   }
   .empty-diagnosis p {
-    font-size: 11px;
+    font-size: 12px;
   }
   .question-block p {
     font-size: 14px;
@@ -1750,10 +1737,6 @@ td:first-child strong {
   .intro-copy {
     max-width: 78%;
   }
-  .intro-art {
-    width: 73%;
-    opacity: 0.75;
-  }
   .empty-diagnosis {
     min-height: 310px;
   }
@@ -1765,10 +1748,10 @@ td:first-child strong {
     font-size: 15px;
   }
   .result-status {
-    font-size: 10px;
+    font-size: 12px;
   }
   .answer-hint {
-    font-size: 10px;
+    font-size: 12px;
   }
   .question-block p {
     font-size: 16px;
@@ -1869,7 +1852,7 @@ td:first-child strong {
   }
   .breadcrumb {
     gap: 8px;
-    font-size: 11px;
+    font-size: 12px;
   }
   .breadcrumb > span {
     display: none;
@@ -1881,7 +1864,7 @@ td:first-child strong {
     gap: 5px;
   }
   .small-button {
-    font-size: 10px;
+    font-size: 12px;
     padding: 8px;
     gap: 4px;
   }
@@ -1904,19 +1887,13 @@ td:first-child strong {
     letter-spacing: -0.04em;
   }
   .intro p {
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.7;
     margin-top: 16px;
     max-width: 31ch;
   }
   .intro p br {
     display: none;
-  }
-  .intro-art {
-    width: 100%;
-    right: -33%;
-    opacity: 0.46;
-    mask-image: linear-gradient(90deg, transparent, #000 45%);
   }
   .intro .motion-control {
     bottom: 10px;
@@ -1933,7 +1910,7 @@ td:first-child strong {
     line-height: 1.35;
   }
   .workflow-heading p {
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.6;
     margin-top: 5px;
   }
@@ -1953,13 +1930,13 @@ td:first-child strong {
     height: 21px;
   }
   .result-status {
-    font-size: 8px;
+    font-size: 12px;
   }
   .mode-switch {
     margin-top: 18px;
   }
   .mode-switch button {
-    font-size: 11px;
+    font-size: 12px;
     padding: 8px 5px;
   }
   .select-wrap select {
@@ -1980,14 +1957,14 @@ td:first-child strong {
     font-size: 12px;
   }
   .answer-label-row .text-button {
-    font-size: 10px;
+    font-size: 12px;
   }
   textarea {
     font-size: 13px;
     min-height: 132px;
   }
   .answer-hint {
-    font-size: 9px;
+    font-size: 12px;
     gap: 14px;
   }
   .answer-hint > span:first-child {
@@ -2015,7 +1992,7 @@ td:first-child strong {
     margin-bottom: 20px;
   }
   .empty-path {
-    font-size: 10px;
+    font-size: 12px;
     gap: 9px;
   }
   .workspace-foot {
@@ -2024,22 +2001,22 @@ td:first-child strong {
     padding-left: 3px;
   }
   .workspace-foot > span {
-    font-size: 9px;
+    font-size: 12px;
   }
   .workspace-foot .text-button {
-    font-size: 10px;
+    font-size: 12px;
   }
   .diagnosis-verdict h3 {
     font-size: 15px;
   }
   .diagnosis-verdict p {
-    font-size: 10px;
+    font-size: 12px;
   }
   .concept-hit strong {
     font-size: 12px;
   }
   .concept-hit small {
-    font-size: 10px;
+    font-size: 12px;
   }
   .followup-form blockquote {
     font-size: 18px;
@@ -2048,7 +2025,7 @@ td:first-child strong {
     font-size: 12px;
   }
   .session-history > div {
-    font-size: 11px;
+    font-size: 12px;
   }
   .page-heading {
     align-items: flex-start;
@@ -2063,11 +2040,11 @@ td:first-child strong {
     font-size: 12px;
   }
   .page-heading > .secondary-button {
-    font-size: 11px;
+    font-size: 12px;
   }
   .data-notice {
     padding: 12px;
-    font-size: 10px;
+    font-size: 12px;
     align-items: flex-start;
     gap: 8px;
   }
@@ -2087,10 +2064,10 @@ td:first-child strong {
     width: 100%;
   }
   .filter-count {
-    font-size: 10px;
+    font-size: 12px;
   }
   .teacher-filters .text-button {
-    font-size: 10px;
+    font-size: 12px;
   }
   .radar-panel,
   .distribution-panel {
@@ -2106,7 +2083,7 @@ td:first-child strong {
     margin-top: 18px;
   }
   .chart-footnote {
-    font-size: 9px;
+    font-size: 12px;
   }
   .focus-summary {
     gap: 40px;
@@ -2117,7 +2094,7 @@ td:first-child strong {
     gap: 18px;
   }
   .bar-row > div:first-child {
-    font-size: 11px;
+    font-size: 12px;
   }
   .table-heading {
     padding: 20px 17px;
@@ -2129,12 +2106,12 @@ td:first-child strong {
     font-size: 17px;
   }
   .table-heading p {
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.6;
   }
   .table-bottom {
     padding: 14px 17px;
-    font-size: 9px;
+    font-size: 12px;
   }
   .library-page .page-heading > svg {
     display: none;
@@ -2153,7 +2130,7 @@ td:first-child strong {
   .library-code {
     min-width: 38px;
     padding: 8px 4px;
-    font-size: 11px;
+    font-size: 12px;
   }
   .concept-library h2 {
     font-size: 17px;
@@ -2164,7 +2141,7 @@ td:first-child strong {
     line-height: 1.8;
   }
   .concept-library small {
-    font-size: 9px;
+    font-size: 12px;
     line-height: 1.7;
   }
   .concept-library article > svg {
@@ -2177,12 +2154,12 @@ td:first-child strong {
     font-size: 26px;
   }
   footer {
-    font-size: 9px;
+    font-size: 12px;
     margin-top: 29px;
     padding: 19px 2px;
   }
   footer button {
-    font-size: 9px;
+    font-size: 12px;
   }
   .skip-link {
     left: 16px;
@@ -2191,7 +2168,7 @@ td:first-child strong {
     padding: 12px;
   }
   .error-message p {
-    font-size: 11px;
+    font-size: 12px;
   }
   .desktop-only {
     display: none;

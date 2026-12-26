@@ -104,6 +104,19 @@ def model_call(function, *args):
         capacity.release()
 
 
+def load_classroom():
+    """Saved analyses joined with what each simulated student wrote."""
+    path = DATA / "classroom_results.json"
+    if not path.exists():
+        return None
+    results = json.loads(path.read_text(encoding="utf-8"))
+    batch = json.loads((DATA / "classroom_batch.json").read_text(encoding="utf-8"))["responses"]
+    answers = {row["student_id"]: row["answer"] for row in batch}
+    for row in results["per_student"]:
+        row["answer"] = answers[row["student_id"]]
+    return results
+
+
 @app.get("/api/bootstrap")
 def bootstrap():
     settings = runtime_settings()
@@ -113,7 +126,6 @@ def bootstrap():
     except RuntimeError:
         ready = False
     taxonomy = load_misconceptions()
-    classroom_path = DATA / "classroom_results.json"
     return {
         "ready": ready,
         "provider": settings.service,
@@ -121,7 +133,7 @@ def bootstrap():
         "model_configuration": settings.public_metadata(),
         "questions": [{"id": q["id"], "prompt": q["prompt"]} for q in load_questions()["questions"]],
         "taxonomy": taxonomy["misconceptions"],
-        "classroom": json.loads(classroom_path.read_text(encoding="utf-8")) if classroom_path.exists() else None,
+        "classroom": load_classroom(),
     }
 
 
