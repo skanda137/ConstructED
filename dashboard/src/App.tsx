@@ -1,8 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { FormEvent } from "react";
-import { Player } from "@remotion/player";
-import type { PlayerRef } from "@remotion/player";
-import { RadarScene } from "./RadarScene";
+import {
+  AnswerXray,
+  ExplodedDiagnosis,
+  MoonLanding,
+  ParticleRadar,
+  useReducedMotion,
+} from "./effects";
 import { teacherActions } from "./teacherActions";
 import {
   ArrowDownToLine,
@@ -90,63 +94,51 @@ async function request<T>(path: string, body?: unknown): Promise<T> {
   return payload;
 }
 
-function RadarIntro() {
-  const player = useRef<PlayerRef>(null);
-  const [reduced, setReduced] = useState(
-    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
-  const [playing, setPlaying] = useState(
-    () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
+function RadarIntro({
+  onDemo,
+  busy,
+  ready,
+}: {
+  onDemo: () => void;
+  busy: boolean;
+  ready: boolean;
+}) {
+  const reduced = useReducedMotion();
+  const [playing, setPlaying] = useState(!reduced);
   useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => {
-      setReduced(media.matches);
-      if (media.matches) {
-        setPlaying(false);
-        player.current?.pause();
-      }
-    };
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, []);
+    if (reduced) setPlaying(false);
+  }, [reduced]);
   return (
     <section className="intro" aria-labelledby="intro-title">
-      <div className="intro-art" aria-hidden="true">
-        <Player
-          ref={player}
-          component={RadarScene}
-          durationInFrames={240}
-          fps={30}
-          compositionWidth={680}
-          compositionHeight={320}
-          autoPlay={!reduced}
-          loop
-          controls={false}
-          clickToPlay={false}
-          doubleClickToFullscreen={false}
-          style={{ width: "100%", height: "100%" }}
-        />
-      </div>
+      <ParticleRadar playing={playing} />
       <div className="intro-copy">
-        <h1 id="intro-title">
-          Find the thinking
-          <br />
-          behind the answer.
-        </h1>
+        <h1 id="intro-title">Find the wrong idea behind a right answer.</h1>
         <p>
-          A wrong answer is a starting point. <br />
-          Understand the misconception. Ask a better next question.
+          A grade can’t tell you why a student was right. This reads the
+          explanation, quotes the mistake, and asks one better question.
         </p>
+        <div className="intro-actions">
+          <button
+            className="primary-button"
+            type="button"
+            onClick={onDemo}
+            disabled={busy || !ready}
+          >
+            {busy ? (
+              <LoaderCircle size={17} className="spinner" />
+            ) : (
+              <Play size={16} />
+            )}
+            See it work
+          </button>
+          <small>Live AI, a few seconds. No sign-up.</small>
+        </div>
       </div>
+      <AnswerXray />
       <button
         className="motion-control icon-button"
         aria-label={playing ? "Pause radar animation" : "Play radar animation"}
-        onClick={() => {
-          if (playing) player.current?.pause();
-          else player.current?.play();
-          setPlaying(!playing);
-        }}
+        onClick={() => setPlaying(!playing)}
       >
         {playing ? <Pause size={14} /> : <Play size={14} />}
       </button>
@@ -236,9 +228,35 @@ export function App() {
   const currentIndex =
     data?.questions.findIndex((q) => q.id === questionId) ?? 0;
   const currentQuestion = data?.questions.find((q) => q.id === questionId);
-  async function analyze(event: FormEvent) {
+  function analyze(event: FormEvent) {
     event.preventDefault();
     if (!answer.trim()) return;
+    runDiagnosis(
+      custom
+        ? { question, reference, answer }
+        : { question_id: questionId, answer },
+      answer,
+      custom ? question : titles[currentIndex],
+    );
+  }
+  function runDemo() {
+    const demo = samples[2];
+    setCustom(false);
+    setQuestionId("q3");
+    setAnswer(demo);
+    setSample(true);
+    runDiagnosis({ question_id: "q3", answer: demo }, demo, titles[2]);
+    (window.innerWidth < 950
+      ? resultPanel.current
+      : document.querySelector(".diagnosis-grid")
+    )?.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
+      block: "start",
+    });
+  }
+  async function runDiagnosis(body: object, text: string, label: string) {
     const ticket = ++pending.current;
     setBusy("initial");
     setError("");
@@ -247,21 +265,11 @@ export function App() {
     setTransfer(null);
     setReply("");
     try {
-      const response = await request<Result>(
-        "/api/diagnose",
-        custom
-          ? { question, reference, answer }
-          : { question_id: questionId, answer },
-      );
+      const response = await request<Result>("/api/diagnose", body);
       if (ticket !== pending.current) return;
       setResult(response);
-      setAssessedText(answer.trim());
-      setHistory((h) =>
-        [
-          { label: custom ? question : titles[currentIndex], result: response },
-          ...h,
-        ].slice(0, 8),
-      );
+      setAssessedText(text.trim());
+      setHistory((h) => [{ label, result: response }, ...h].slice(0, 8));
       if (window.innerWidth < 950)
         setTimeout(
           () =>
@@ -466,7 +474,11 @@ export function App() {
             <>
               {page === "student" && (
                 <>
-                  <RadarIntro />
+                  <RadarIntro
+                    onDemo={runDemo}
+                    busy={busy === "initial"}
+                    ready={data.ready}
+                  />
                   <div className="workflow-heading">
                     <div>
                       <h2>Start with a question.</h2>
@@ -793,6 +805,7 @@ export function App() {
                       ))}
                     </section>
                   )}
+                  <ExplodedDiagnosis />
                 </>
               )}
               {page === "teacher" && <Teacher data={data} />}
@@ -839,8 +852,9 @@ export function App() {
             AI judgments can be wrong. Confidence is not calibrated, and a
             better next reply does not prove lasting learning. Teacher results
             come from 25 simulated responses analyzed with Groq; current live
-            diagnoses use {data?.provider ?? "the configured provider"}. No
-            NVIDIA benchmark accuracy is claimed.
+            diagnoses use {data?.provider ?? "the configured provider"}. Our
+            test results come from cases we wrote ourselves, not independent
+            accuracy.
           </p>
         </div>
         <button
@@ -979,6 +993,7 @@ function TransferCheck({
                 : "Keep exploring the concept"}
           </h4>
           <p>{outcome.explanation}</p>
+          {outcome.is_correct && question.id === "t3" && <MoonLanding />}
           <EvidenceView result={outcome} text={answer.trim()} />
           {outcome.clarification_question && (
             <blockquote>{outcome.clarification_question}</blockquote>
@@ -1137,7 +1152,8 @@ function DiagnosisView({
 function Teacher({ data }: { data: Bootstrap }) {
   const [query, setQuery] = useState(""),
     [question, setQuestion] = useState("all"),
-    [concept, setConcept] = useState("all");
+    [concept, setConcept] = useState("all"),
+    [copied, setCopied] = useState("");
   const students = useMemo(
     () => data.classroom?.per_student ?? [],
     [data.classroom],
@@ -1175,12 +1191,13 @@ function Teacher({ data }: { data: Bootstrap }) {
   function exportCsv() {
     const escape = (value: string) => `"${value.replaceAll('"', '""')}"`;
     const csv = [
-      "Student,Question,Reasoning,Concepts",
+      "Student,Question,Answer,Reasoning,Concepts",
       ...rows.map((s) =>
         [
           s.student_id,
           titles[data.questions.findIndex((q) => q.id === s.question_id)] ??
             s.question_id,
+          s.answer,
           s.is_correct ? "Sound reasoning" : "Revisit reasoning",
           s.misconceptions.map(conceptName).join("; "),
         ]
@@ -1220,9 +1237,9 @@ function Teacher({ data }: { data: Bootstrap }) {
       <div className="data-notice">
         <FlaskConical size={17} />
         <p>
-          <strong>Simulated classroom</strong> · {students.length} authored
-          responses, analyzed with Groq. This is demonstration data, not a real
-          classroom study.
+          <strong>Simulated classroom</strong> · {students.length} responses we
+          wrote, analyzed with Groq. Not a real class. The AI gets some wrong:
+          S11’s reasoning looks sound, but it was marked to revisit.
         </p>
       </div>
       {!data.classroom ? (
@@ -1352,7 +1369,27 @@ function Teacher({ data }: { data: Bootstrap }) {
                     responses in this selection
                   </p>
                 </div>
-                <Lightbulb size={22} />
+                <button
+                  type="button"
+                  className="secondary-button"
+                  onClick={async () => {
+                    const action = teacherActions[recommended];
+                    try {
+                      await navigator.clipboard.writeText(
+                        `${conceptName(recommended)}\n\nDiscuss: ${action.discussion}\n\nTry in class: ${action.activity}\n\nCounterexample: ${action.counterexample}`,
+                      );
+                      setCopied(recommended);
+                    } catch {
+                      setCopied("failed");
+                    }
+                  }}
+                >
+                  {copied === recommended
+                    ? "Plan copied"
+                    : copied === "failed"
+                      ? "Copy blocked by browser"
+                      : "Copy lesson plan"}
+                </button>
               </div>
               <div className="teacher-action-grid">
                 <div>
@@ -1396,6 +1433,7 @@ function Teacher({ data }: { data: Bootstrap }) {
                   <tr>
                     <th>Student</th>
                     <th>Question</th>
+                    <th>What they wrote</th>
                     <th>Reasoning</th>
                     <th>Concepts to revisit</th>
                   </tr>
@@ -1416,6 +1454,7 @@ function Teacher({ data }: { data: Bootstrap }) {
                           )
                         ] ?? s.question_id}
                       </td>
+                      <td className="student-words">{s.answer}</td>
                       <td>
                         <span
                           className={`table-status ${s.is_correct ? "is-sound" : ""}`}
